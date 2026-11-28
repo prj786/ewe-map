@@ -75,6 +75,7 @@ schema = 1
 
 [desktop.bar]
   collapse = false               # 0.45: fold the tray, plugin bar widgets and the tiling switch behind a chevron (THEME_MAP barCollapse) — [[The Bar's Fold]]
+  layout = "split"               # 0.52: split (bar on top, dock below) | merged (ONE full-width bar at the bottom holding the dock, like a Windows taskbar; THEME_MAP barLayout, ENUM) — [[The Merged Bar]]
 [desktop.bar.show]               # bar items; "plugin:<id>" = Show in bar (ewe-plugin bar), absent = manifest defaultShown
 
 [sync]
