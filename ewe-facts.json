@@ -4,14 +4,14 @@
   "generated": "2026-11-22",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.52.0-beta",
+    "ewe_de": "0.52.1-beta",
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.26.2-beta",
     "ewe_sync": "0.18.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.27.0-beta",
+    "ewe_settings": "0.27.1-beta",
     "ewe_browser": "0.9.0-beta",
     "plugin_api": 3,
     "addons": {
@@ -29,7 +29,7 @@
       "ewe.cast": "1.0.2",
       "ewe.dock": "1.6.0",
       "ewe.safe": "1.2.0",
-      "ewe.companion": "0.7.0",
+      "ewe.companion": "0.7.1",
       "ewe.slack": "0.4.0",
       "ewe.switcher": "1.0.1"
     },
@@ -57,7 +57,8 @@
     "release_2026_11_27_wave": "the 0.50.2 wave: ewe 0.50.2-beta (ewe#100 + #101 via #102, fcd8bc3; [ewe] publish run 45982245581) + komble 0.26.1-beta (#26) + ewe-settings 0.26.2-beta (#30) + ewe-sync 0.17.3-beta (#18) + ewe-mobile 0.2.2-beta (#5 + #6) + ewe-safe 0.5.3-beta (#26) + ewe-apps 0.5.1-beta (#10) + ewe-os 0.18.0-beta (ewe-os#24, 286872b): Komble no longer vanishes, small tiles drawn true, hover ends on leave, panics in the journal, Files drops at scale 2, a new machine's restore, a wallpaper from the start, ewe's own login screen (tags in the Version Ledger)",
     "release_2026_11_27_mail": "the 0.51 wave (ewe Mail): ewe 0.51.0-beta (ewe#103, c063482; [ewe] publish run 45996222052) + ewe-mail 0.1.0-beta (new, public prj786/ewe-mail; ewe depends on it) + ewe-sync 0.18.0-beta (#19, the Mail page) + komble 0.26.2-beta (#27) + ewe-plugin-mail 2.0.0 (#3, vendored) + ewe-repo#10: ewe Mail preinstalled and the mailto: default, any number of mail accounts in ewe Sync, Gmail can send (reconnect Google once), the Mail plugin's one source is `ewe-mail-app --inbox` (tags in the Version Ledger)",
     "release_2026_11_27_demo_fixes": "the pre-demo fixes: ewe 0.51.1-beta (ewe#104, aa8f28c; [ewe] publish run 46047553175) + ewe.screenshot 1.1.2 (ewe-plugin-screenshot#2, 0746793) + ewe.phone 1.2.1 (ewe-plugin-phone#3, 7818b65): no nil workspace id compared, the preview after a self-restarted shell and on the focused display, Drive follows the current sign-in (and survives a hung rclone start), a dozing phone is called back (Troubleshooting Knowledge)",
-    "release_2026_11_28_merged_bar": "the merged bar (decision 84): ewe 0.52.0-beta (ewe#105, ea930bb; [ewe] publish run 46153081635) + ewe-settings 0.27.0-beta (ewe-settings#31, Layout → Top bar → Bar and dock) + ewe.dock 1.6.0 (ewe-plugin-dock#5, 71b52b6, vendored) + site#22: `[desktop.bar] layout = split | merged` — one full-width bar at the bottom like a Windows taskbar, the dock parented into the bar's slot (Shell.barSlot / barMerged / barMergedSize, additive API 3) (tags in the Version Ledger)"
+    "release_2026_11_28_merged_bar": "the merged bar (decision 84): ewe 0.52.0-beta (ewe#105, ea930bb; [ewe] publish run 46153081635) + ewe-settings 0.27.0-beta (ewe-settings#31, Layout → Top bar → Bar and dock) + ewe.dock 1.6.0 (ewe-plugin-dock#5, 71b52b6, vendored) + site#22: `[desktop.bar] layout = split | merged` — one full-width bar at the bottom like a Windows taskbar, the dock parented into the bar's slot (Shell.barSlot / barMerged / barMergedSize, additive API 3) (tags in the Version Ledger)",
+    "release_2026_11_28_shaun_notch": "Shaun under the merged bar: ewe 0.52.1-beta (ewe#106, 348d73b; [ewe] publish run 46170444773) vendoring ewe.companion 0.7.1 (ewe-plugin-companion#9, f2f9cef: the notch hangs from the top edge while Shell.barMerged) + ewe-settings 0.27.1-beta (ewe-settings#32, b1a2b88: Find a setting's reveal stops when its result is replaced); the owner's \"heading changes fast\" did not reproduce"
   },
   "repos": [
     {
@@ -196,7 +197,7 @@
     },
     {
       "name": "ewe-plugin-companion",
-      "role": "plugin ewe.companion, shown as Shaun (decision 39): the island in the bar's centre + the card drop (RFC-007; 0.7.0, vendored in ewe 0.47.0-beta, opt-in: streaming answers, chat.warm, do app)"
+      "role": "plugin ewe.companion, shown as Shaun (decision 39): the island in the bar's centre + the card drop (RFC-007; 0.7.1, vendored in ewe 0.52.1-beta: the notch hangs from the top edge under the merged bar; 0.7.0 in ewe 0.47.0-beta, opt-in: streaming answers, chat.warm, do app)"
     },
     {
       "name": "ewe-mobile",
