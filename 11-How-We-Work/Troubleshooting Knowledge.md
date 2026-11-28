@@ -1854,6 +1854,31 @@ Building the app:
   and the phone's last address in the daemon's `customDevices` (Wi-Fi power
   saving drops broadcasts first) — [[ewe Mobile]].
 
+## The merged bar (2026-11-28, ewe 0.52)
+
+- **The bar opens at the top, then jumps to the bottom.** The prefs file is
+  read by a process (`_themeLoad`) that lands after the bars are mapped.
+  `Globals.barLayout` is read SYNCHRONOUSLY once (`FileView`,
+  `blockLoading: true`, `$HOME/.config/quickshell/user-theme.json`) while
+  Globals is built; the process reading still re-assigns it on every
+  `settings reload` — [[The Merged Bar]].
+- **Places and Music twice in the merged bar** (a dock button and a bar
+  widget). Their "auto" mode shows the bar widget only without a dock
+  (`Shell.dockPresent`), and a merged dock publishes no inset. `dockPresent`
+  also counts a bar slot that holds a dock.
+- **A reparented item never shows.** Binding a container's `visible` to its
+  child's `visible` loops: `visible` reads back the EFFECTIVE visibility,
+  which the container's own decides. Key on the child's presence (the
+  slot's `held !== null`) instead.
+- **`ewe-plugin-test.sh` fails two `list --json` checks after a plugin's
+  description gains an apostrophe** ("ewe's merged bar"): the checks pasted
+  the JSON into single quotes. They print `"$j"` at eval time since 0.52.
+- **Testing the shell's prefs in the nest:** `HS_PREFS=<json>` copies a
+  user-theme.json into the sandbox (`{"barLayout":"merged"}`); switch live by
+  rewriting it and `driver.sh ipc settings reload`. `driver.sh shot` always
+  shoots `SHOT` under `HS_HEADLESS` (the state file overrides `SHOT_OUT`):
+  grim another output with the nest's `WAYLAND_DISPLAY` from `state`.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
