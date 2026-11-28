@@ -60,6 +60,11 @@ decision 84). Released as ewe 0.52.0-beta + ewe Settings 0.27.0-beta + Dock
 > *Breaks if violated:* Places and Music ("auto" = in the bar only without
 > a dock) show twice, as dock buttons and as bar widgets.
 >
+> **Build guard:** a top-anchored plugin overlay reads `Shell.barMerged`:
+> its top gap is `Globals.barVisible && !Shell.barMerged ? Theme.barHeight : 0`.
+> *Breaks if violated:* under the merged bar it keeps a top bar's height
+> above itself and floats — Shaun's notch until ewe.companion 0.7.1 (0.52.1).
+>
 > **Build guard:** never bind to a slotted item's `visible` — it reads back
 > the EFFECTIVE visibility, which the slot's own decides (a loop that keeps
 > the slot hidden forever). The slot keys on `held !== null`.

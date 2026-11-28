@@ -1879,6 +1879,28 @@ Building the app:
   shoots `SHOT` under `HS_HEADLESS` (the state file overrides `SHOT_OUT`):
   grim another output with the nest's `WAYLAND_DISPLAY` from `state`.
 
+## Shaun in the air, a search that scrolled the wrong page (2026-11-28, ewe 0.52.1)
+
+- **Shaun's notch floats under the merged bar**, its fillets joined to
+  nothing: `Drop.qml` kept `Theme.barHeight` above the notch whenever
+  `Globals.barVisible`, but the merged bar is at the bottom. The gap is the
+  top bar's height only while `!Shell.barMerged` (ewe.companion 0.7.1) —
+  [[The Merged Bar]]. Test: `ewe-companion/tests/island.sh up --scale 1.8`
+  with `HS_PREFS={"barLayout":"merged"}` (the driver passes it through).
+- **A Settings page jumps back to the top a few seconds after Find a
+  setting.** `reveal()` polls 4 s for its row; opening another result (or
+  leaving by the rail) did not stop it, and its fallback scrolled the page
+  then on screen to the top. It now stops once `found` no longer holds its
+  target (ewe-settings 0.27.1); `npm run check` has the case.
+- **"The heading changes really fast" (not reproduced).** Ruled out:
+  wheel scrolling in WebKitGTK 2.54 (the dev mock under `cage` at 1x; the
+  real ewe-settings in the nest at 1.8, wheel through
+  `ewe-companion/tests/vptr.py`) and 23 real Ctrl+F → Enter jumps (keys via
+  `WAYLAND_DISPLAY=<nest> wtype`); every heading state lasted 40+ frames.
+  Ask for a recording. Recipe gotchas: `cage` needs a short
+  `XDG_RUNTIME_DIR` (a socket path is ≤ 108 bytes); synthetic GDK `SMOOTH`
+  scroll events sent to the WebView act as a wheel.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
