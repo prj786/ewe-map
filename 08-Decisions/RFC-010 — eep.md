@@ -66,6 +66,26 @@ applications". eep 0.2.0-beta gives every app the launcher shows a card
 depends on eep. See [[Every App Is a Card — eep finds what is installed]]
 (decision 75).
 
+## Amendment 2026-11-30 — apps live in /Applications
+
+Owner: "the design is simple. applications live in /Applications. libs and
+dependencies dont." eep 0.5.0-beta moves every app into the system-wide
+`/Applications`: an installed app is a root-owned folder `<Name>.eep/`, a
+found app a small card file. Apps come three ways — Arch's own package,
+its makers' AppImage, or the Nix cache for the rest — and the catalog
+names the fastest (285 apps). `eep-helper` through polkit is the one root
+step (a password to install and to remove); the twin package `eep-<id>`
+links the app into `/usr`. Komble installs and removes through eep. See
+[[Apps Live in Applications — libraries do not]] (decision 85).
+
+## Amendment 2026-12-03 — an archive becomes an app
+
+Owner: "this tar.gz file will become .eep and i can use it as normal app".
+eep 0.6.0-beta: `eep add <archive>` (ewe Files → Make an app) makes a
+tarball or zip an app in `/Applications`; JetBrains Toolbox stays per user
+and the IDEs it installs get cards. See
+[[An Archive Becomes an App — Toolbox stays yours]] (decision 86).
+
 ## Related
 
 - [[Decision Index]] · [[Rules of the House]] · [[eep]] · [[Komble]] · [[ewe-apps]] · [[Parked and Rejected Ideas]]

@@ -197,13 +197,17 @@ flowchart TB
 | `~/.local/share/applications/ewe-mobile-app-<package>.desktop` · `ewe-mobile-screen.desktop` | the phone's apps as launcher entries (C4), `X-Eep-Skip=true`, `X-Ewe-Mobile-App=<deviceId>`; ewe Mobile deletes them when the app leaves the list or the phone is unpaired |
 | `~/.local/share/applications/` copies marked `X-Ewe-Phone-Hides=1`; `~/.local/state/ewe-phone/backup/` | KDE Connect's hidden launcher entries (`hide_kdeconnect`) and a user's own entry of the same name, kept byte for byte; `show` puts everything back |
 
-## eep (0.1 / 0.2)
+## eep (0.1 → 0.6)
 
 | Path | What |
 |---|---|
-| `~/Applications/*.eep` | the cards — eep's apps and (0.2) every found app; the user's |
+| `/Applications/<Name>.eep/` (eep 0.5) | an installed app: a folder of root's — `card.toml` + the app's own files (`usr/…` for an app of Arch's repositories, `app/` for an AppImage or an app made from an archive) |
+| `/Applications/<Name>.eep` (eep 0.5) | a card FILE: a found app (`source = "system"`), an app from the Nix cache, JetBrains Toolbox. `/Applications` itself is made by eep's package (tmpfiles: root's, 1777, sticky); a card or `.AppImage` dropped in is a request to install. Until eep 0.4 the cards lived in `~/Applications` (eep moves them over) |
+| `/usr/…` links into `/Applications/<Name>.eep/` | owned by the twin package `eep-<id>` (pacman); `/var/lib/eep/twins` (0700) is where the helper builds them |
+| `/etc/eep/config.toml` | the server, `pacman_repos` (the repositories an app may come from), `find_apps` |
 | `~/.local/state/eep/` | `roots/` (GC roots), `lock`, the crash journal, `found.json` (found apps: `{id: {entry, hidden}}`) |
-| `~/.local/share/eep/` | `icons/`, `bin/` + `shims/` (PATH), `hidden/` (a user's own launcher entries while their app is hidden) |
+| `~/.local/share/eep/` | `icons/`, `bin/` + `shims/` (PATH), `hidden/` (a user's own launcher entries while their app is hidden), `appimage/<id>/<key>/` (eep 0.4's per-user unpacked AppImages; since 0.6 only JetBrains Toolbox, which updates itself: `appimage/jetbrains-toolbox/<key>/`) |
+| `~/.local/share/JetBrains/Toolbox/state.json` | Toolbox's own — eep reads the names and versions of the IDEs it installed (cards `from = "toolbox"`, 0.6) |
 | `~/.local/share/applications/*.desktop` with `X-Eep-Id` / `X-Eep-Hides` | eep's launcher entries / the copies that hide found apps |
 | `~/.cache/eep/` | index, icons cache, `updates.json` |
 | `/var/cache/eep/local` (1777), `/var/tmp/eep/<uid>` (0700, 0.2) | the local binary cache for patched pieces; each user's private patch scratch space |

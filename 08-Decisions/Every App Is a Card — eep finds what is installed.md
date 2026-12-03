@@ -15,6 +15,13 @@ am currently using … package manager is important part"). Built in
 eep) and **ewe-apps 0.3.1-beta** (decision 75; amends decision 74 and
 [[Rules of the House]] → Rule 10). Contract: `eep/docs/CARD.md`.
 
+> **Amended 2026-11-30** (decision 85,
+> [[Apps Live in Applications — libraries do not]]): the folder is the
+> system-wide `/Applications`, not `~/Applications` (eep 0.5 moves the
+> cards over by itself). Found apps keep their small card files there and
+> their Trash still hides them; an app eep installed is a root-owned folder
+> beside them, removed with `eep remove`.
+
 `~/Applications` is **the whole app list**: not only the apps eep fetched
 from the Nix cache, but every app the launcher shows — pacman packages,
 Komble's AppImages, Steam games, the user's own launcher entries, ewe's

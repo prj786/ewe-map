@@ -12,7 +12,9 @@ up: "[[Home]]"
 (one repo, one package `ewe-apps`, three binaries; **0.1.0-beta** released
 2026-11-19 with ewe 0.44.0-beta — decision 56, [[ewe's Own Apps — Files, Player, Viewer]];
 **0.1.1-beta** released 2026-11-20; **0.2.0-beta** released 2026-11-21;
-**0.5.0-beta** released 2026-11-26 — below)
+**0.5.0-beta** released 2026-11-26; **0.6.0-beta** released 2026-11-30 —
+Applications is `/Applications`; **0.7.0-beta** released 2026-12-03 — Make
+an app — below)
 
 The desktop's own file manager, media player and document/picture viewer.
 They replace **Nemo, Engrampa, imv, Zathura and mpv** as the defaults
@@ -138,7 +140,8 @@ encoding", "Phone pictures", "User text direction".
 ## Applications and eep cards (0.3.0-beta, released 2026-11-22)
 
 ewe Files learns eep ([[eep]], [[RFC-010 — eep]]): the card in
-`~/Applications` is the app.
+`~/Applications` is the app. (Since 0.6 the place is `/Applications` and an
+installed app is a folder — below.)
 
 - **Applications** sits right under Home in the sidebar (`$EEP_APPS_DIR` or
   `~/Applications`), listed even before the folder exists; opening it
@@ -215,11 +218,23 @@ be fast and responsive, and the small bugs had to go.
   removes its half file; the job list never locks a job while the queue is
   locked.
 
+## AppImage cards (0.4.2-beta, released 2026-11-23)
+
+ewe-apps#8 (`v0.4.2-beta` on the merge `0896c6c`), shipped with eep 0.4.0
+([[eep]] → AppImages are cards). ewe Files reads eep 0.4's ready rule: a
+card's app is ready when eep's link `roots/<id>` points at the card's
+`out` — equal to it for an app from the Nix cache, **ending with it** (in
+whole path components) for an AppImage card, whose `out` is relative
+(`appimage/<id>/<key>`). An AppImage card is an eep app in every menu:
+Open, Remove app, the ring while it downloads. An older ewe Files showed
+such a card as installing for ever. Since 0.6 an installed AppImage is a
+folder (below); JetBrains Toolbox's card (eep 0.6) is again such a card
+file — per user, with a relative `out`.
+
 ## The phone is a place in ewe Files (0.5.0-beta, released 2026-11-26)
 
 Step A1 of [[RFC-012 — ewe Mobile, both halves]]; ewe-apps#9, `v0.5.0-beta`
-on the merge `c7aace4`. (0.4.2-beta — AppImage cards, 2026-11-23 — is
-documented in ewe-map#51, which was still open when this was written.)
+on the merge `c7aace4`.
 
 A phone paired over KDE Connect ([[ewe Mobile]], the [[Phone Plugin]]) is a
 row under **Devices**: `Connect` while it is in reach, dimmed with no chip
@@ -254,6 +269,57 @@ against the owner's Pixel: mounted, 15 entries, unmounted clean. The built
 window under a headless `cage` against the stand-in: the rows, Connect, the
 crumbs, the away message, Disconnect. **Not tried:** a phone with an SD
 card; the mount dropping while a pane is inside it.
+
+## Applications is /Applications (0.6.0-beta, released 2026-11-30)
+
+ewe-apps#11 (`v0.6.0-beta` on the merge `1c4c138`), released after eep
+0.5.0-beta; `[ewe]` publish run 46425133417. ewe Files reads eep 0.5
+([[Apps Live in Applications — libraries do not]], decision 85).
+
+- **The place:** `$EEP_APPS_DIR`, else `/Applications` when it is a
+  folder, else `~/Applications` (an eep not installed from its package).
+  Files never makes `/Applications`.
+- **An app is a root-owned folder.** A `.eep` folder is the app only when
+  the folder and its `card.toml` (a regular file, never a link) are root's
+  — two `lstat`s, never a walk. Anybody else's `.eep` folder is a plain
+  folder, and nothing is started from it.
+- **One tile:** such a folder is listed as its card — the card's name and
+  icon (`/app-icon` reads `card.toml`), the card's size and date. `eep open
+  <folder>` starts it; it is never entered, search does not walk into it,
+  and file operations refuse it ("Apps stay in Applications").
+- **Delete** and Move to Trash on app folders run one `eep remove <id>…`
+  (an administrator's password); a found app's card keeps its Trash. A
+  closed password dialog says nothing; eep's own words when it says no.
+- **Drops:** a card or an `.AppImage` dropped or pasted into Applications
+  is a plain copy into the folder (anyone may add a file); a click on an
+  AppImage there asks eep again. The Trash copies a found app's card
+  across file systems (`/Applications` and the home are often two).
+- **No flash:** when an install ends, the dropped card becomes its folder
+  under the same name; the tiles take the new activity only once the
+  folder is read again, so none shows "Waiting…" in between.
+- The Install window says that installing asks for an administrator's
+  password.
+
+## Make an app (0.7.0-beta, released 2026-12-03)
+
+ewe-apps#12 (merge `de53d2f`), released after eep 0.6.0-beta
+([[An Archive Becomes an App — Toolbox stays yours]], decision 86). Owner:
+"what if we add right click option for make a package. so this tar.gz file
+will become .eep and i can use it as normal app".
+
+- **Right-click one archive → Make an app** (tar.gz, tgz, tar.xz, txz,
+  tar.zst, tzst, tar.bz2, tbz2, zip). Shown only when `eep --version` is
+  0.6.0 or newer (`apps::takes_archives`: a `-beta` counts as its release;
+  asked once per eep binary — path, size, time — 2 s at most).
+- It runs `eep add <archive> [--program <path>]` detached, every argument
+  its own (a program starting with `-` is refused). A "Making <name> an
+  app…" toast stays until eep answers, then "<name> is in Applications"
+  with **Open**.
+- **`choose`** → the "Which one starts <name>?" dialog (the kit's
+  `AppRows`); **Make the app** runs it again with `--program`. **Missing
+  libraries** → eep's error, which names the packages to install, in a
+  toast that stays longer. A closed password dialog says nothing.
+- Shot: `--shot=make-app`.
 
 ## How the desktop wires them in (ewe 0.44.0-beta)
 
@@ -373,6 +439,10 @@ AUR build ([[Komble]]). A machine that already has them keeps them.
 > installed machines. Since 0.2: `ewe-player <http(s)-url>` is public too;
 > never put `crossorigin` on a remote `<video>`, never blame gst-libav
 > without `media_support`, decode user text only through the core's `/text`.
+> Since 0.6: a `.eep` folder is an app only when it and its `card.toml`
+> are root's — never start anything from another, never walk into one.
+> *Breaks if violated:* anybody can drop a folder into `/Applications`
+> (1777) and have Files run it.
 
 ## Related
 

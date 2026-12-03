@@ -92,15 +92,22 @@ No multi-distro branches. The system — the desktop, ewe's own apps,
 drivers, anything an installer phase installs — comes from pacman, and
 installer phases route every mutating action through `run()`/`sudo_run()`
 (that's what makes `--dry-run` honest and the run re-runnable). Apps a
-person adds may also come from **eep** ([[RFC-010 — eep]], 2026-11-22): one
-card per app in `~/Applications`, prebuilt from the Nix binary cache,
+person adds may also come from **eep** ([[RFC-010 — eep]], 2026-11-22),
 beside pacman and never in its place (eep's command folder is last on
-PATH, so a pacman command of the same name wins). Since ewe 0.49 the eep
-*client* is part of ewe (a dependency, from `[ewe]` through pacman) and
-every app has a card — the ones eep fetched and every app already
-installed ([[Every App Is a Card — eep finds what is installed]],
-decision 75); a found app's card only hides or shows it, pacman still
-installs and removes it.
+PATH, so a pacman command of the same name wins). Since eep 0.5
+(2026-11-30, decision 85, [[Apps Live in Applications — libraries do not]])
+every app lives in `/Applications`. An app from Arch's repositories goes
+**through pacman**: pacman installs its libraries and checks its package,
+eep's helper unpacks that checked package into the app's folder and
+installs a twin package `eep-<id>` of links — never `pacman -Sy`, never
+`pacman -U` on a user's file. An AppImage or an app from the Nix cache
+brings only the app's own files from outside pacman.
+Since ewe 0.49 the eep *client* is part of ewe (a dependency, from `[ewe]`
+through pacman) and every app has a card — the ones eep installed and
+every app already installed
+([[Every App Is a Card — eep finds what is installed]], decision 75); a
+found app's card only hides or shows it, pacman still installs and
+removes it.
 
 - *Breaks:* the all-or-nothing `pacman -S` reality plus the warn-and-skip
   resilience (a single bad package must never abort the run — the root

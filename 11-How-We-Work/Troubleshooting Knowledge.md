@@ -1901,6 +1901,99 @@ Building the app:
   `XDG_RUNTIME_DIR` (a socket path is ≤ 108 bytes); synthetic GDK `SMOOTH`
   scroll events sent to the WebView act as a wheel.
 
+## Apps in /Applications, apps made from archives (2026-11-30 / 2026-12-03, eep 0.5 / 0.6)
+
+[[Apps Live in Applications — libraries do not]] ·
+[[An Archive Becomes an App — Toolbox stays yours]] · `eep/PROTOTYPE.md`
+§10 and the progress log (gotchas 44–60).
+
+- **Applications in ewe Files is still `~/Applications`** — ewe Files is
+  older than 0.6 (it does not know `/Applications`), or eep was not
+  installed from its package (no `/Applications`; Files falls back).
+  `sudo pacman -Syu`; `eep doctor`.
+- **An app's folder can't be deleted or moved to the Trash** — on purpose:
+  it is root's. Delete in ewe Files (or Komble's Uninstall) runs `eep
+  remove <id>`, which asks for an administrator's password.
+- **I closed the password dialog and nothing happens now** — a closed
+  dialog is a no: the dropped file stays, and the watcher does not ask
+  again by itself. A click on it, `eep add <file>` or `eep install <id>`
+  asks again. pkexec answers 126 for a dismissed dialog and 127 for a
+  refusal — neither is "try again in 20 seconds".
+- **"The system has to be updated first"** (`eep doctor` →
+  `pacman.behind`) — an app of Arch's repositories is installed from the
+  package lists the system was last upgraded with; eep never runs
+  `pacman -Sy`. `sudo pacman -Syu`, then install.
+- **A `.eep` folder in `/Applications` that is not root's is not an app**
+  (someone copied one in): Files shows it as a plain folder and nothing is
+  started from it. Only eep's helper makes app folders.
+- **A timer must never open a password dialog.** `eep gc` asks `pkcheck`
+  first and leaves packages `waiting` when a question would be needed
+  (gotcha 48; a systemd *user* service counts as the active session, so it
+  may remove).
+- **Helper gotchas (security):** pkexec hands the caller's umask on — every
+  mode is said outright (54); root reading a user's download folder follows
+  links and waits on pipes — `O_NOFOLLOW | O_NONBLOCK`, regular files of the
+  caller's own, never more bytes than planned (55); never `pacman -U` a
+  user's file (46: `LocalFileSigLevel = Optional` is Arch's default).
+- **bsdtar fails on a package with UTF-8 file names under `LC_ALL=C`** —
+  pacman and bsdtar run with `C.UTF-8` (58).
+- **Never rename an app's folder away** — for an instant its name is free in
+  a folder anybody can write to, while `/usr`'s links point at it. An
+  update swaps the folder's contents (59).
+- **A dropped card has the name its app's folder wants** (`GIMP.eep`): the
+  helper moves the caller's card aside, and puts it back if the install
+  fails (60).
+- **`pacman -Qo` names packages a repository no longer has** — a found
+  card's `package` is a note, never checked when the card is read, or a
+  card eep 0.4 wrote becomes a "bad card" (56).
+- **"Text file busy" in tests that write a program and then run it** — a
+  child forked by another test thread inherits the open file. Write test
+  programs from a child process (57).
+
+**Archives (eep 0.6):**
+
+- **An Electron app gets the wrong version** — the tarball's own `version`
+  file is Electron's, not the app's (Antigravity's says 44.9.1; the app is
+  2.37.0). eep reads `package.json` inside `resources/app.asar`.
+- **Finding the package for a missing library** — many Arch packages
+  declare no soname provides (nss, nspr, libcups, the X libraries, mesa),
+  so `pacman -Sddp <soname provide>` misses them. eep keeps a small table
+  and guesses by name, each guess checked to exist in the package lists.
+- **JetBrains Toolbox shows twice, or starts at login after its card was
+  removed** — on first start Toolbox writes its own launcher entry over
+  eep's, and an autostart entry. eep never makes a found app of an entry
+  whose `Exec` points into a tree eep keeps, and deletes those entries when
+  the card goes. A Toolbox installed another way (the AUR package) is left
+  alone: `eep add` says so.
+- **Never `ldd` an untrusted program** — `ldd` can run it. eep reads
+  `DT_NEEDED` from the file itself.
+- **"Which one starts it?"** — the archive holds several programs and none
+  is clearly the app; pick one (`eep add <archive> --program <path>`). An
+  archive dropped into `/Applications` that needs this waits for Make an
+  app in Files.
+- **Make an app is missing from the menu** — eep is older than 0.6.0 (Files
+  asks `eep --version`), or the file is not one archive of a kind eep takes
+  (`.tar.gz/.tgz/.tar.xz/.txz/.tar.zst/.tzst/.tar.bz2/.tbz2/.zip`).
+
+**AppImages (since eep 0.4, ewe-apps 0.4.2):**
+
+- **"… was made from a file on another computer: there is nothing to
+  download"** — the card was made by dropping an `.AppImage` file, so it has
+  no `url`. Drop the file again on this computer.
+- **"The download is not the file its card names"** — the card pins a
+  `sha256` and the address now serves another file (a "latest" link, a
+  re-upload). Get a newer card, or `eep update <id>` for a card with a
+  `repo`.
+- **A dropped `.AppImage` stays a file** — it is not an AppImage (it does
+  not unpack and is no program), or it was still being copied: eep takes it
+  once it has been still for a moment, and asks about a refused file only
+  once until it changes.
+- **Double-clicking an `.AppImage` outside Applications** still opens ewe
+  Files' Run dialog (Komble install offered); inside Applications a click
+  asks eep (ewe-apps 0.6).
+- **Testing `eep gc`** — never in a sandboxed home on a machine with Nix: it
+  runs the real `nix-store --gc`.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
