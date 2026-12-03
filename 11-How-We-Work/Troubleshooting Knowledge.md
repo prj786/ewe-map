@@ -1901,6 +1901,29 @@ Building the app:
   `XDG_RUNTIME_DIR` (a socket path is ≤ 108 bytes); synthetic GDK `SMOOTH`
   scroll events sent to the WebView act as a wheel.
 
+## ewe Web: the home page, downloads, the eep release (2026-12-03, ewe Web 0.1.0)
+
+[[ewe-web]] · [[ewe Web — Firefox's engine, an eep app]] ·
+`ewe-web/docs/FEATURES.md`.
+
+- **Words typed in ewe Web's address field did nothing** — Firefox 161 has
+  no `Services.search` (a TypeError in an async handler, so nothing showed).
+  The service is `moz-src:///toolkit/components/search/SearchService.sys.mjs`.
+- **Replacing Firefox's about:newtab component breaks its newtab start-up**
+  (it calls `wrappedJSObject.promiseBuiltInAddonInitialized` on it). Keep
+  the object; give it ewe's `newChannel` / `getURIFlags` / `getChromeURI`.
+- **A download button 358 px wide** — it shared a class with the panel's
+  box (`.ewe-dl`). One name, one element.
+- **A tool's `gh pr merge` merged into the wrong branch** — a PR stacked on
+  another branch (ewe-web#2 on `feat/safe-save`) merges there, not into
+  `main`. Check `baseRefName` before merging, and merge the base PR too.
+- **A release asset named with a space** is renamed by GitHub (`ewe
+  Web.eep` → `ewe.Web.eep`); SHA256SUMS then names a file nobody has. Name
+  cards without spaces (`ewe-web.eep`).
+- **eep sees no update / the index skips an app** whose newest GitHub
+  release is a pre-release: eep asks `releases/latest`, which skips them.
+  ewe Web's releases are normal releases.
+
 ## Apps in /Applications, apps made from archives (2026-11-30 / 2026-12-03, eep 0.5 / 0.6)
 
 [[Apps Live in Applications — libraries do not]] ·

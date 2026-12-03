@@ -133,7 +133,11 @@ flowchart TB
   newest first, ms, ≤ 200, atomic writes ≤ 1/s) is **read by the dock**
   since Dock 1.2.0 — a cross-repo contract: keep the path and the fields.
   The dock's "Clear" mark is `~/.local/state/ewe/dock-downloads.json`
-  (`{clearedAt: ms}`, local, never synced). Synced through the account: `ewe/browser/bookmarks.json`,
+  (`{clearedAt: ms}`, local, never synced). **ewe Web** ([[ewe-web]],
+  0.1.0-beta) keeps its profile in `~/.mozilla/ewe-web/` and writes its
+  own `~/.config/ewe-web/downloads.json` in the same format (finished
+  downloads kept ≤ 200 until Clear; private windows never) — the dock reads
+  both since 1.7.0. Synced through the account: `ewe/browser/bookmarks.json`,
   `history.json` (with clear records since 0.2.0-beta), `settings.json`,
   and `tabs-<id>.json` per machine (since 0.2.0-beta). See
   [[Browser History — SQLite, synced clear records]]. Since 0.4.0-beta the
