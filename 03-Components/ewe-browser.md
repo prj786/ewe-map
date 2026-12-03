@@ -12,6 +12,8 @@ up: "[[Home]]"
 Electron 44 (castlabs ECS build, Chromium 152) + Solid · GPL-3.0-only ·
 **0.4.0-beta** released 2026-10-18 (0.3.0-beta on 2026-10-17, 0.2.2-beta and 0.2.1-beta on 2026-10-16, 0.2.0-beta on 2026-10-15, 0.1.0-beta on 2026-10-14)
 
+**Its successor, [[ewe-web]] (ewe Web, Firefox's engine), is released as an eep app beside it (0.1.0-beta, 2026-12-03, decision 87); until RFC-013's cut-over this Electron app stays what `ewe` depends on.**
+
 **The desktop's browser** since it replaced Helium
 ([[ewe browser replaces Helium]]): a Chromium-engine browser with a left tab
 rail, a thin bottom bar for workspaces and tools, a command palette, bookmarks, downloads and history, plus
