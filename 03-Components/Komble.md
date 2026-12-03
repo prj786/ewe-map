@@ -132,6 +132,21 @@ eep always exits 0, so the JSON reply decides, never the exit status.
 Without eep nothing shows and nothing is spawned. Dev mock:
 `?noeep`, `?eepdown`, `?eepfail=install|update|remove`, `?eepnotready`.
 
+## Apps go through eep (0.27.0-beta, released 2026-11-30)
+
+komble-arch#28 (`v0.27.0-beta` on the merge `75acf92`), with eep 0.5.0-beta
+— owner: "komble and eep should be behaving same way"
+([[Apps Live in Applications — libraries do not]], decision 85). An app
+eep's catalog offers is installed and removed with `eep install` / `eep
+remove`, whichever tab it was found in; any other AppImage is handed to
+`eep add`. So the app lands in `/Applications` either way. Libraries,
+command-line packages, AUR builds and system upgrades stay Komble's own.
+eep asks for the password itself (polkit); Komble never wraps it in its
+own `pkexec`. An app eep installed (pacman knows it as `eep-<id>`) counts as
+installed; progress comes from eep's activity file; readiness per source
+from `eep doctor`. Without eep, or with an eep older than 0.5, everything
+is as before. Not yet tried against a real eep 0.5.
+
 ## What Arch forced (not stylistic choices)
 
 Structural differences vs the earlier Debian-targeted build — Arch is not

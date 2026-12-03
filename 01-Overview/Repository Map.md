@@ -31,7 +31,7 @@ creates the GitHub remotes and pushes.
 | [`ewe-companion`](https://github.com/prj786/ewe-companion) | the desktop companion: `ewe-companiond` daemon, `ewe-companion` CLI + Claude Code hook relay, the Claude Code plugin; later a window (RFC-007; shown as Shaun; 0.2.1-beta, released, package in [ewe]) | Rust (tokio, rusqlite) |
 | [`ewe-plugin-companion`](https://github.com/prj786/ewe-plugin-companion) | plugin `ewe.companion`: the island in the bar's centre + the card drop (0.5.0, API 3; vendored in ewe 0.30.0-beta) | QML |
 | [`ewe-safe`](https://github.com/prj786/ewe-safe) | Safe, the password manager: `ewe-safed` daemon, `ewe-safe` CLI, the `ewe-safe-app` window, passkeys, an SSH agent ([[ewe-safe]], RFC-008, 0.2.0-beta) | Rust (keepass-rs), Tauri v2 + Svelte 5 |
-| [`eep`](https://github.com/prj786/eep) | eep, the app manager: one card per app in `~/Applications`, apps prebuilt from the Nix binary cache, a server-made index and binary-patch updates; the data site is its GitHub Pages ([[eep]], RFC-010, 0.1.0-beta, opt-in in `[ewe]`) | Rust (client `eep`, server `eep-build`), Nix underneath |
+| [`eep`](https://github.com/prj786/eep) | eep, the app manager: apps live in `/Applications` — an installed app is a root-owned folder, every other app a small card; apps come from Arch's repositories (through pacman, by `eep-helper`), their makers' AppImages, the Nix binary cache, or an archive you downloaded; a server-made index on its GitHub Pages ([[eep]], RFC-010, decisions 85–86, 0.6.0-beta; a dependency of `ewe` since 0.49) | Rust (client `eep`, root helper `eep-helper`, server `eep-build`), pacman and Nix underneath |
 | [`prj786.github.io`](https://github.com/prj786/prj786.github.io) | the website | SvelteKit 2 + Svelte 5, static |
 | [`ewe-plugin-clipboard`](https://github.com/prj786/ewe-plugin-clipboard) | plugin: clipboard history + emoji (1.1.1, API 2) | QML |
 | [`ewe-plugin-screenshot`](https://github.com/prj786/ewe-plugin-screenshot) | plugin: screenshots (1.1.0, API 2) | QML |
@@ -71,7 +71,7 @@ graph LR
     S["ewe-settings"] --> REPO
     SY["ewe-sync"] --> REPO
     APPS["ewe-apps<br/>Files · Player · Viewer"] --> REPO
-    EEP["eep<br/>apps as cards (opt-in)"] --> REPO
+    EEP["eep<br/>apps in /Applications"] --> REPO
     EWE --> REPO
     CAST --> REPO
 

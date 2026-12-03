@@ -8,12 +8,67 @@ up: "[[Home]]"
 
 # Roadmap and Status
 
-Snapshot as of **2026-11-28**. Released 2026-11-28: **Shaun under the merged bar** — ewe 0.52.1-beta (ewe.companion 0.7.1) and ewe Settings 0.27.1-beta (below); before it **the merged bar** — ewe 0.52.0-beta, ewe Settings 0.27.0-beta and Dock 1.6.0 (below). Released 2026-11-27: **the 0.51 wave** — ewe Mail 0.1.0-beta, preinstalled with ewe 0.51.0-beta, ewe Sync 0.18.0-beta and Komble 0.26.2-beta (below); before it **the 0.50.2 wave** — ewe 0.50.2-beta, ewe OS 0.18.0-beta and six app releases (below). Released 2026-11-22: **one file picker** — ewe 0.48.0-beta with Komble 0.25.1-beta, ewe Settings 0.26.1-beta, ewe Sync 0.17.2-beta, ewe Safe 0.5.2-beta and ewe-apps 0.2.1-beta (below; `[ewe]` publish run 45002206864) — [[RFC-011 — One File Picker]]. Released 2026-11-21: **the installer wave** — **ewe-os 0.17.0-beta** (the ISO for ewe 0.47: the installer asks your language first and offers apps for day one; ewe-os#22, ISO run 44937629332) with **Komble 0.25.0-beta** (apps picked in the installer wait in For you; komble-arch#23, `[ewe]` publish run 44920315898) — [[Language First — the installer asks in your words]]; before it the same day, **Shaun 0.3 + knowledge 2.0** — ewe-companion 0.3.0-beta and the island `ewe.companion` 0.7.0 in **ewe 0.47.0-beta** (below; `[ewe]` publish run 44905371096); before it the same day, the **media + languages wave** — ewe 0.46.0-beta, ewe-apps 0.2.0-beta, ewe Settings 0.26.0-beta, ewe Browser 0.9.0-beta and Komble 0.24.0-beta (below). Before it: the **0.45 milestone wave** — ewe 0.45.0-beta, ewe Settings 0.25.0-beta, ewe-apps 0.1.1-beta, Komble 0.23.1-beta, ewe Sync 0.17.1-beta, ewe Safe 0.5.1-beta and five plugins (below); before it: **ewe 0.44.0-beta**, **ewe-apps 0.1.0-beta** (ewe Files, ewe Player, ewe Viewer — the first release), **ewe Settings 0.24.0-beta**, **ewe Sync 0.17.0-beta**, **Komble 0.23.0-beta** and **ewe Browser 0.8.4-beta**, with **ewe-os 0.16.0-beta** to follow when the owner tags it (2026-11-19, ewe's own apps and the package diet — below; tags in [[Version Ledger]]); before them **ewe 0.43.0-beta**, **Komble 0.22.1-beta** and **ewe Browser 0.8.3-beta** (2026-11-19, the polish pass — below); before them **ewe 0.42.0-beta**, **ewe Settings 0.23.0-beta** and **Shaun (ewe-companion) 0.2.4-beta** (2026-11-08, CJK text, the cursor, Ultra game mode — below); before them **ewe 0.41.0-beta**, **Komble 0.22.0-beta** and **ewe-sync 0.16.2-beta** (2026-11-08, the resource diet — below); before them **ewe-os 0.15.0-beta**, **ewe 0.37.0-beta**, **ewe-sync 0.15.0-beta** and **ewe browser 0.6.0-beta** (2026-10-31, the owner's ask: sign in once and everything follows — below); before them **ewe 0.36.0-beta** (2026-10-27, the Alt+Tab switcher, Monocle) and **0.35.2-beta** (2026-10-26); before them **ewe-os 0.14.0-beta** (2026-10-23, the ISO for ewe 0.35, with the website refresh — below); before it **ewe (DE) 0.35.0-beta** with **Dock 1.3.0** and **ewe-settings 0.20.0-beta** (2026-10-23, the owner's ask: every display its own workspaces, like macOS, or one shared set — below); before it **ewe browser 0.5.2-beta** (2026-10-23, the dock's Downloads ring moves while a download runs); before it **ewe (DE) 0.34.1-beta** with **Dock 1.2.1** (2026-10-23, the owner's follow-up: each minimized window is its own picture tile in the dock, like macOS — below); before it **ewe (DE) 0.34.0-beta** with **Dock 1.2.0** (2026-10-23, the owner's ask: a Mission-Control Overview, Super+Z minimize with a Minimized section in the dock, ewe browser downloads in the dock — below); before it **ewe 0.33.1-beta** (2026-10-21, sign-in links open your browser), **0.33.0-beta** (2026-10-20, ewe-conf sync merges key by key), **0.32.1-beta** and **0.32.0-beta** (2026-10-20, ewe browser back in the launcher; the Slack plugin); before them **ewe (DE) 0.31.0-beta** with **Safe 0.3.0-beta** and **ewe browser 0.5.0-beta** (2026-10-18, the owner's ask: unlock Safe with the login password, no more keyring prompt at every start, cards and addresses, every sign-up asks to save — below); before it **ewe (DE) 0.30.0-beta** with **ewe browser 0.4.0-beta** and **ewe-companion 0.2.0-beta** (2026-10-18, wave 2: gestures, right-click menus, find, privacy and security, site search and Safe-only filling in the browser; Shaun's desktop switches, timers, sums and a site's own search — below); before it **ewe (DE) 0.29.0-beta** with **ewe-companion 0.1.0-beta** (2026-10-17, the companion's first release, named **Shaun**, its notch now the bar's own material — below); before it **ewe browser 0.3.0-beta** (2026-10-17, the owner's ask: workspaces and tools in a thin bottom bar across the window, + opens a new workspace on Home; [[Browser Bottom Bar — workspaces and tools]]); before it **ewe browser 0.2.2-beta** (2026-10-16, two bug fixes: Gmail's *browser no longer supported* banner in 0.2.1-beta, dead patches on websites in 0.2.2-beta; see [[ewe-browser]]); before it **ewe (DE) 0.28.0-beta** with **Safe 0.2.0-beta** and **ewe browser 0.2.0-beta** (2026-10-15, "a real safe": passkeys, an SSH agent, an `op`-like CLI, Safe inside the browser, browser history and sync — below); before it **ewe 0.27.0-beta** with **Safe 0.1.0-beta** (2026-10-15, Safe — ewe's own password manager — and its desktop plugin); before that **ewe 0.26.1-beta** (2026-10-14, light mode is official, companion groundwork); before that **ewe 0.26.0-beta** with **ewe browser 0.1.0-beta** and **Komble 0.20.2-beta** (2026-10-14, ewe browser replaces Helium); before that **ewe 0.25.2-beta** and **Komble 0.20.1-beta** (2026-10-11, bug fixes on 0.25.1-beta of 2026-10-10 with Komble
+Snapshot as of **2026-12-03**. Released 2026-12-03: **Make an app** — eep 0.6.0-beta and ewe-apps 0.7.0-beta turn a downloaded archive into an app (below). Released 2026-11-30: **apps live in `/Applications`** — eep 0.5.0-beta, ewe 0.53.0-beta, Komble 0.27.0-beta and ewe-apps 0.6.0-beta (below). Released 2026-11-28: **Shaun under the merged bar** — ewe 0.52.1-beta (ewe.companion 0.7.1) and ewe Settings 0.27.1-beta (below); before it **the merged bar** — ewe 0.52.0-beta, ewe Settings 0.27.0-beta and Dock 1.6.0 (below). Released 2026-11-27: **the 0.51 wave** — ewe Mail 0.1.0-beta, preinstalled with ewe 0.51.0-beta, ewe Sync 0.18.0-beta and Komble 0.26.2-beta (below); before it **the 0.50.2 wave** — ewe 0.50.2-beta, ewe OS 0.18.0-beta and six app releases (below). Released 2026-11-22: **one file picker** — ewe 0.48.0-beta with Komble 0.25.1-beta, ewe Settings 0.26.1-beta, ewe Sync 0.17.2-beta, ewe Safe 0.5.2-beta and ewe-apps 0.2.1-beta (below; `[ewe]` publish run 45002206864) — [[RFC-011 — One File Picker]]. Released 2026-11-21: **the installer wave** — **ewe-os 0.17.0-beta** (the ISO for ewe 0.47: the installer asks your language first and offers apps for day one; ewe-os#22, ISO run 44937629332) with **Komble 0.25.0-beta** (apps picked in the installer wait in For you; komble-arch#23, `[ewe]` publish run 44920315898) — [[Language First — the installer asks in your words]]; before it the same day, **Shaun 0.3 + knowledge 2.0** — ewe-companion 0.3.0-beta and the island `ewe.companion` 0.7.0 in **ewe 0.47.0-beta** (below; `[ewe]` publish run 44905371096); before it the same day, the **media + languages wave** — ewe 0.46.0-beta, ewe-apps 0.2.0-beta, ewe Settings 0.26.0-beta, ewe Browser 0.9.0-beta and Komble 0.24.0-beta (below). Before it: the **0.45 milestone wave** — ewe 0.45.0-beta, ewe Settings 0.25.0-beta, ewe-apps 0.1.1-beta, Komble 0.23.1-beta, ewe Sync 0.17.1-beta, ewe Safe 0.5.1-beta and five plugins (below); before it: **ewe 0.44.0-beta**, **ewe-apps 0.1.0-beta** (ewe Files, ewe Player, ewe Viewer — the first release), **ewe Settings 0.24.0-beta**, **ewe Sync 0.17.0-beta**, **Komble 0.23.0-beta** and **ewe Browser 0.8.4-beta**, with **ewe-os 0.16.0-beta** to follow when the owner tags it (2026-11-19, ewe's own apps and the package diet — below; tags in [[Version Ledger]]); before them **ewe 0.43.0-beta**, **Komble 0.22.1-beta** and **ewe Browser 0.8.3-beta** (2026-11-19, the polish pass — below); before them **ewe 0.42.0-beta**, **ewe Settings 0.23.0-beta** and **Shaun (ewe-companion) 0.2.4-beta** (2026-11-08, CJK text, the cursor, Ultra game mode — below); before them **ewe 0.41.0-beta**, **Komble 0.22.0-beta** and **ewe-sync 0.16.2-beta** (2026-11-08, the resource diet — below); before them **ewe-os 0.15.0-beta**, **ewe 0.37.0-beta**, **ewe-sync 0.15.0-beta** and **ewe browser 0.6.0-beta** (2026-10-31, the owner's ask: sign in once and everything follows — below); before them **ewe 0.36.0-beta** (2026-10-27, the Alt+Tab switcher, Monocle) and **0.35.2-beta** (2026-10-26); before them **ewe-os 0.14.0-beta** (2026-10-23, the ISO for ewe 0.35, with the website refresh — below); before it **ewe (DE) 0.35.0-beta** with **Dock 1.3.0** and **ewe-settings 0.20.0-beta** (2026-10-23, the owner's ask: every display its own workspaces, like macOS, or one shared set — below); before it **ewe browser 0.5.2-beta** (2026-10-23, the dock's Downloads ring moves while a download runs); before it **ewe (DE) 0.34.1-beta** with **Dock 1.2.1** (2026-10-23, the owner's follow-up: each minimized window is its own picture tile in the dock, like macOS — below); before it **ewe (DE) 0.34.0-beta** with **Dock 1.2.0** (2026-10-23, the owner's ask: a Mission-Control Overview, Super+Z minimize with a Minimized section in the dock, ewe browser downloads in the dock — below); before it **ewe 0.33.1-beta** (2026-10-21, sign-in links open your browser), **0.33.0-beta** (2026-10-20, ewe-conf sync merges key by key), **0.32.1-beta** and **0.32.0-beta** (2026-10-20, ewe browser back in the launcher; the Slack plugin); before them **ewe (DE) 0.31.0-beta** with **Safe 0.3.0-beta** and **ewe browser 0.5.0-beta** (2026-10-18, the owner's ask: unlock Safe with the login password, no more keyring prompt at every start, cards and addresses, every sign-up asks to save — below); before it **ewe (DE) 0.30.0-beta** with **ewe browser 0.4.0-beta** and **ewe-companion 0.2.0-beta** (2026-10-18, wave 2: gestures, right-click menus, find, privacy and security, site search and Safe-only filling in the browser; Shaun's desktop switches, timers, sums and a site's own search — below); before it **ewe (DE) 0.29.0-beta** with **ewe-companion 0.1.0-beta** (2026-10-17, the companion's first release, named **Shaun**, its notch now the bar's own material — below); before it **ewe browser 0.3.0-beta** (2026-10-17, the owner's ask: workspaces and tools in a thin bottom bar across the window, + opens a new workspace on Home; [[Browser Bottom Bar — workspaces and tools]]); before it **ewe browser 0.2.2-beta** (2026-10-16, two bug fixes: Gmail's *browser no longer supported* banner in 0.2.1-beta, dead patches on websites in 0.2.2-beta; see [[ewe-browser]]); before it **ewe (DE) 0.28.0-beta** with **Safe 0.2.0-beta** and **ewe browser 0.2.0-beta** (2026-10-15, "a real safe": passkeys, an SSH agent, an `op`-like CLI, Safe inside the browser, browser history and sync — below); before it **ewe 0.27.0-beta** with **Safe 0.1.0-beta** (2026-10-15, Safe — ewe's own password manager — and its desktop plugin); before that **ewe 0.26.1-beta** (2026-10-14, light mode is official, companion groundwork); before that **ewe 0.26.0-beta** with **ewe browser 0.1.0-beta** and **Komble 0.20.2-beta** (2026-10-14, ewe browser replaces Helium); before that **ewe 0.25.2-beta** and **Komble 0.20.1-beta** (2026-10-11, bug fixes on 0.25.1-beta of 2026-10-10 with Komble
 0.20.0-beta, ewe-settings 0.18.0-beta and ewe-sync 0.14.4-beta; 0.25.0-beta on 2026-10-04), **ewe-os (distro) 0.13.0-beta**
 (2026-10-04, the ISO for ewe 0.25 with the installer's Plugins step, see
 [[ewe-os ISO]]; later releases stop at the ewe-repo publish). The README speaks of a
 `0.9.x` beta line and names the **1.0-beta release "Dolly"**.
 
+
+## 2026-12-03 — Make an app from an archive (eep 0.6, ewe-apps 0.7) — released
+
+The owner: "now i am downloading tar.gz file for antigravity. so i was
+thinking what if we add right click option for make a package. so this
+tar.gz file will become .eep and i can use it as normal app", then "yes
+build it, also consider jetbrains toolbox as other kind of app and create
+ability to make epp from there too" —
+[[An Archive Becomes an App — Toolbox stays yours]], decision 86.
+**Released 2026-12-03:** eep `v0.6.0-beta` (eep#8, the merge
+`53bc2d1`); ewe-apps `v0.7.0-beta` (ewe-apps#12, the merge
+`de53d2f`); `[ewe]` publish run 47124773455.
+
+| what | where | state |
+|---|---|---|
+| `eep add <archive> [--program P]`: a tarball or zip unpacked as the user, recognised (AppDir, Toolbox, JetBrains IDE, Electron, an entry, one program), its libraries checked, sealed in `/Applications` like an AppImage; card field `archive`; a newer archive updates it | [[eep]] | released; 140 unit tests, `archives.sh` 24 checks with the real helper and pacman |
+| Missing libraries answered with the Arch packages that hold them; several programs → `choose`; installers refused | [[eep]] | released; the real Antigravity tarball on a bare system: 21 libraries missing → 17 packages → made |
+| JetBrains Toolbox stays per user and writable (it updates itself), a card file in `/Applications`; the IDEs it installs get cards `from = "toolbox"`, named from its `state.json` | [[eep]] | released; the real Toolbox 3.10 tarball per user; **Toolbox updating itself inside eep's tree not tried** |
+| ewe Files: right-click → **Make an app**, "Which one starts it?", the packages in the toast; only with eep ≥ 0.6.0 | [[ewe-apps]] | released |
+| decision 86 | [[An Archive Becomes an App — Toolbox stays yours]] | recorded |
+
+**Open (owner):** `sudo pacman -Syu`, then right-click a downloaded
+archive (Antigravity, a JetBrains IDE) → Make an app; a real password
+dialog.
+
+## 2026-11-30 — apps live in /Applications (eep 0.5, ewe 0.53, Komble 0.27, ewe-apps 0.6) — released
+
+The owner: "i want every apps to be installed in applications directory.
+even official arch repos and appimages. now its cluncky and slow, i want
+fast deliverable packages", then "the design is simple. applications live
+in /Applications. libs and dependencies dont … komble and eep should be
+behaving same way" — [[Apps Live in Applications — libraries do not]],
+decision 85 (amends 74 and 75). **Released 2026-11-30:** eep
+`v0.5.0-beta` (eep#6, the merge `b0a3d1e`; the full index published by
+run 46420371380, daily since); ewe `v0.53.0-beta` (ewe#107, the merge
+`ac57319`); Komble `v0.27.0-beta` (komble-arch#28, the merge `75acf92`);
+ewe-apps `v0.6.0-beta` (ewe-apps#11, the merge `1c4c138`); `[ewe]` publish
+run 46425133417.
+
+| what | where | state |
+|---|---|---|
+| One system-wide `/Applications` (eep's package makes it; root's, sticky): an installed app is a root-owned folder with `card.toml` and its files; a found app stays a card file | [[eep]] | released |
+| Three sources — Arch's package, the makers' AppImage, the Nix cache for the rest; catalog 43 → 285 | [[eep]] | released; `test/sandbox.sh` 28 checks with the real pacman |
+| `eep-helper` through polkit (a password to install and to remove); the twin package `eep-<id>`; refresh after every upgrade; never `-Sy` | [[eep]], [[Contracts and Public API]] | released; **a real polkit dialog, the systemd units and the pacman hook not seen yet** |
+| ewe depends on `eep>=0.5.0beta`; the launcher drops anything inside a `*.eep/` folder; phase 90 checks eep 0.5 and `/Applications` | [[ewe Desktop]] | released; not run in the nest |
+| Komble installs and removes catalog apps through eep; other AppImages through `eep add` | [[Komble]] | released; **not tried against a real eep 0.5** |
+| ewe Files: Applications is `/Applications`, an app's folder is one tile, Delete = `eep remove` | [[ewe-apps]] | released |
+| decision 85 | [[Apps Live in Applications — libraries do not]] | recorded |
+
+**Open:** the owner's real machine (`sudo pacman -Syu`, then install and
+remove an app from Komble and by dropping a card); the website still
+describes eep 0.4 (`/apps/`, `/docs/repositories/`); Komble calling
+`eep install` for what it installs with pacman itself; ewe Files' Install
+window for an arch card; the launcher's `~/Applications` filter is a
+migration to drop once no eep older than 0.5 is left.
 
 ## 2026-11-28 — Shaun under the merged bar (ewe 0.52.1, ewe.companion 0.7.1, ewe Settings 0.27.1) — released
 
@@ -152,7 +207,6 @@ paired phone. **The deploy-order trap** bit once: ewe Mobile run against eep
 **Open:** the release key and getting the APK onto other phones; the screen
 inside ewe Mobile's window; whether the link drops come back now the stock app
 is gone; some banking apps refuse to run while Developer options is on ([[Open Questions]]).
-eep 0.4.0-beta (AppImage cards, eep#4) is documented in ewe-map#51, still open.
 
 ## 2026-11-26 — the Remote page works (ewe Mobile 0.1.1), the phone is a place in ewe Files (ewe-apps 0.5.0), RFC-012 accepted — released
 
@@ -208,6 +262,26 @@ install the app from the private release (`gh release download v0.1.0-beta
 one message from it. **When the repo goes public:** add `ewe-mobile` to
 ewe-repo's publish list (opt-in, like ewe-safe) and to the website's apps.
 
+## 2026-11-23 — AppImages are cards (eep 0.4, ewe-apps 0.4.2) — released
+
+The owner: "give an answer if we can manage appimages same way as we are
+doing it for eep", then "start doing appimages same as eep apps", then
+"release". **Released 2026-11-23:** eep `v0.4.0-beta` (eep#4, the merge
+`1b8efa7`); ewe-apps `v0.4.2-beta` (ewe-apps#8, the merge `0896c6c`);
+`[ewe]` publish run 45230115798. The two ship together: an older ewe Files
+shows an AppImage card as installing for ever. (Recorded 2026-12-03; it was
+in ewe-map#51, which never merged.)
+
+| what | where | state |
+|---|---|---|
+| A card `source = "appimage"`: `url`, `sha256`, `size`, `repo`; `out` relative to eep's data folder | [[eep]] | released |
+| An `.AppImage` dropped into Applications (or `eep add <file>`) becomes an app; a newer file moves the same card | [[eep]] | released |
+| Unpacked once, run from the tree; updates from a card's `repo` | [[eep]] | released |
+| The ready rule: the root link's target ends with the card's `out` | [[eep]], [[ewe-apps]] | released |
+| Komble still installs AppImages its own way | [[Komble]] | done in Komble 0.27 (2026-11-30: through `eep add`) |
+| AppImage apps in eep's own index | [[eep]] | done in eep 0.5 (114 AppImages) |
+| Double-clicking an `.AppImage` in ewe Files opens the Run dialog | [[ewe-apps]] | inside Applications a click asks eep (ewe-apps 0.6); elsewhere still the Run dialog |
+
 ## 2026-11-23 — faster to open, one Open with, thirty small bugs (ewe-apps 0.4.1) — released
 
 The owner: "i think open with options dialog not really ewe design. Fix it
@@ -225,7 +299,7 @@ Open with (`AppChooser.qml`) already was the design system's card.
 | ewe Files: a copy pasted into its own folder with Replace deleted the file; a merge with Skip deleted the skipped files; a lock-up between a finishing job and the list; half files after Stop | [[ewe-apps]] | fixed, tested |
 | ewe Viewer: no flash at 100 % between pictures, a touchpad swipe zooms as far as it travels, the picture toolbar folds, comics / books / PDF tabs / Markdown links | [[ewe-apps]] | released |
 | Shortcuts match the letter on the key: Ctrl+C, V, X… on the Georgian layout and under Caps Lock | [[ewe-apps]] | released, unit-tested |
-| AppImages as cards (`source = "appimage"` in eep) — asked, answered "yes, about 2–3 days", not started | [[eep]] | open |
+| AppImages as cards (`source = "appimage"` in eep) — asked, answered "yes, about 2–3 days" | [[eep]] | done the same day — eep 0.4.0-beta (above) |
 | The owner's real machine: `sudo pacman -Syu`, then a real touchpad, a real Georgian layout, how opening feels with the GPU | — | open |
 
 ## 2026-11-23 — installing shows (eep 0.3, ewe-apps 0.4, ewe 0.49.1) — released
@@ -989,8 +1063,8 @@ flowchart LR
 - [[ewe-browser]] — **0.4.0-beta released 2026-10-18** (wave 2); open: screen sharing, external protocol links, USB/HID/serial choosers, Storage Access prompts, extension menu items, a real-touchpad check of the swipe
 - [[Roadmap — ewe-safe]] — **Safe 0.2.0-beta released 2026-10-15** (passkeys, SSH agent, an `op`-like CLI; with ewe 0.28.0-beta and ewe browser 0.2.0-beta); **Safe 0.1.0-beta released 2026-10-15** (with ewe 0.27.0-beta); RFC-008 accepted 2026-10-14; phase 0 spike GO with five conditions (own merge, a write guard, tracked deletes, never quick-xml `overlapped-lists`, own TOTP); phase 1 done (the engine, `ewe-safed`, the `ewe-safe` CLI, the `[safe]` domain, provider `ewe` in the Passwords plugin; Super+P fills from a real safe in the nested harness); left in phase 2: unlock with login/fingerprint, the Komble listing, site docs
 - [[Roadmap — Distro and Repo]] — repo signing, standalone release; the ISO is 0.16.0-beta (2026-11-19, the trim + password sign-in) once tagged
-- [[ewe-apps]] — **0.1.0-beta released 2026-11-19** (ewe Files, ewe Player, ewe Viewer); open: skip WebKitGTK's `org.webkit.*` MPRIS player in the shell's now-playing, drag-and-drop not exercised headless, a git remote for the repo
-- [[eep]] — **0.1.0-beta released 2026-11-22**; open: real GPU (B11), a real boot with the package, the first CI patch set, more apps in `catalog/apps.toml`
+- [[ewe-apps]] — **0.7.0-beta released 2026-12-03** (Make an app); 0.6.0-beta 2026-11-30 (`/Applications`); 0.1.0-beta 2026-11-19 (ewe Files, ewe Player, ewe Viewer); open: skip WebKitGTK's `org.webkit.*` MPRIS player in the shell's now-playing, drag-and-drop not exercised headless, a git remote for the repo
+- [[eep]] — **0.6.0-beta released 2026-12-03** (an archive becomes an app); 0.5.0-beta 2026-11-30 (apps live in `/Applications`, three sources, 285 apps); 0.1.0-beta 2026-11-22; open: a real polkit dialog, the systemd units and pacman hook on a real boot, Toolbox's self-update inside eep's tree, real GPU (B11) for Nix apps, the website's eep pages
 - [[Open Questions]] — deliberately unresolved
 
 ## Related
