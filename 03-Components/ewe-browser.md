@@ -8,6 +8,10 @@ up: "[[Home]]"
 
 # ewe-browser — the browser, files and music app
 
+> **Since ewe 0.54 (2026-12-04) not ewe's browser any more**: ewe Web is
+> ([[ewe Web Is the Browser — a pacman package]], decision 88). This one stays
+> in `[ewe]` as an opt-in package; machines that have it keep its updates.
+
 `~/Projects/ewe/ewe-browser` · [github.com/prj786/ewe-browser](https://github.com/prj786/ewe-browser) ·
 Electron 44 (castlabs ECS build, Chromium 152) + Solid · GPL-3.0-only ·
 **0.4.0-beta** released 2026-10-18 (0.3.0-beta on 2026-10-17, 0.2.2-beta and 0.2.1-beta on 2026-10-16, 0.2.0-beta on 2026-10-15, 0.1.0-beta on 2026-10-14)

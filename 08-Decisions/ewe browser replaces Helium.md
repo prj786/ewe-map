@@ -8,6 +8,10 @@ up: "[[Decision Index]]"
 
 # ewe browser replaces Helium
 
+> **2026-12-04:** the default browser is ewe Web now, the Electron ewe
+> browser an opt-in package — [[ewe Web Is the Browser — a pacman package]]
+> (decision 88).
+
 **Decided 2026-10-14** by the lead. ewe's browser is now **ewe browser**
 ([[ewe-browser]]), a first-party app shipped like Komble: its own repo and
 release, collected by ewe-repo's `publish`, a dependency of the `ewe`

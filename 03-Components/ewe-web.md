@@ -6,43 +6,53 @@ title: ewe-web
 up: "[[Home]]"
 ---
 
-# ewe Web — ewe's browser on Firefox's engine (an eep app)
+# ewe Web — ewe's browser on Firefox's engine
 
 `~/Projects/ewe/ewe-web` (the checkout's folder is `ewe-browser-next`;
 `ewe-web` links to it) · [github.com/prj786/ewe-web](https://github.com/prj786/ewe-web)
 (public, MPL-2.0; renamed from `ewe-browser-next` 2026-12-03).
-**0.1.0-beta released 2026-12-03** (Gecko 161.0.1; tag `v0.1.0-beta` on
-the merge `fd886ec`; an AppImage + `ewe-web.eep`) — [[ewe Web — Firefox's engine, an eep app]],
-decision 87. The plan is RFC-013 (`ewe/docs/RFC-013-browser-engine.md`,
+**0.2.0-beta released 2026-12-04** (Gecko 161.0.1; tag `v0.2.0-beta` on
+the merge `1017bf0`): **ewe's browser** — the pacman package `ewe-web` that
+`ewe` 0.54 depends on ([[ewe Web Is the Browser — a pacman package]],
+decision 88); 0.1.0-beta (2026-12-03) was an eep app beside the Electron
+browser ([[ewe Web — Firefox's engine, an eep app]], decision 87). The plan is RFC-013 (`ewe/docs/RFC-013-browser-engine.md`,
 accepted 2026-12-02): fork Firefox's release tarball thinly, ewe's look in
 chrome JS/CSS, ewe's logic in a Rust sidecar.
 
-It installs **beside** the Electron [[ewe-browser]] (which `ewe` still
-depends on) and shares nothing with it: binary, Wayland app id, launcher
-entry and icon `ewe-web`, sidecar `ewe-web-core`, profile
-`~/.mozilla/ewe-web`.
+It shares nothing with the Electron [[ewe-browser]] (opt-in since ewe
+0.54): binary, Wayland app id, launcher entry and icon `ewe-web`, sidecar
+`ewe-web-core`, profile `~/.mozilla/ewe-web`.
 
 ## Install and update
 
-An [[eep]] app (`source = "appimage"`): `eep install ewe-web` (eep's
-catalog, eep#10), or the release's `ewe-web.eep` dropped into
-`/Applications` / `eep add ewe-web.eep`. eep fetches the AppImage, checks
-its sha256, unpacks it into `/Applications/ewe Web.eep/app/` and adds the
-launcher entry (`eep run ewe-web`). Updates: the index (daily), or the
-card's `repo` asks `releases/latest`. **Releases must not be marked
-pre-release** (`releases/latest` skips them).
+**On ewe**: the pacman package `ewe-web` in `[ewe]`, a dependency of `ewe`
+(0.54+); `pacman -Syu` updates it. The package is made on the owner's
+machine by `tools/package.sh` (`packaging/arch/PKGBUILD`, makepkg on the
+AppImage's AppDir — Firefox does not build in CI) and attached to the
+release; ewe-repo's publish takes it from the newest release. It conflicts
+with `eep-ewe-web` (eep's copy of 0.1.0; pacman offers to remove it — then
+`eep remove ewe-web`, or just delete `/Applications/ewe Web.eep`).
+
+**Elsewhere**: `pacman -U` the release's package, or the AppImage through
+its eep card (`eep install ewe-web`, eep#10; `source = "appimage"`). Updates
+there: the card's `repo` asks `releases/latest`. **Releases must not be
+marked pre-release** (`releases/latest` skips them).
 
 ## What is in it
 
 | | where (`ewe/chrome/`) |
 |---|---|
-| the sidebar, workspaces, the command bar, compact, fullscreen | `EweBrowser.sys.mjs`, `EweSidebar.sys.mjs`, `ewe.css` |
+| start-up, theme, window decoration | `EweBrowser.sys.mjs` |
+| the sidecar link | `EweCore.sys.mjs` |
+| the sidebar, the command bar, compact, fullscreen, keys | `EweSidebar.sys.mjs`, `ewe.css` |
+| **workspaces**, incl. ones that browse from another computer (ewe Share), kept across restarts; `--ewe-remote-workspace` | `EweWorkspaces.sys.mjs`, `EweRemote.sys.mjs` |
+| **split view** — drag a tab onto the page; Ctrl ⇧ S; ⇧ ↵ in the command bar | `EweSplit.sys.mjs` |
 | Firefox's own pages (Settings, …) in ewe's look, live | `EwePages.sys.mjs`, `pages.css` |
-| Peek (Alt-click) and split view | `EwePeek.sys.mjs` |
+| Peek (Alt-click) | `EwePeek.sys.mjs` |
 | **the home page** (about:home, about:newtab): a search field + the most visited | `EweHome.sys.mjs`, `home/` |
 | **downloads**: a sidebar button with a ring, an ewe panel, the dock's record | `EweDownloads.sys.mjs` |
-| Safe (fill, save), remote workspaces | `actors/`, `EweSafe*.sys.mjs`, `EweRemote.sys.mjs` |
-| the sidecar: live theme, Safe, the ewe account | `rust/` → `ewe-web-core` |
+| Safe: fill, the list by itself on a known site's sign-in form, "Use a strong password", save (also a draft when the page is left) | `actors/`, `EweSafeList.sys.mjs`, `EweSafePrompt.sys.mjs`, `page/` |
+| the sidecar: live theme, Safe (drafts), the ewe account, `ewe-remote` | `rust/` → `ewe-web-core` |
 
 The chrome is loaded by Firefox's autoconfig (`ewe.cfg` beside the
 binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
@@ -56,6 +66,10 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
   windows never. Read by [[Dock Plugin]] 1.7.0 (with ewe-browser's).
 - The sidecar reads ewe Sync's `~/.config/ewe/cloud.json` (the account) —
   rule 6: nothing in ewe Web signs in or syncs.
+- `--ewe-remote-workspace <computer>` and Ctrl+Alt+→/← — ewe's shell calls
+  them ([[Contracts and Public API]], "ewe Web's entry points").
+- The pref `ewe.remote.containers` (computer id → container) is bound at
+  start-up, before any restored tab: a remote workspace fails closed.
 
 ## Build guard
 
@@ -69,10 +83,19 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
   made the button 358 px wide: the button has an id only.
 - Marionette's `navigate` never returns for a download: tests load it with
   `loadURI` from chrome.
+- Every package needs a **new build ID** (`application.ini`), or profiles
+  run the last release's cached chrome scripts; `tools/package.sh` writes one.
+- Workspaces: read the saved list and each tab's again on
+  `SSWindowRestored` (tabs open before their saved values come back).
+- Tab drags: Firefox's strip stops `dragstart` (listen in capture) and
+  selects the tab on `mousedown`; `ownerGlobal` is gone in 161.
+- Tests never run the real `ewe-remote` (`EWE_REMOTE_BIN` → nothing in
+  `tests/marionette.py`).
 - `mach package` needs the build's own app name in the tarball glob
   (`ewe-web-*.tar.xz`); the dev build carries 2.6 GB of debug symbols in
   libxul: `tools/package.sh` strips (the AppImage is 97 MB).
 
 ## Related
 
-- [[ewe-browser]] · [[eep]] · [[Dock Plugin]] · [[ewe Web — Firefox's engine, an eep app]]
+- [[ewe-browser]] · [[eep]] · [[Dock Plugin]] · [[ewe Web — Firefox's engine, an eep app]] ·
+  [[ewe Web Is the Browser — a pacman package]] · [[Four Fingers — ewe browser's workspaces]]

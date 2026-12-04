@@ -1924,6 +1924,54 @@ Building the app:
   release is a pre-release: eep asks `releases/latest`, which skips them.
   ewe Web's releases are normal releases.
 
+## ewe Web becomes the browser: Share, split by dragging, Safe (2026-12-04, ewe Web 0.2.0, ewe 0.54)
+
+[[ewe-web]] · [[ewe Web Is the Browser — a pacman package]] ·
+`ewe-web/docs/FEATURES.md` (0.2.0-beta).
+
+- **ewe Web forgot its workspaces at every restart** (0.1.0 too): tabs got a
+  workspace on `TabOpen`, before session restore put their saved one back,
+  and the window's list was read before it came back. Read both again on
+  SessionStore's `SSWindowRestored` (custom window and tab values are there
+  by then).
+- **A tab dropped on the page opened a new window** — Firefox detaches a tab
+  for any drop away from the strip whose `dropEffect` is `none`. ewe's drop
+  zone takes the drop and sets `move`.
+- **A `dragstart` listener on the document never heard a tab drag** —
+  Firefox's tab strip calls `stopPropagation()` in its own handler. Listen in
+  the capture phase and take the tab from the event's target (the data is
+  filled after you).
+- **The dragged tab was already the page in view** — Firefox selects a tab
+  on `mousedown`, before any drag. Remember the tab in view before the press.
+- **`tab.ownerGlobal` is undefined in Firefox 161 chrome code too** (not
+  only in actors): `tab.ownerDocument.defaultView`.
+- **A synthetic `dragend` at 0,0 with no drop effect tears the tab into a
+  window** in a test — set `dropEffect` as a drop on the strip would.
+- **A new release ran the old ewe chrome** — Firefox keeps compiled chrome
+  scripts in the profile's startupCache until the build ID changes, and a
+  release from the same engine build keeps it. `tools/package.sh` writes a
+  new `BuildID` into `application.ini` for every package.
+- **118 `ewe-remote tunnel` calls in a few seconds** — the tunnel came back
+  "ok" on a port that no longer answered; every failed load asked again and
+  reloaded. A tunnel that fails again within 5 s of opening is reported
+  ("Can’t reach …" + Try again), never retried by itself.
+- **A test ran the owner's real `ewe-remote`** (the sidecar finds it on
+  PATH / `~/.local/bin`) and wiped a hand-set tunnel. `tests/marionette.py`
+  now points `EWE_REMOTE_BIN` at nothing unless a test brings a stand-in.
+- **An explicit `userContextId: 0` must stay local** — only a new tab with
+  no container named (the command bar, New tab) takes the remote
+  workspace's; restore passes `bulkOrderedOpen` / `insertTab: false` /
+  `skipLoad`, links from other apps `fromExternal`.
+- **`hyprctl dispatch 'hl.dsp.send_shortcut({...})'` says `ok` for any
+  modifiers**, even nonsense — check what the window did (done in the nest
+  with the packaged ewe Web: Ctrl+Alt+→ → →, ← moved 0 → 1 → 2 → 1).
+- **Proactive Safe lists use Gecko's own events** (`DOMFormHasPassword`,
+  `DOMInputPasswordAdded`, `DOMPossibleUsernameInputAdded`): they fire
+  whatever `signon.*` says (only the username-only one needs
+  `signon.usernameOnlyForm.enabled`).
+- **eep's catalog cannot point at `[ewe]`**: `source = "arch"` resolves
+  against Arch's own repositories only, so ewe Web stays an AppImage there.
+
 ## Apps in /Applications, apps made from archives (2026-11-30 / 2026-12-03, eep 0.5 / 0.6)
 
 [[Apps Live in Applications — libraries do not]] ·

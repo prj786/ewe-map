@@ -4,7 +4,7 @@
   "generated": "2026-12-03",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.53.1-beta",
+    "ewe_de": "0.54.0-beta",
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.27.0-beta",
@@ -13,7 +13,7 @@
     "target_1_0": "Dolly",
     "ewe_settings": "0.27.1-beta",
     "ewe_browser": "0.9.0-beta",
-    "ewe_web": "0.1.0-beta",
+    "ewe_web": "0.2.0-beta",
     "plugin_api": 3,
     "addons": {
       "ewe.clipboard": "1.3.0",
@@ -63,7 +63,8 @@
     "release_2026_11_28_shaun_notch": "Shaun under the merged bar: ewe 0.52.1-beta (ewe#106, 348d73b; [ewe] publish run 46170444773) vendoring ewe.companion 0.7.1 (ewe-plugin-companion#9, f2f9cef: the notch hangs from the top edge while Shell.barMerged) + ewe-settings 0.27.1-beta (ewe-settings#32, b1a2b88: Find a setting's reveal stops when its result is replaced); the owner's \"heading changes fast\" did not reproduce",
     "release_2026_11_30_applications": "apps live in /Applications (decision 85, amends 74 and 75): eep 0.5.0-beta (eep#6, b0a3d1e; full index by publish-index run 46420371380) + ewe 0.53.0-beta (ewe#107, ac57319; depends on eep>=0.5.0beta) + komble 0.27.0-beta (komble-arch#28, 75acf92; installs and removes through eep) + ewe-apps 0.6.0-beta (ewe-apps#11, 1c4c138; Applications is /Applications, Delete = eep remove); [ewe] publish run 46425133417 (repository_dispatch) (tags in the Version Ledger)",
     "release_2026_12_03_archives": "an archive becomes an app (decision 86): eep 0.6.0-beta (eep#8, 53bc2d1; eep add <archive>, JetBrains Toolbox per user, Toolbox IDE cards) + ewe-apps 0.7.0-beta (ewe-apps#12, de53d2f; ewe Files: Make an app, only with eep --version >= 0.6.0); [ewe] publish run 47124773455 (tags in the Version Ledger)",
-    "release_2026_12_03_ewe_web": "ewe Web 0.1.0-beta (decision 87): prj786/ewe-web (renamed from ewe-browser-next), v0.1.0-beta on the merge fd886ec, a normal release (eep asks releases/latest) with ewe-web-0.1.0-beta-x86_64.AppImage + ewe-web.eep + SHA256SUMS; eep catalog [ewe-web] (eep#10, 24babfd; publish-index run 47141014998); ewe.dock 1.7.0 (ewe-plugin-dock#6, 738256f, vendored) in ewe 0.53.1-beta (ewe#108, v0.53.1-beta on 4090548) — the dock reads ~/.config/ewe-web/downloads.json beside ewe-browser's"
+    "release_2026_12_03_ewe_web": "ewe Web 0.1.0-beta (decision 87): prj786/ewe-web (renamed from ewe-browser-next), v0.1.0-beta on the merge fd886ec, a normal release (eep asks releases/latest) with ewe-web-0.1.0-beta-x86_64.AppImage + ewe-web.eep + SHA256SUMS; eep catalog [ewe-web] (eep#10, 24babfd; publish-index run 47141014998); ewe.dock 1.7.0 (ewe-plugin-dock#6, 738256f, vendored) in ewe 0.53.1-beta (ewe#108, v0.53.1-beta on 4090548) — the dock reads ~/.config/ewe-web/downloads.json beside ewe-browser's",
+    "release_2026_12_04_ewe_web_default": "ewe Web is the browser (decision 88): ewe Web 0.2.0-beta (ewe-web#4, v0.2.0-beta on the merge 1017bf0; assets ewe-web-0.2.0beta-1-x86_64.pkg.tar.zst + AppImage + ewe-web.eep + SHA256SUMS) and ewe 0.54.0-beta (ewe#109, v0.54.0-beta on b62bece) — ewe depends on ewe-web, ewe-browser opt-in; ewe-repo#11 (publish takes ewe-web, gate depend = ewe-web)"
   },
   "repos": [
     {
@@ -111,7 +112,7 @@
     },
     {
       "name": "ewe-web",
-      "role": "ewe Web: ewe's browser on Firefox's engine (RFC-013): the release tarball + a short patch queue, ewe's chrome in JS/CSS (sidebar, workspaces, command bar, Peek, split view, the home page, downloads, Safe), the ewe-web-core Rust sidecar; an eep app (AppImage + ewe-web.eep, eep install ewe-web) beside the Electron ewe-browser; 0.1.0-beta released 2026-12-03 (decision 87). Local checkout ewe-browser-next/ (ewe-web/ links to it).",
+      "role": "ewe Web: ewe's browser on Firefox's engine (RFC-013): the release tarball + a short patch queue, ewe's chrome in JS/CSS (sidebar, workspaces incl. ewe Share remote ones, command bar, Peek, split view by dragging, the home page, downloads, Safe), the ewe-web-core Rust sidecar; THE browser since ewe 0.54 — pacman package ewe-web in [ewe] that ewe depends on (decision 88), also an AppImage + ewe-web.eep for other systems; 0.2.0-beta released 2026-12-04. Local checkout ewe-browser-next/ (ewe-web/ links to it).",
       "stack": "Firefox 161 (Gecko) + chrome JS/CSS, Rust sidecar",
       "license": "MPL-2.0"
     },
@@ -940,7 +941,7 @@
     {
       "rfc": "RFC-013",
       "topic": "the browser becomes a Firefox fork: a thin patch queue over the release tarball, ewe's look in chrome JS/CSS, ewe's logic in a Rust sidecar beside the engine",
-      "status": "accepted 2026-12-02 (ewe/docs/RFC-013-browser-engine.md); Phase 0 run 2026-12-02/03; the first release, ewe Web 0.1.0-beta, released 2026-12-03 as an eep app beside ewe-browser (decision 87); cut-over not started"
+      "status": "accepted 2026-12-02 (ewe/docs/RFC-013-browser-engine.md); Phase 0 run 2026-12-02/03; the first release, ewe Web 0.1.0-beta, released 2026-12-03 as an eep app beside ewe-browser (decision 87); cut-over done 2026-12-04: ewe Web 0.2.0-beta is the pacman package ewe depends on (decision 88)"
     }
   ],
   "sync_contract": {
