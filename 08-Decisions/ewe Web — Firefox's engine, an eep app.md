@@ -8,6 +8,10 @@ up: "[[Decision Index]]"
 
 # ewe Web — Firefox's engine, an eep app
 
+> **Amended 2026-12-04 by decision 88** ([[ewe Web Is the Browser — a pacman package]]):
+> ewe Web is ewe's browser now, a pacman package `ewe` depends on; the
+> "ships from eep, beside ewe-browser" part below no longer holds.
+
 **Decided 2026-12-03** (owner: "now i want you to add home page ewe like
 one simple with search bar and most visited webpages, also its own
 download view which will work with dock. after that lets release it. call

@@ -8,6 +8,11 @@ up: "[[Decision Index]]"
 
 # A four-finger swipe switches ewe browser's workspaces (#41)
 
+> **2026-12-04 (ewe 0.54):** on an **ewe Web** window the swipe sends
+> Ctrl+Alt+→ / ← (`hl.dsp.send_shortcut`, no process per swipe); the
+> Electron browser keeps `ewe-browser workspace next|prev` —
+> [[ewe Web Is the Browser — a pacman package]].
+
 **Decided 2026-10-18** by the owner (wave 2), **released in ewe
 0.30.0-beta** (ewe#62) with **ewe browser 0.4.0-beta** (the `workspace`
 verb, ewe-browser#13).

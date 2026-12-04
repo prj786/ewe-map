@@ -446,6 +446,27 @@ browser:** ewe's `hyprland.lua` runs `ewe-browser workspace next|prev` on a
 4-finger swipe ([[Four Fingers — ewe browser's workspaces]], ewe
 0.30.0-beta; ~45 ms), and Shaun runs the rest (0.2.0-beta).
 
+### ewe Web's entry points (ewe Web 0.2.0-beta, ewe 0.54 — decision 88)
+
+ewe Web has **no verb CLI** (it is Firefox: anything on its command line is
+Firefox's). What ewe's shell relies on, and may only be added to:
+
+- **`ewe-web --ewe-remote-workspace <computer>`** — the computer's id or
+  name as `ewe-remote status` lists it; opens (or makes) the workspace that
+  browses from it in the window used last. A running ewe Web gets it from
+  the second launch and opens no window of its own; one it cannot browse
+  from (not paired, not sharing, this computer) is a toast. Caller: ewe's
+  `RemoteState.qml` *Browse from*.
+- **Ctrl+Alt+→ / ←** — the next / previous workspace. Caller: ewe's
+  four-finger swipe, by `hl.dsp.send_shortcut({ mods = "CTRL ALT", key,
+  window })` to an `ewe-web` window.
+- **Desktop id, binary, WM class `ewe-web`**; the profile
+  `~/.mozilla/ewe-web`; the dock's downloads record
+  `~/.config/ewe-web/downloads.json` (decision 87).
+- **Its sidecar's tools** are `ewe-remote` (`status`, `tunnel <id>`; JSON,
+  `EWE_REMOTE_BIN`) and Safe's socket (`generate` for "Use a strong
+  password"); it never talks SSH itself.
+
 ### The companion's protocol additions (P2.9 — ewe-companion#1, released in 0.1.0-beta)
 
 `ewe-companion/docs/PROTOCOL.md`: `chat.reply` gains **`rows`** (what a
