@@ -44,11 +44,13 @@ key–value, avatars, breadcrumbs, spinners, progress bars/rings, meters,
 skeletons, steps, accordion, tabs, table, menus/menu buttons/context
 menus, popovers, rich tooltips, dialogs + modal, sheets, toasts, calendar,
 date/time pickers, file drop, the app shell) — plus `ewe::focus` (rings,
-Tab/arrows/Enter/Space), ellipsis, `ewe::motion`, `ewe-desktop`. 187
-tests; `ewe-shot` shoots every gallery page in both schemes, with
+Tab/arrows/Enter/Space), ellipsis, `ewe::motion`, `ewe-desktop`. 204
+tests; one API vocabulary written down in `crates/libewe/API.md` (`on_press`,
+`on_toggle`, `on_change`, `on_select`, `on_close`; `ControlSize`/`IconSize`;
+shared field props; `close_button`/`close_on_outside_click`) — follow it; `ewe-shot` shoots every gallery page in both schemes, with
 `--click/--key` steps for open overlays. Verified in the nested Hyprland
 harness: the window maps in ~0.2 s, 86 MB PSS (release), single instance,
-live Dark → Light. A review pass runs on `feat/review`. Not done: the
+live Dark → Light. Fable's review fixed 8 high and 10 medium issues. Not done: the
 screen-reader tree (iced has none), DateTimePicker as one widget (a date
 picker and a time field exist), scroll-into-view on focus.
 
