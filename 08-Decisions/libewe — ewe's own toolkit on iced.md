@@ -1,0 +1,62 @@
+---
+tags:
+  - ewe-map
+  - decisions
+title: libewe — ewe's own toolkit on iced
+up: "[[Decision Index]]"
+---
+
+# libewe — ewe's own toolkit on iced (92)
+
+**Decided 2026-12-05** (owner: "now i want you to work on toolkit like libewe
+which will be based on iced rust framework, you can search for system76
+popos desktop management so we can follow its steps. but everything must be
+ewe specific. we need everything that toolkit can do. so will rebuild apps
+on it. later."). The plan is **RFC-014** (`ewe/docs/RFC-014-libewe.md`);
+the code is [[libewe]].
+
+- ewe gets **its own UI toolkit**, `libewe` (`prj786/libewe`), built on
+  **upstream iced 0.14** (crates.io, MIT) — the way System76 built
+  libcosmic for COSMIC, but **not on libcosmic**: libcosmic is git-only (no
+  crates.io releases), rides a fork of iced 790 commits behind upstream,
+  pulls 55 crates from 12 git repos, and brings COSMIC's own theme, config
+  and fonts — a second source of looks and settings beside
+  `theme-tokens.json` and `ewe.conf`.
+- **The look comes from the shell's own token file**
+  (`~/.config/quickshell/theme-tokens.json`, written by `ewe-theme`), read
+  and watched by the toolkit-free crate `ewe-tokens`; every iced widget is
+  drawn through ewe classes (roles, not values). No copy of `tokens.css` in
+  app repos.
+- **ewe's apps will be rebuilt on it, one at a time, later** — the process
+  split stands ([[Process Split — Shell vs Apps]]: the shell stays QML, the
+  big UIs stay separate processes); what changes, app by app, is their
+  toolkit: Tauri + a web view → libewe. Proposed order (RFC-014 §6): ewe
+  Sync first, then Settings, Komble, Safe, Mobile, Files/Viewer; Mail and
+  Player last (HTML bodies, video, PDFs need a backend spike each).
+- Layer-shell surfaces stay in the shell (house rule 3); libewe makes
+  windows only.
+
+## Why
+
+One web engine per app is the floor of our memory use (Komble 340 MB PSS
+vs 86 MB for a libewe window, measured 2026-12-05), the design system is
+copied into nine repos, and web-view quirks (dialog blinks, focus, pickers)
+are not ours to fix. A native toolkit with the design system built in gives
+one look, live theming like the shell's, and a window in 0.2 s.
+
+## What it costs
+
+- **No screen-reader tree yet** — upstream iced has no accessibility
+  (accesskit PRs open); libcosmic's fork has one. Tracked, not forked.
+- An iced 0.15 migration is coming (done once, in libewe).
+- Apps that need web content, video or PDFs move last.
+
+## Open (owner)
+
+Licence (MPL-2.0 for now, like libcosmic — or GPL-3.0 like ewe-apps), the
+repo's visibility (private first, the usual rule), and which app goes first.
+
+## Related
+
+- [[libewe]] · [[Design System]] · [[Process Split — Shell vs Apps]] ·
+  [[Foundation Choices]] · [[Decision Index]]

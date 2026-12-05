@@ -223,6 +223,12 @@
       "role": "ewe Mail: Gmail and any other account in one inbox, one window (binary ewe-mail-app); public; 0.1.0-beta released 2026-11-27, preinstalled since ewe 0.51.0-beta (in [ewe])",
       "stack": "Tauri 2.12 + Svelte 5 + Tailwind 4, Rust",
       "license": "MIT"
+    },
+    {
+      "name": "libewe",
+      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme); local only, 0.1.0-alpha.1, unreleased; ewe's apps move to it one at a time (RFC-014, decision 92)",
+      "stack": "Rust, iced 0.14",
+      "license": "MPL-2.0 (to be confirmed)"
     }
   ],
   "rules": [
@@ -943,6 +949,11 @@
       "rfc": "RFC-013",
       "topic": "the browser becomes a Firefox fork: a thin patch queue over the release tarball, ewe's look in chrome JS/CSS, ewe's logic in a Rust sidecar beside the engine",
       "status": "accepted 2026-12-02 (ewe/docs/RFC-013-browser-engine.md); Phase 0 run 2026-12-02/03; the first release, ewe Web 0.1.0-beta, released 2026-12-03 as an eep app beside ewe-browser (decision 87); cut-over done 2026-12-04: ewe Web 0.2.0-beta is the pacman package ewe depends on (decision 88)"
+    },
+    {
+      "rfc": "RFC-014",
+      "topic": "libewe: ewe's own UI toolkit on upstream iced, following libcosmic's steps but ewe-specific; ewe's apps rebuilt on it later",
+      "status": "accepted 2026-12-05 (owner request; ewe/docs/RFC-014-libewe.md); Phase 0 built the same day (local, unpushed); Phase 1 in progress; open: licence, repo visibility, first app"
     }
   ],
   "sync_contract": {

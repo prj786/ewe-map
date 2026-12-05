@@ -2152,3 +2152,15 @@ Building the app:
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
   [[Roadmap — ewe-cast]] · [[Plugin System]] · [[Quiet Lid — touch only a disabled panel]] ·
   [[Overview Takes the Screen]] · [[Roadmap — ewe-safe]]
+
+## A second libewe window instead of the first one raised (2026-12-05)
+
+**Symptom:** launching a libewe app twice gives two windows; `busctl --user
+list` shows `org.ewe.<id>` owned by the NEWER process. **Cause:** zbus 5's
+`BitFlags::<RequestNameFlags>::default()` is `AllowReplacement |
+ReplaceExisting | DoNotQueue`, and `connection::Builder::name()` uses it:
+every new launch replaced the owner instead of getting `EXISTS`. **Fix:**
+`.allow_name_replacements(false).replace_existing_names(false)` on the
+builder (libewe `app/single.rs`). Watch `NameOwnerChanged` with
+`dbus-monitor` to see a replacement (old → new in one signal). ([[libewe]])
+

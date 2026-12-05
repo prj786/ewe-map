@@ -15,6 +15,22 @@ Snapshot as of **2026-12-05**. Released 2026-12-05: **the general bug round** �
 `0.9.x` beta line and names the **1.0-beta release "Dolly"**.
 
 
+## 2026-12-05 — libewe: ewe's own toolkit on iced (RFC-014) — Phase 0 built
+
+The owner: build a toolkit like System76's libcosmic, on iced, everything
+ewe-specific, so ewe's apps can be rebuilt on it later. Research (libcosmic's
+architecture, iced 0.14, why not depend on libcosmic) and the plan are
+RFC-014 (`ewe/docs/RFC-014-libewe.md`, decision 92). **Built** in
+`~/Projects/ewe/libewe` (local, not pushed): `ewe-tokens` (the shell's token
+file, typed and watched), the `ewe::Theme` with every iced Catalog in ewe
+classes, Geist/Lucide embedded, the type scale, Button/Icon button/List/
+Side navigation/Header bar/Page/App shell, the runtime (`--version` JSON,
+single instance `org.ewe.<id>`, app id, live theme), `ewe-gallery` and
+`ewe-shot` (headless PNGs in both schemes). Measured in the nest: a window
+in ~0.2 s, 86 MB PSS (Komble today: 340 MB). **In progress:** every other
+component, keyboard focus + ellipsis, motion, desktop integration
+(branches `feat/*`). **Open (owner):** licence, repo visibility, first app.
+
 ## 2026-12-05 — the general bug round (ewe 0.55.0-beta, Komble 0.28.0-beta, ewe Web 0.2.1-beta) — released
 
 The owner's list: ewe Web has no logo; slow to turn on after hibernation; a
