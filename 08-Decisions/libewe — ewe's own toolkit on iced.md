@@ -51,10 +51,14 @@ one look, live theming like the shell's, and a window in 0.2 s.
 - An iced 0.15 migration is coming (done once, in libewe).
 - Apps that need web content, video or PDFs move last.
 
-## Open (owner)
+## Licence and visibility (owner, 2026-12-05)
 
-Licence (MPL-2.0 for now, like libcosmic — or GPL-3.0 like ewe-apps), the
-repo's visibility (private first, the usual rule), and which app goes first.
+"use gpl. it must be opensource": **GPL-3.0-or-later**, and the repository
+is **public from day one** at `github.com/prj786/libewe` (overrides the
+private-first rule, like ewe Web). Before any app is ported, the toolkit is
+made complete — every app-side card, the capabilities real apps need, and
+the developer kit (RFC-014 Phase 1b). The first app is still open (ewe Sync
+proposed).
 
 ## Related
 

@@ -8,8 +8,8 @@ up: "[[Home]]"
 
 # libewe — ewe's toolkit (iced + the design system)
 
-`~/Projects/ewe/libewe` · `prj786/libewe` (**local only, not pushed** as of
-2026-12-05; private first). Version **0.1.0-alpha.1**, unreleased. The plan
+`~/Projects/ewe/libewe` · [github.com/prj786/libewe](https://github.com/prj786/libewe)
+(**public**, GPL-3.0-or-later, since 2026-12-05; CI on Arch: fmt, clippy, tests, docs, gallery shots). Version **0.1.0-alpha.1**, unreleased. The plan
 is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
 [[libewe — ewe's own toolkit on iced]] (92).
 

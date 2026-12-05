@@ -226,9 +226,9 @@
     },
     {
       "name": "libewe",
-      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme); local only, 0.1.0-alpha.1, unreleased; ewe's apps move to it one at a time (RFC-014, decision 92)",
+      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased; ewe's apps move to it one at a time (RFC-014, decision 92)",
       "stack": "Rust, iced 0.14",
-      "license": "MPL-2.0 (to be confirmed)"
+      "license": "GPL-3.0-or-later"
     }
   ],
   "rules": [
@@ -953,7 +953,7 @@
     {
       "rfc": "RFC-014",
       "topic": "libewe: ewe's own UI toolkit on upstream iced, following libcosmic's steps but ewe-specific; ewe's apps rebuilt on it later",
-      "status": "accepted 2026-12-05 (owner request; ewe/docs/RFC-014-libewe.md); Phase 0 built the same day (local, unpushed); Phase 1 in progress; open: licence, repo visibility, first app"
+      "status": "accepted 2026-12-05 (ewe/docs/RFC-014-libewe.md); Phases 0+1 built and reviewed the same day; public at github.com/prj786/libewe under GPL-3.0-or-later (owner); Phase 1b (complete before porting) in progress; first app open"
     }
   ],
   "sync_contract": {
