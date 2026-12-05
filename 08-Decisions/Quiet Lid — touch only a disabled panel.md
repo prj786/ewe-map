@@ -45,6 +45,14 @@ buffered `os.read` now, `tests/logind-bridge-test.py`, 17 checks).
 Real-hardware check still pending on the user's laptop (nested harness has
 no lid).
 
+**Amended 2026-12-05 — [[Full Monitor Rules — never a dark desk]] (89).**
+"Its saved spec" never relit the panel: Hyprland 0.57 merges `hl.monitor()`
+into the old rule, and the saved spec did not say `disabled = false`. Every
+enabled statement now says `disabled`, `transform` and `mirror`; `FALLBACK`
+is no display; and the panel is lit before a sleep, when the last external
+goes, and on a wake with the lid open. The rule above — touch only a panel
+that is actually disabled — stands.
+
 ## Related
 
 - [[Decision Index]] · [[Shell Singletons]] · [[ewe-settings]] · [[Troubleshooting Knowledge]]
