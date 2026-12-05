@@ -4,16 +4,16 @@
   "generated": "2026-12-03",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.54.0-beta",
+    "ewe_de": "0.55.0-beta",
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
-    "komble": "0.27.0-beta",
+    "komble": "0.28.0-beta",
     "ewe_sync": "0.18.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
     "ewe_settings": "0.27.1-beta",
     "ewe_browser": "0.9.0-beta",
-    "ewe_web": "0.2.0-beta",
+    "ewe_web": "0.2.1-beta",
     "plugin_api": 3,
     "addons": {
       "ewe.clipboard": "1.3.0",
@@ -64,7 +64,8 @@
     "release_2026_11_30_applications": "apps live in /Applications (decision 85, amends 74 and 75): eep 0.5.0-beta (eep#6, b0a3d1e; full index by publish-index run 46420371380) + ewe 0.53.0-beta (ewe#107, ac57319; depends on eep>=0.5.0beta) + komble 0.27.0-beta (komble-arch#28, 75acf92; installs and removes through eep) + ewe-apps 0.6.0-beta (ewe-apps#11, 1c4c138; Applications is /Applications, Delete = eep remove); [ewe] publish run 46425133417 (repository_dispatch) (tags in the Version Ledger)",
     "release_2026_12_03_archives": "an archive becomes an app (decision 86): eep 0.6.0-beta (eep#8, 53bc2d1; eep add <archive>, JetBrains Toolbox per user, Toolbox IDE cards) + ewe-apps 0.7.0-beta (ewe-apps#12, de53d2f; ewe Files: Make an app, only with eep --version >= 0.6.0); [ewe] publish run 47124773455 (tags in the Version Ledger)",
     "release_2026_12_03_ewe_web": "ewe Web 0.1.0-beta (decision 87): prj786/ewe-web (renamed from ewe-browser-next), v0.1.0-beta on the merge fd886ec, a normal release (eep asks releases/latest) with ewe-web-0.1.0-beta-x86_64.AppImage + ewe-web.eep + SHA256SUMS; eep catalog [ewe-web] (eep#10, 24babfd; publish-index run 47141014998); ewe.dock 1.7.0 (ewe-plugin-dock#6, 738256f, vendored) in ewe 0.53.1-beta (ewe#108, v0.53.1-beta on 4090548) — the dock reads ~/.config/ewe-web/downloads.json beside ewe-browser's",
-    "release_2026_12_04_ewe_web_default": "ewe Web is the browser (decision 88): ewe Web 0.2.0-beta (ewe-web#4, v0.2.0-beta on the merge 1017bf0; assets ewe-web-0.2.0beta-1-x86_64.pkg.tar.zst + AppImage + ewe-web.eep + SHA256SUMS) and ewe 0.54.0-beta (ewe#109, v0.54.0-beta on b62bece) — ewe depends on ewe-web, ewe-browser opt-in; ewe-repo#11 (publish takes ewe-web, gate depend = ewe-web)"
+    "release_2026_12_04_ewe_web_default": "ewe Web is the browser (decision 88): ewe Web 0.2.0-beta (ewe-web#4, v0.2.0-beta on the merge 1017bf0; assets ewe-web-0.2.0beta-1-x86_64.pkg.tar.zst + AppImage + ewe-web.eep + SHA256SUMS) and ewe 0.54.0-beta (ewe#109, v0.54.0-beta on b62bece) — ewe depends on ewe-web, ewe-browser opt-in; ewe-repo#11 (publish takes ewe-web, gate depend = ewe-web)",
+    "release_2026_12_05_general_bugs": "the general bug round (decisions 89-91): ewe 0.55.0-beta (ewe#110, merge 05524c9; ewe.dock 1.7.1, ewe-plugin-dock#7), Komble 0.28.0-beta (komble-arch#29, merge b23a337), ewe Web 0.2.1-beta (ewe-web#5, merge 5e76b38); app icons after install, full monitor rules + no dark desk across sleep, lz4 + 1/3-RAM hibernation, old browser startup entry dropped, Komble Installed = Applications cards, ewe Web sidebar drags + group hover + low-memory prefs"
   },
   "repos": [
     {

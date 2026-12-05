@@ -2065,6 +2065,88 @@ Building the app:
 - **Testing `eep gc`** — never in a sandboxed home on a machine with Nix: it
   runs the real `nix-store --gc`.
 
+## The general bug round (2026-12-05: icons, lid, wake, hibernation, RAM)
+
+- **An app installed while the shell runs has a generic icon** (ewe Web
+  after the 0.54 upgrade: an orange Reversal icon on its dock chip, in the
+  launcher and the Overview — "ewe-web has no logo"). Qt reads each icon
+  theme's `icon-theme.cache` once per process and trusts that snapshot: an
+  icon added later stays "missing" even after `gtk-update-icon-cache`
+  (proven with PySide6 — only `QIcon.setThemeSearchPaths` drops it, and QML
+  cannot call that). Fix (ewe 0.55): `desktop-entries.py` (re-run on every
+  app-list change) also maps each entry's Icon name to its hicolor/pixmaps
+  file (`icons`); `Globals.appIconPath(name, fallback)` — `Shell.appIconPath`
+  for plugins, Dock 1.7.1's apps panel — uses it when
+  `Quickshell.iconPath(name, true)` comes back empty, so a themed icon still
+  wins. **Repro in the nest:** the sandbox's hicolor needs an
+  `icon-theme.cache` when qs starts (`gtk-update-icon-cache -t`), else Qt
+  scans the folder on every lookup and the bug does not show.
+- **The built-in panel stays black after opening a docked laptop.**
+  Hyprland 0.57's `hl.monitor()` MERGES into the rule it holds for the
+  output; `HyprMon.luaArgs` left `disabled` out of an enabled spec, so the
+  saved-layout path (`Lid._open`, the re-assert, Reset displays) kept the
+  lid's `disabled = true`. Only the preferred/auto fallback (which says
+  `disabled = false`) ever relit it — when the set's key missed because
+  Hyprland's `FALLBACK` output was in the list. Fix:
+  [[Full Monitor Rules — never a dark desk]] (89). Journal: `lid: opened —
+  re-enabling eDP-1 with the saved layout` (now WARN), and an ERROR
+  `… is still disabled — forcing it on` if it ever happens again.
+- **"Hyprland crash screen" after waking** is `/usr/share/hypr/lockdead.png`
+  ("the lockscreen app died"), not a crash (no Hyprland coredump in 10
+  boots). Hyprland paints it on any output without a lock surface once the
+  lock is older than `misc:lockdead_screen_delay` — counted from the lock's
+  creation, so always after a sleep. A wake into no display (panel blanked
+  + dock unplugged while asleep; qs logs `There are no outputs - creating
+  placeholder screen`) produced it. Fixed by never sleeping with every
+  output dark (89); `allow_session_lock_restore` + Lock retaking the lock
+  cover a shell that dies while locked.
+- **Testing lid/display logic:** nested outputs cannot really be disabled.
+  `tests/ewe-lid-nest-test.sh` fakes the monitors (`HS_FAKE_MONITORS`), the
+  logind bridge (`HS_FAKE_LOGIND`, FIFO `$HS_WORK/logind.ctl`) and the lid
+  sensor (`EWE_LID_STATE` — every re-check otherwise reads the dev laptop's
+  real, open lid and flips the simulated close back) and checks the
+  statements the shell asks for. **Always `HS_NO_SYSTEMCTL=1`:** a lid
+  close on battery runs `zzz.sh` → `systemctl suspend-then-hibernate`.
+- **Slow to turn on after hibernation, "sometimes"** = a lid shut longer
+  than `HibernateDelaySec` (2 h): the image was ~12.5 GB (the kernel's 2/5
+  RAM cap) read through LZO. Fix: [[Hibernation — lz4 and a third of RAM]]
+  (90). Check: `cat /sys/module/hibernate/parameters/compressor` shows
+  `[lz4]`; after a long sleep `journalctl -k -b -g Allocated` ≈ a third of
+  RAM. Resume time itself is not in the journal (the loading kernel's log
+  is discarded) — a stopwatch.
+- **The old Electron browser running at every login** (≈740 MB RSS, ≈410 MB
+  PSS, ewe-browser 0.9 an orphan since 0.54): its own "Start with ewe"
+  wrote `…/ewe-browser --background` into `apps.startup`. ewe-setup and
+  phase 60 drop that entry once (`startup-ewe-browser.done`,
+  `ewe-conf set --no-hooks` — it still regenerates `startup-apps.json`);
+  post_upgrade says `sudo pacman -Rns ewe-browser`. Test:
+  `tests/ewe-startup-migration-test.sh`. qs (HWM 356 MB vs 276 MB after 37 h)
+  and Hyprland showed no leak.
+- **ewe Web: a split half, a pair or a group label dragged onto the page
+  opened a new window.** Firefox's `handle_dragstart` puts the
+  `tab-split-view-wrapper` (not the pressed tab) in the DataTransfer, and a
+  label is no tab at all, so `EweSplit` hid its drop zone, the drop landed
+  unhandled and `handle_dragend` tore the pair/group off. Now the page takes
+  EVERY strip drag: a pairable tab pairs, anything else snaps back
+  (tearing a tab out still works by dropping outside the window). Grouping
+  had no cue because ewe.css blanks `.tab-background`; the target and the
+  held tab now take the group colour. The pin indicator sat in the flow and
+  pushed every row 53–107 px under the pointer — now it lies over the top
+  rows. A COLLAPSED group's hover painted the whole row (a XUL vbox
+  stretches `.tab-group-label-hover-highlight`): it hugs the label now.
+  Tests `tests/tab_drag.py` 6, `tests/groups.py` 4 (1/6 and 1/4 on 0.2.0).
+  Synthetic drags: one ExecuteAsyncScript per gesture (Firefox drops
+  `_dragData` after 1 s without a drag session), lock `:active`, screen
+  coordinates; Marionette turns `browser.tabs.unloadOnLowMemory` off in
+  test profiles, so read the shipped prefs file, not the live pref.
+- **ewe Web memory:** `ewe-web.js` turns on Firefox's low-memory tab
+  unloader (Linux ships it off), calls memory low at 10 % free, keeps 4
+  back/forward pages. The unloader skips tabs used in the last 10 min, the
+  tab in view, tabs with sound / PiP / a call, pinned tabs until last.
+- **Komble's Installed page** is the Applications folder's cards since
+  [[Komble Installed Is the Applications Folder]] (91): a card missing there
+  is a card `eep list --all` does not list.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

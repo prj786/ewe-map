@@ -147,6 +147,18 @@ installed; progress comes from eep's activity file; readiness per source
 from `eep doctor`. Without eep, or with an eep older than 0.5, everything
 is as before. Not yet tried against a real eep 0.5.
 
+## Installed is the Applications folder (0.28.0-beta, released 2026-12-05)
+
+Decision 91, [[Komble Installed Is the Applications Folder]]: the Installed
+page is a grid of the cards `eep list --all` lists (`eep_apps` reads each
+card's `icon_data`, cached per card), one quiet source line under each name;
+a click runs `eep run <id>` (`eep_start`, id-checked, its own process
+group); ⋯ / right-click: Open, then Remove (eep / Komble AppImage / pacman
+package — nothing for what `ewe` depends on, `pacman.rs` asks) or Hide (a
+found app). Packages without a card are listed under the grid; without eep
+the old lists (`InstalledLists.svelte`). `dev-mock.html`: `?nocards`,
+`?eepfail=start`.
+
 ## What Arch forced (not stylistic choices)
 
 Structural differences vs the earlier Debian-targeted build — Arch is not
