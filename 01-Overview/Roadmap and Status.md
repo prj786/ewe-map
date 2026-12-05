@@ -27,9 +27,12 @@ classes, Geist/Lucide embedded, the type scale, Button/Icon button/List/
 Side navigation/Header bar/Page/App shell, the runtime (`--version` JSON,
 single instance `org.ewe.<id>`, app id, live theme), `ewe-gallery` and
 `ewe-shot` (headless PNGs in both schemes). Measured in the nest: a window
-in ~0.2 s, 86 MB PSS (Komble today: 340 MB). **In progress:** every other
-component, keyboard focus + ellipsis, motion, desktop integration
-(branches `feat/*`). **Open (owner):** licence, repo visibility, first app.
+in ~0.2 s, 86 MB PSS (Komble today: 340 MB). **Phase 1 built the same
+day** by five parallel agents (Fable: the focus layer; Opus: controls,
+display, overlays, desktop integration) and merged: ~55 components, keyboard
+focus, ellipsis, motion, `ewe-desktop` (ewe.conf through `ewe-conf`, portals,
+notifications, Fluent i18n); 187 tests. **Open (owner):** licence, repo
+visibility, first app to port.
 
 ## 2026-12-05 — the general bug round (ewe 0.55.0-beta, Komble 0.28.0-beta, ewe Web 0.2.1-beta) — released
 
