@@ -54,13 +54,28 @@ live Dark → Light. Fable's review fixed 8 high and 10 medium issues. Not done:
 screen-reader tree (iced has none), DateTimePicker as one widget (a date
 picker and a time field exist), scroll-into-view on focus.
 
+**Phase 1b (2026-12-05, before any port):** virtual list/grid + selection,
+scroll-into-view, several windows with remembered sizes, a shortcut map;
+the app-side cards (App card, Media player + Cover, Install wizard,
+Settings page + revert countdown, Scheme card, Wallpaper picker, Look
+presets, Accessibility modes, Wi-Fi picker, Bluetooth pairing, Date-time
+picker); content widgets (images + thumbnails, app icons, split view,
+toolbar, tree, icon grid, drag and drop, About, status pages, Markdown);
+the developer kit — **`cargo ewe new <app-id>`** generates a complete app
+(shell or single window, i18n, `.desktop`, PKGBUILD, CI, tests) and `cargo
+ewe check | shot | lint` keep it honest; `ewe::test`; 32 golden screenshot
+hashes checked in CI; `examples/{hello,notes}`; `docs/GUIDE.md`. 342 tests.
+
 > **Build guard:** tokens only — no raw colour/size/duration in a
 > component; paint from a theme class, layout from `theme::tokens()`. Look
 > values up in `ewe/design/system/` (cards + `bundle.css`). Verify with
 > `ewe-shot` and LOOK at both schemes. zbus's default `RequestName` flags
 > replace the owner — clear `AllowReplacement`/`ReplaceExisting`. The
 > regular sheep mark vanishes under ~48px: use the bold cut. iced 0.14 has
-> no min-height, ellipsis, letter spacing or focus outside text inputs.
+> no min-height, ellipsis, letter spacing or focus outside text inputs; and
+> iced_widget 0.14.2 DROPS a spacer with a zero width or height (use a
+> 1px-wide strut). Motion durations in `theme-tokens.json` already include
+> the animation speed — never divide again; movement uses `Motion::travel`.
 
 ## Related
 

@@ -2164,3 +2164,14 @@ every new launch replaced the owner instead of getting `EXISTS`. **Fix:**
 builder (libewe `app/single.rs`). Watch `NameOwnerChanged` with
 `dbus-monitor` to see a replacement (old → new in one signal). ([[libewe]])
 
+## libewe rows 26px instead of 32; animations twice as fast at speed 2 (2026-12-05)
+
+**Rows:** iced_widget 0.14.2 silently drops a `space()` whose width or
+height is zero, so the zero-width min-height strut libewe used vanished and
+List rows, badges, key caps and toasts lost their minimum sizes. A
+1px-wide strut survives. **Speed:** `ewe-theme` writes the motion table
+already divided by `[desktop.animations] speed` (and, under Reduce motion,
+`durBase`/`durSlow` equal `durFast`); libewe divided again and zeroed fades.
+Read the durations as written; only movement is cut under Reduce motion
+(`Motion::travel`). ([[libewe]])
+
