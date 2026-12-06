@@ -93,8 +93,9 @@ GStreamer `waylandsink` on a subsurface; not built). The 60 fps took three
 renderer fixes ([[Troubleshooting Knowledge]] → "ewe Files on libewe"): the
 tiny-skia crates at `opt-level = 3` and, in libewe's patched
 `iced_tiny_skia`, the clip mask filled once per clip and the damage regions
-capped at 8. The 134 ms of 2026-12-05 was not reproduced on 2026-12-06
-(`listed` came ~210 ms after `window`) — open.
+capped at 8. On 2026-12-06 the box measured slower all round — 0.7.0
+itself took 872 ms (405 ms on 2026-11-23) and the port 250 ms — so compare
+the two apps measured back to back, never across days.
 
 ## What is different from 0.7.0
 
@@ -105,8 +106,6 @@ The design was kept: every scene was shot beside 0.7.0's in both schemes
 - an inactive pane's toolbar is not dimmed to 0.7 (its status line is muted);
 - place rows and tab chips are not reached by Tab;
 - row hover is `surface-hover`, not `glass-hover`;
-- PDFs in the grid show the kind's glyph — thumbnails are pictures, video and
-  audio only (the preview pane and the quick look draw the page);
 - the quick look hides the media bar while a video plays and the pointer
   rests (0.7.0 showed WebKit's controls).
 

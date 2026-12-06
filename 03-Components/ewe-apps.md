@@ -383,10 +383,11 @@ and every measurement — is **`docs/FILES-LIBEWE.md`** in the repo.
   `FILES-LIBEWE.md` → "Known differences" — the libewe-look ones (key caps
   in menus, the switch's knob, dialog titles, toasts) are the owner's to
   decide.
-- **Open:** PDF first pages in the grid; the quick look's video cost (a
-  `waylandsink` subsurface would end it); the 134 → 250 ms start-up gap
-  between the two days' measurements; no screen-reader tree; the owner's
-  real-device check.
+- **Open:** the quick look's video cost (a `waylandsink` subsurface would
+  end it); no screen-reader tree; picture thumbnails have square corners on
+  the software renderer; the owner's real-device check. PDF first pages in
+  the grid came back before the tag (poppler-glib, written to the
+  freedesktop cache, never holding the file open).
 
 ## How the desktop wires them in (ewe 0.44.0-beta)
 
