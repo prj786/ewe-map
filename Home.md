@@ -65,7 +65,7 @@ flowchart TB
 **03 — Components** (one note per repo)
 - [[ewe Desktop]] · [[ewe-os ISO]] · [[ewe-repo]] · [[Komble]] ·
   [[ewe-settings]] · [[ewe-sync]] · [[ewe-cast]] · [[ewe-safe]] ·
-  [[ewe-browser]] · [[ewe-web]] (ewe Web, an eep app) · [[ewe-apps]] (ewe Files · ewe Player · ewe Viewer, 0.44) · [[Website]]
+  [[ewe-browser]] · [[ewe-web]] (ewe Web, an eep app) · [[ewe-apps]] (ewe Files · ewe Player · ewe Viewer, 0.44; ewe Files on libewe since 0.8) · [[libewe]] (ewe's toolkit on iced) · [[Website]]
 - [[Google Extras]] · [[Phone and VPN]] — the optional integrations
 - [[ewe Mobile]] — your phone in one window, over KDE Connect's daemon (0.2.1-beta, 2026-11-27; public, opt-in in `[ewe]`) — the phone's screen and apps as windows, its notifications as ewe cards, an Android app with ewe's face: [[ewe Mobile — one ecosystem]], [[RFC-012 — ewe Mobile, both halves]]
 - [[ewe Mail]] — Gmail and any other account in one inbox, one window (`ewe-mail-app`; 0.1.0-beta, 2026-11-27; preinstalled since ewe 0.51.0-beta) — accounts stay in ewe Sync, notifications stay the plugin's, [[ewe Mail — a window over your mail]]

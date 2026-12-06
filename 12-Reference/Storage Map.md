@@ -217,6 +217,17 @@ flowchart TB
 | `/var/cache/eep/local` (1777), `/var/tmp/eep/<uid>` (0700, 0.2) | the local binary cache for patched pieces; each user's private patch scratch space |
 | `/var/lib/eep/opengl-driver` → `/run/opengl-driver` | the Mesa driver farm for Nix apps (root's driver timer) |
 
+## libewe apps (libewe 0.1.0-alpha.1 — the first: ewe Files, ewe-apps 0.8.0-beta, 2026-12-06)
+
+| Path | What |
+|---|---|
+| `~/.config/quickshell/theme-tokens.json` | READ by every libewe app (crate `ewe-tokens`) and watched for live theme changes; written only by `ewe-theme` |
+| `~/.config/ewe/ewe.conf` | READ by `ewe-desktop::conf` by dotted key; every write goes through `ewe-conf set` (rule 1); a key or value naming a secret is refused before `ewe-conf` runs |
+| `$XDG_STATE_HOME/<app id>/` | the app's own state that must not sync (window size, last page) — JSON, atomic writes |
+| `$XDG_STATE_HOME/ewe-files-app/prefs.json` (ewe-apps 0.8) | ewe Files' view prefs — view, sort, hidden, zoom, per-folder views, places and preview shown; local, never synced. The Tauri 0.7 kept them in the web view's localStorage and they are not carried over |
+| embedded catalogues + `<XDG data dir>/ewe/i18n/<lang>/<domain>.ftl` | Fluent translations (`ewe::tr!`); the folder overrides or adds a language without a rebuild; libewe's own domain is `libewe` |
+| D-Bus `org.ewe.<app id, '-'→'_'>` | the single-instance name (see [[Contracts and Public API]]) |
+
 ## ewe Mail (2026-11-27 — ewe Mail 0.1.0-beta, ewe 0.51.0-beta)
 
 | Path | What |

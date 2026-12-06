@@ -39,9 +39,11 @@ publish is the last step of every wave.**
       binaries; the PKGBUILD is Komble's packaging path). `ewe-apps`
       (ewe Files · Player · Viewer, since 0.44) releases on a `v*` tag the
       same way — `VERSION`, the workspace `Cargo.toml`, the root
-      `package.json` and all three `tauri.conf.json` carry the version
-      ([[ewe-apps]]); the publish gate refuses a wave without an ewe-apps
-      release.
+      `package.json`, Player's and Viewer's `package.json` and their
+      `tauri.conf.json` carry the version (ewe Files, a [[libewe]] app since
+      0.8, takes the workspace's and builds with cargo; libewe is pinned by
+      rev and no `.cargo/config.toml` patch may be left in) ([[ewe-apps]]);
+      the publish gate refuses a wave without an ewe-apps release.
 - [ ] remember: ewe-settings' footer shows **ewe's** version, not its own —
       don't "fix" that.
 
