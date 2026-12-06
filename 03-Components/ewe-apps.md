@@ -14,7 +14,8 @@ up: "[[Home]]"
 **0.1.1-beta** released 2026-11-20; **0.2.0-beta** released 2026-11-21;
 **0.5.0-beta** released 2026-11-26; **0.6.0-beta** released 2026-11-30 —
 Applications is `/Applications`; **0.7.0-beta** released 2026-12-03 — Make
-an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below)
+an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below;
+**0.8.1-beta** released 2026-12-06 — menus centred, a tidy Properties)
 
 The desktop's own file manager, media player and document/picture viewer.
 They replace **Nemo, Engrampa, imv, Zathura and mpv** as the defaults
