@@ -9,7 +9,9 @@ up: "[[Home]]"
 # ewe-sync — the account & sync app
 
 `~/Projects/ewe/ewe-sync` · [github.com/prj786/ewe-sync](https://github.com/prj786/ewe-sync) ·
-Tauri v2 + Svelte 5 · RFC-006 (drafted under the working name **Flock**)
+native on [[libewe]] since **0.19.0-beta** (a Tauri v2 + Svelte 5 app until 0.18;
+`docs/SYNC-LIBEWE.md` in the repo tells the port) · RFC-006 (drafted under the
+working name **Flock**)
 
 **Your ewe account, in one place** — sign in once and everything follows:
 settings and apps (the one file, `ewe.conf`), the browser, passwords (Safe)
@@ -34,7 +36,7 @@ your folders between your machines**. Nothing else in ewe has a sync button.
 
 **The bar's sync glyph** (signed-out · offline · syncing · conflict · idle;
 `qs ipc call sync state <state> <detail>`, public API — IpcHub.qml) is fed
-from Rust since 2026-11-19: `src-tauri/src/bar.rs` reads `ewe-cloud status`
+from Rust since 2026-11-19: `crates/sync-core/src/bar.rs` (0.18: `src-tauri/src/bar.rs`) reads `ewe-cloud status`
 and `ewe-conf sync-status` every 2 min, the folder runner reports every
 change, Sync now / Bring everything back hold a busy guard. Until 0.16.2 the
 page's Svelte store derived it and poked the shell, which is why
@@ -47,7 +49,15 @@ otherwise cache the page-less process for 30 min), and the process stays
 deep link (`--pane`, `--add-folder`, the conflict notification) is stored
 first and the page told to take it, so a window built for it opens on the
 right pane (decision: [[Apps Are Not Resident]], ewe Sync 0.17.0-beta). No
-tray icon since 0.13. Command line:
+tray icon since 0.13. **Since 0.19 (libewe)**: one cargo workspace —
+`crates/sync-core` (the back end, no UI toolkit: the account, the one file,
+the folder runner, the bar's state machine, `Service`) and `app/` (the
+window); the resident process is 9 MB hidden and 21 MB with the window (0.18:
+28 / 317 MB), a painted window in 131 ms (0.18: 481 ms); one folder runner per
+user (`~/.local/state/ewe/ewe-sync.lock`, a second process only reads). The
+window says "ewe Sync was updated — log out and back in" while the 0.18
+process from before `pacman -Syu` still runs (it takes no lock; the guard
+compares `/proc/<pid>/exe`'s file). Command line:
 `--hidden`, `--pane <id>`, `--add-folder <path>` (both reach a running
 app), `--status` (prints `sync-folders.json`), `--check`.
 
@@ -63,7 +73,7 @@ conflict jumps to This machine. dev-mock: `?mock=1&conflict=newer|mine|exists`.
 
 ```mermaid
 flowchart LR
-    SY["ewe-sync (Tauri UI)"] -->|"argv, never a shell"| CLOUD["ewe-cloud<br/>Login Flow v2 · account facts · app password"]
+    SY["ewe-sync (libewe)"] -->|"argv, never a shell"| CLOUD["ewe-cloud<br/>Login Flow v2 · account facts · app password"]
     SY -->|"push / pull / sync-status<br/>+ sync.folders"| CONF["ewe-conf"]
     SY -->|"folder engines"| NCC["nextcloudcmd (two-way)<br/>rclone copy (one-way)"]
     SY -->|"keyring playbook"| AUTH["ewe-auth keyring-reset"]
@@ -88,4 +98,7 @@ signup pages; you create the account in the browser and sign in here.
 
 > **Build guard:** ewe-sync drives the ewe tools as argv — never through a
 > shell; it needs no root; and it cannot (by design) create accounts. The
-> whole division of labour: [[RFC-006 — ewe-sync App]].
+> whole division of labour: [[RFC-006 — ewe-sync App]]. Since 0.19 it is
+> one cargo workspace on libewe: pin libewe by rev in `app/Cargo.toml` (both
+> lines) and the root `[patch.crates-io] iced_tiny_skia`; a local
+> `.cargo/config.toml` patch is for development only, never committed.
