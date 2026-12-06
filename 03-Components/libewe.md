@@ -15,7 +15,9 @@ is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
 [[libewe — ewe's own toolkit on iced]] (92). **The first app on it: ewe
 Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1`; 0.8.1-beta on
 main `9fc1fe4`, libewe#1: a menu row centres its content —
-[[ewe Files Is a libewe App — drawn in software]], decision 93).
+[[ewe Files Is a libewe App — drawn in software]], decision 93). **The
+second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
+[[ewe-sync]].
 
 ## What is in it
 
@@ -72,6 +74,22 @@ the developer kit — **`cargo ewe new <app-id>`** generates a complete app
 ewe check | shot | lint` keep it honest; `ewe::test`; golden screenshot
 hashes checked in CI (34 on 2026-12-06); `examples/{hello,notes}`;
 `docs/GUIDE.md`. 342 tests at Phase 1b.
+
+## What ewe Sync needed (2026-12-06 — `feat/sync-port`, libewe#2, merged as `b5d53c6`)
+
+- **Resident apps** — an app can start with no window (`start_hidden`,
+  `exit_on_close: false`) and open one later; a second launch hands its
+  arguments over (the single instance's bus name `org.ewe.<id>`).
+- **The narrow tier** — rows that fold their trailing part under the text
+  below 480px, readable rich text, a narrow page, alert actions that wrap;
+  a folding row with no width bound keeps one finite line.
+- **Cards, sheets, fields** — `Card::in_pane` (`surface-overlay` inside an
+  app shell's pane), a sheet's second step, an end-aligned ⋯ menu, a mono
+  textarea, avatar sizes in px, a bare meter, toned rail counts; a turned-off
+  password field still shows dots.
+- Gaps left as they are (ewe Sync's "Known differences"): iced borders take
+  no layout space (wells 2px shorter than the CSS box), overlines without
+  letter-spacing, the scrollbar always drawn while the page overflows.
 
 ## What ewe Files needed (2026-12-06 — `int/files-port`, merged as `eeac7a1`)
 

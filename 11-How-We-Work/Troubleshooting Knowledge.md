@@ -2227,6 +2227,19 @@ thrashes when the screen holds more than it does).
   Lay such content out with `limits.loose()` (or give the row
   `.height(Fill)`), then centre it. Same family as "iced buttons top-align
   their content" in FILES-LIBEWE.md.
+
+- **An app update leaves the old process running** (found at ewe Sync's
+  switch to libewe, 0.19): `pacman -Syu` replaces `/usr/bin/ewe-sync`, but the
+  session's `ewe-sync --hidden` from before keeps running the old code until
+  log-out — and 0.18 took no runner lock, so a 0.19 window opened meanwhile
+  would have run a second folder runner on the same folders. Tell an older
+  build from this one by the file, not the name: `/proc/<pid>/exe` of a
+  process started before the update points at the replaced (deleted) file,
+  another inode than `/proc/self/exe`. Don't treat a process of the same file
+  as "another" — a second launch that has not handed over to the single
+  instance yet would turn the first one passive; the runner lock answers for
+  those. Any resident app whose new version changes how instances agree needs
+  this for one release.
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

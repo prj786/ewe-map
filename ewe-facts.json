@@ -8,7 +8,7 @@
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.28.0-beta",
-    "ewe_sync": "0.18.0-beta",
+    "ewe_sync": "0.19.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
     "ewe_settings": "0.27.1-beta",
@@ -67,6 +67,7 @@
     "release_2026_12_03_ewe_web": "ewe Web 0.1.0-beta (decision 87): prj786/ewe-web (renamed from ewe-browser-next), v0.1.0-beta on the merge fd886ec, a normal release (eep asks releases/latest) with ewe-web-0.1.0-beta-x86_64.AppImage + ewe-web.eep + SHA256SUMS; eep catalog [ewe-web] (eep#10, 24babfd; publish-index run 47141014998); ewe.dock 1.7.0 (ewe-plugin-dock#6, 738256f, vendored) in ewe 0.53.1-beta (ewe#108, v0.53.1-beta on 4090548) — the dock reads ~/.config/ewe-web/downloads.json beside ewe-browser's",
     "release_2026_12_04_ewe_web_default": "ewe Web is the browser (decision 88): ewe Web 0.2.0-beta (ewe-web#4, v0.2.0-beta on the merge 1017bf0; assets ewe-web-0.2.0beta-1-x86_64.pkg.tar.zst + AppImage + ewe-web.eep + SHA256SUMS) and ewe 0.54.0-beta (ewe#109, v0.54.0-beta on b62bece) — ewe depends on ewe-web, ewe-browser opt-in; ewe-repo#11 (publish takes ewe-web, gate depend = ewe-web)",
     "release_2026_12_05_general_bugs": "the general bug round (decisions 89-91): ewe 0.55.0-beta (ewe#110, merge 05524c9; ewe.dock 1.7.1, ewe-plugin-dock#7), Komble 0.28.0-beta (komble-arch#29, merge b23a337), ewe Web 0.2.1-beta (ewe-web#5, merge 5e76b38); app icons after install, full monitor rules + no dark desk across sleep, lz4 + 1/3-RAM hibernation, old browser startup entry dropped, Komble Installed = Applications cards, ewe Web sidebar drags + group hover + low-memory prefs",
+    "release_2026_12_06_sync_019": "ewe Sync on libewe: ewe-sync 0.19.0-beta (ewe-sync#21 merged as 3846d3d, tag v0.19.0-beta, release run 47689566811; [ewe] publish run 47690233649); libewe#2 (main b5d53c6) — the Tauri app and the Svelte page removed, crates/sync-core + app/ on libewe; same binary, flags, desktop entry, user unit and state files; depends drop webkit2gtk-4.1, gtk3, libayatana-appindicator; one folder runner per user (ewe-sync.lock); a 0.18 process still running after pacman -Syu keeps the folders until log-out (services/guard.rs: another ewe-sync whose /proc/<pid>/exe is another file)",
     "release_2026_12_06_files_081": "ewe Files' menus and Properties: ewe-apps 0.8.1-beta (ewe-apps#14 merged as 5971cb2, tag v0.8.1-beta, release run 47669121447; [ewe] publish run 47671054750); libewe#1 (main 9fc1fe4): a menu row centres its icon, label and key caps",
     "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13 merged as f5f2ed3, tag v0.8.0-beta; RFC-014 section 13 in ewe#111, de5295c; release run 47629992096, [ewe] publish run 47631469646) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (both measured back to back on 2026-12-06, a slower day for the box: 0.7.0 itself took 405 ms on 2026-11-23 and the port 134 ms on 2026-12-05); PDF first pages in the grid through poppler-glib, written to the freedesktop cache (tags in the Version Ledger)"
   },
@@ -1757,7 +1758,7 @@
       "ewe-app-core": "crates/core: feature tauri (default) = app, commands, server, pointer, handler! macro, tauri + gtk + axum (Player, Viewer); ewe Files takes default-features = false: thumbs, text, picture, cover, recent, exif, mime, eep, launch, xdg, crash, trace — no GTK linked",
       "ewe-files-app": "apps/files: the app (App::ID ewe-files-app); libewe from git by rev"
     },
-    "libewe_pin": "libewe main 9fc1fe4 (ewe-apps 0.8.1-beta; 0.8.0-beta: eeac7a1) (apps/files/Cargo.toml) + [patch.crates-io] iced_tiny_skia from libewe at the same rev (workspace Cargo.toml); a local .cargo/config.toml patch only while developing, never in a release",
+    "libewe_pin": "libewe main 9fc1fe4 (ewe-apps 0.8.1-beta; 0.8.0-beta: eeac7a1) (apps/files/Cargo.toml); libewe main b5d53c6 (ewe-sync 0.19.0-beta) (ewe-sync app/Cargo.toml) + [patch.crates-io] iced_tiny_skia from libewe at the same rev (workspace Cargo.toml); a local .cargo/config.toml patch only while developing, never in a release",
     "release_profile": "opt-level s for the workspace, but tiny-skia, tiny-skia-path and iced_tiny_skia at opt-level 3: scrolling a 10 000-entry list cost 21.9 ms a frame (47 fps) at s, 9.6 ms with the whole app at 3, 13.0 ms (60 fps) with only the three crates at 3 under fat LTO (shipped; the release binary 18.8 MB)",
     "depends_added": [
       "gstreamer",
