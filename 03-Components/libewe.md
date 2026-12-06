@@ -13,7 +13,8 @@ up: "[[Home]]"
 it from git, pinned by rev (no crates.io release). The plan
 is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
 [[libewe — ewe's own toolkit on iced]] (92). **The first app on it: ewe
-Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1` —
+Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1`; 0.8.1-beta on
+main `9fc1fe4`, libewe#1: a menu row centres its content —
 [[ewe Files Is a libewe App — drawn in software]], decision 93).
 
 ## What is in it

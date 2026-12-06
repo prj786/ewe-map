@@ -2217,6 +2217,16 @@ thrashes when the screen holds more than it does).
   ships) and runs tests and shots under `LANG=en_US.UTF-8`, the locale the
   goldens were drawn in.
 
+- **Every menu's icon and words sat 4px high** (0.8.0, fixed in 0.8.1 /
+  libewe#1): a widget that gives its content a fixed height and then
+  centres it (libewe's menu row) laid a Shrink `row![]` out under limits
+  whose minimum was that height. iced resolves the row to the minimum but
+  centres its children only inside the tallest child (a Shrink length
+  *compresses* the cross axis), so the row filled the 28px and its items
+  sat in its top 20px — and the parent's own centring had nothing to move.
+  Lay such content out with `limits.loose()` (or give the row
+  `.height(Fill)`), then centre it. Same family as "iced buttons top-align
+  their content" in FILES-LIBEWE.md.
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
