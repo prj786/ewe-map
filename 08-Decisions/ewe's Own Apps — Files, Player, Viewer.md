@@ -12,6 +12,12 @@ up: "[[Decision Index]]"
 **ewe 0.44.0-beta**, ewe Settings 0.24.0-beta and ewe Browser 0.8.4-beta
 (decision 56). Repo `prj786/ewe-apps` — [[ewe-apps]].
 
+> **Amended 2026-12-06 (decision 93):** ewe Files is no longer a Tauri app
+> — since ewe-apps 0.8.0-beta it is a native app on [[libewe]], drawn in
+> software, with the same binary, flags, `FileManager1` and files on disk
+> ([[ewe Files Is a libewe App — drawn in software]]). ewe Player and ewe
+> Viewer stay Tauri on WebKitGTK. Everything else below stands.
+
 The desktop's file manager, media player and viewer are now ewe's own:
 **ewe Files** (`ewe-files-app`), **ewe Player** (`ewe-player`), **ewe
 Viewer** (`ewe-viewer`) — one repo, one package, three Tauri 2 apps on the

@@ -65,7 +65,8 @@ or dark comes from the scheme.
 
 > **Superseded for the file manager, archives, pictures, documents and
 > media (2026-11-19):** those roles are **ewe's own apps** — ewe Files, ewe
-> Player, ewe Viewer (Tauri on WebKitGTK, repo `ewe-apps`) — and Nemo,
+> Player, ewe Viewer (Tauri on WebKitGTK, repo `ewe-apps`; ewe Files on
+> ewe's own toolkit [[libewe]] since ewe-apps 0.8.0-beta, decision 93) — and Nemo,
 > Engrampa, imv, Zathura and mpv left the package lists
 > ([[ewe's Own Apps — Files, Player, Viewer]], decision 56). What stands:
 > one `mimeapps.list` as the single source for defaults, no libadwaita, no

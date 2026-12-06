@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "ewe",
-  "generated": "2026-12-03",
+  "generated": "2026-12-06",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
     "ewe_de": "0.55.0-beta",
@@ -36,7 +36,8 @@
     },
     "ewe_safe": "0.5.3-beta",
     "ewe_companion": "0.3.0-beta",
-    "ewe_apps": "0.7.0-beta",
+    "ewe_apps": "0.8.0-beta",
+    "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
     "release_2026_11_20": "the 0.45 milestone wave: ewe 0.45.0-beta, ewe-settings 0.25.0-beta, ewe-apps 0.1.1-beta, komble 0.23.1-beta, ewe-sync 0.17.1-beta, ewe-safe 0.5.1-beta; plugins dock 1.5.0, clipboard 1.3.0, sysmon 2.1.0, media 1.1.0, places 1.2.0 (tags in the Version Ledger)",
     "release_2026_11_21": "the media + languages wave: ewe 0.46.0-beta, ewe-apps 0.2.0-beta, ewe-settings 0.26.0-beta, ewe-browser 0.9.0-beta, komble 0.24.0-beta; [ewe] publish run 44898072925; decisions 65-70 (tags in the Version Ledger)",
@@ -65,7 +66,8 @@
     "release_2026_12_03_archives": "an archive becomes an app (decision 86): eep 0.6.0-beta (eep#8, 53bc2d1; eep add <archive>, JetBrains Toolbox per user, Toolbox IDE cards) + ewe-apps 0.7.0-beta (ewe-apps#12, de53d2f; ewe Files: Make an app, only with eep --version >= 0.6.0); [ewe] publish run 47124773455 (tags in the Version Ledger)",
     "release_2026_12_03_ewe_web": "ewe Web 0.1.0-beta (decision 87): prj786/ewe-web (renamed from ewe-browser-next), v0.1.0-beta on the merge fd886ec, a normal release (eep asks releases/latest) with ewe-web-0.1.0-beta-x86_64.AppImage + ewe-web.eep + SHA256SUMS; eep catalog [ewe-web] (eep#10, 24babfd; publish-index run 47141014998); ewe.dock 1.7.0 (ewe-plugin-dock#6, 738256f, vendored) in ewe 0.53.1-beta (ewe#108, v0.53.1-beta on 4090548) — the dock reads ~/.config/ewe-web/downloads.json beside ewe-browser's",
     "release_2026_12_04_ewe_web_default": "ewe Web is the browser (decision 88): ewe Web 0.2.0-beta (ewe-web#4, v0.2.0-beta on the merge 1017bf0; assets ewe-web-0.2.0beta-1-x86_64.pkg.tar.zst + AppImage + ewe-web.eep + SHA256SUMS) and ewe 0.54.0-beta (ewe#109, v0.54.0-beta on b62bece) — ewe depends on ewe-web, ewe-browser opt-in; ewe-repo#11 (publish takes ewe-web, gate depend = ewe-web)",
-    "release_2026_12_05_general_bugs": "the general bug round (decisions 89-91): ewe 0.55.0-beta (ewe#110, merge 05524c9; ewe.dock 1.7.1, ewe-plugin-dock#7), Komble 0.28.0-beta (komble-arch#29, merge b23a337), ewe Web 0.2.1-beta (ewe-web#5, merge 5e76b38); app icons after install, full monitor rules + no dark desk across sleep, lz4 + 1/3-RAM hibernation, old browser startup entry dropped, Komble Installed = Applications cards, ewe Web sidebar drags + group hover + low-memory prefs"
+    "release_2026_12_05_general_bugs": "the general bug round (decisions 89-91): ewe 0.55.0-beta (ewe#110, merge 05524c9; ewe.dock 1.7.1, ewe-plugin-dock#7), Komble 0.28.0-beta (komble-arch#29, merge b23a337), ewe Web 0.2.1-beta (ewe-web#5, merge 5e76b38); app icons after install, full monitor rules + no dark desk across sleep, lz4 + 1/3-RAM hibernation, old browser startup entry dropped, Komble Installed = Applications cards, ewe Web sidebar drags + group hover + low-memory prefs",
+    "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13, tag v0.8.0-beta) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (tags in the Version Ledger)"
   },
   "repos": [
     {
@@ -119,8 +121,8 @@
     },
     {
       "name": "ewe-apps",
-      "role": "ewe Files (ewe-files-app), ewe Player (ewe-player), ewe Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86).",
-      "stack": "Tauri 2 (Rust, system WebKitGTK) + Solid, TypeScript, Vite; GStreamer, pdf.js; crate ewe-app-core, npm @ewe/shared + @ewe/ui",
+      "role": "ewe Files (ewe-files-app), ewe Player (ewe-player), ewe Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86). 0.8.0-beta released 2026-12-06 (ewe-apps#13): ewe Files is a native app on libewe, drawn in software (tiny-skia), same binary, flags, FileManager1 and files on disk; Player and Viewer stay Tauri (decision 93).",
+      "stack": "ewe Files: Rust on libewe (iced 0.14, tiny-skia), crates ewe-files-core + ewe-app-core (default-features = false), GStreamer, poppler-glib; ewe Player + ewe Viewer: Tauri 2 (Rust, system WebKitGTK) + Solid, TypeScript, Vite; GStreamer, pdf.js; crate ewe-app-core (feature tauri), npm @ewe/shared + @ewe/ui",
       "license": "GPL-3.0-only"
     },
     {
@@ -226,7 +228,7 @@
     },
     {
       "name": "libewe",
-      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased; ewe's apps move to it one at a time (RFC-014, decision 92)",
+      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme; ewe::transfer for Wayland drag and drop + the files clipboard; a patched iced_tiny_skia in third_party/); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased, taken from git by rev; the first app on it is ewe Files (ewe-apps 0.8.0-beta, decision 93); the others move one at a time (RFC-014, decision 92)",
       "stack": "Rust, iced 0.14",
       "license": "GPL-3.0-or-later"
     }
@@ -466,7 +468,10 @@
           "--folders",
           "--shot=<scene>",
           "--shot-width=900",
-          "--shot=grid (0.2, built)"
+          "--shot=grid (0.2, built)",
+          "--install=<card> (0.4)",
+          "--shot-height=N",
+          "--shot=scroll-list|scroll-grid (0.8: a scrolling bench, stderr: scroll frames= interval_ms median/p95/max cpu_ms_per_frame)"
         ],
         "ewe-player": [
           "--enqueue",
@@ -516,7 +521,8 @@
       "callers": "ewe's launcher (--open-with=, --select=), hyprland.lua fileManager (Super+E), warmup.sh, ewe-browser 0.8.4 (Play in ewe Player), ewe-setup mime defaults",
       "media_server": "127.0.0.1:<random> + 32-byte hex token (constant-time compare, 403 without); /raw/{name}?path=&t=, /thumb?path=&size=&t=, /cover?path=&t=; single-range 206, ETag/304; CORS echoes only tauri://localhost, http://tauri.localhost, http://localhost:*, http://127.0.0.1:* (Vary: Origin), Range preflight 204",
       "media_server_0_2": "/text/<name>?path=&t=[&enc=][&max=] -> UTF-8 + X-Ewe-Encoding, X-Ewe-Encoding-Confident, X-Ewe-Truncated (exposed through CORS; max default 2 MB, at most 32 MB); /picture/<name>?path=&t= -> HEIC/HEIF/HIF as a cached upright JPEG (heif-dec -q 92, $XDG_CACHE_HOME/ewe-apps/pictures, LRU 512 MB)",
-      "player_commands_0_2": "media_support -> {libav, ytdlp, mpv}; resolve_link -> {kind: direct|stream|playlist|page|failed, url, route: file|hls|dash|progressive, title, ...}; subtitle_vtt {path, encoding?} -> {vtt, encoding, confident}; open_in_browser; open_in_mpv"
+      "player_commands_0_2": "media_support -> {libav, ytdlp, mpv}; resolve_link -> {kind: direct|stream|playlist|page|failed, url, route: file|hls|dash|progressive, title, ...}; subtitle_vtt {path, encoding?} -> {vtt, encoding, confident}; open_in_browser; open_in_mpv",
+      "files_0_8": "ewe-files-app is a libewe app since ewe-apps 0.8.0-beta (decision 93): the same binary, desktop id, StartupWMClass, flags and FileManager1; --version adds \"toolkit\" ({\"ok\":true,\"name\":\"ewe-files-app\",\"product\":\"ewe Files\",\"version\":\"0.8.0-beta\",\"toolkit\":\"libewe 0.1.0-alpha.1\"}); one instance over org.ewe.ewe_files_app (org.ewe.App1.Activate(as argv, s cwd) at /org/ewe/App) instead of tauri-plugin-single-instance; no loopback media server (it draws pictures, PDFs and video itself); ICED_BACKEND=tiny-skia unless set (wgpu on request)"
     },
     {
       "tool": "ewe-settings",
@@ -953,7 +959,7 @@
     {
       "rfc": "RFC-014",
       "topic": "libewe: ewe's own UI toolkit on upstream iced, following libcosmic's steps but ewe-specific; ewe's apps rebuilt on it later",
-      "status": "accepted 2026-12-05 (ewe/docs/RFC-014-libewe.md); Phases 0+1 built and reviewed the same day; public at github.com/prj786/libewe under GPL-3.0-or-later (owner); Phase 1b (complete before porting) in progress; first app open"
+      "status": "accepted 2026-12-05 (ewe/docs/RFC-014-libewe.md); Phases 0+1 built and reviewed the same day; public at github.com/prj786/libewe under GPL-3.0-or-later (owner); Phase 1b (complete before porting) built 2026-12-05; the first app, ewe Files, released 2026-12-06 in ewe-apps 0.8.0-beta on libewe main eeac7a1 (decision 93; RFC-014 section 13)"
     }
   ],
   "sync_contract": {
@@ -1000,7 +1006,8 @@
     "Komble 0.24: the Stremio Enhanced streaming-server fix is verified in dev-mock screenshots; a real stream after the fix is not recorded",
     "ewe-companion 0.3.0-beta: window commands never run on a live Hyprland (close/fullscreen Lua arguments from 0.57.1's error strings), a real Claude Code answer streaming in the notch, the real ewe Player link / ewe Files --select / ewe-ime only through fakes; offline answers are English; the ArchWiki is arch-wiki-lite's snapshot",
     "eep 0.1.0-beta: no unfree apps (Chrome, Steam, Discord stay in Komble); first install ~2.9x pacman's bytes, disk ~2.6x; Nix apps can't resolve .local mDNS names; real GPU (bench B11) and a real systemd boot with the package not tested; publish-index's patch step not yet run in CI",
-    "eep 0.5/0.6 (2026-11-30, 2026-12-03): a real polkit dialog, the systemd units and the pacman hook (eep-refresh) never run outside the bubblewrap sandbox; Komble 0.27 not tried against a real eep 0.5; JetBrains Toolbox updating itself inside eep's tree not tried; the website still describes eep 0.4 (~/Applications, the Trash removes an app)"
+    "eep 0.5/0.6 (2026-11-30, 2026-12-03): a real polkit dialog, the systemd units and the pacman hook (eep-refresh) never run outside the bubblewrap sandbox; Komble 0.27 not tried against a real eep 0.5; JetBrains Toolbox updating itself inside eep's tree not tried; the website still describes eep 0.4 (~/Applications, the Trash removes an app)",
+    "ewe-apps 0.8.0-beta (ewe Files on libewe): PDFs in the grid show the kind's glyph (no first-page thumbnail); a 1080p video in the quick look costs ~54 % of a core on tiny-skia (a waylandsink subsurface not built); start-up 134 ms (2026-12-05) vs 250 ms (2026-12-06) not explained; no screen-reader tree (iced has none); place rows and tab chips not reached by Tab; the libewe-look differences (menu key caps, switch knob, dialog title, toasts) await the owner; 0.7's view prefs (WebKit localStorage) are not carried over; the owner's real-device check open"
   ],
   "addons": {
     "model": "D1-D8 (2026-10-04, ewe 0.25.0-beta): first-party plugins vendored in the payload, not installed on a fresh machine, one-time migration for upgraders. Called 'add-ons' in 0.25.0; one name 'plugins' since D9 (2026-10-10)",
@@ -1738,5 +1745,56 @@
     "ewe_conf": "accounts.mail (a list; a single table still reads) + [mail] remote_images|mark_read|signatures; both domains store-only",
     "gmail_scope": "personal clients ask gmail.modify; the project client keeps gmail.readonly behind --with-mail; ewe-auth status: scopes + mail none|read|full; the owner reconnects Google once",
     "released_with": "ewe 0.51.0-beta (ewe#103), ewe Sync 0.18.0-beta (ewe-sync#19, the Mail page), Komble 0.26.2-beta (komble-arch#27, the name + Discover), ewe-repo#10 (publish carries ewe-mail)"
+  },
+  "files_libewe": {
+    "status": "released 2026-12-06 as ewe-apps 0.8.0-beta (ewe-apps#13); decision 93; RFC-014 section 13",
+    "map": "ewe-apps/docs/FILES-LIBEWE.md (plan, crates, module map, Message tree, how-to, shots, renderer, parity, measurements)",
+    "stack": "native Rust on libewe (iced 0.14); ewe Player and ewe Viewer stay Tauri 2 on WebKitGTK",
+    "renderer": "ICED_BACKEND=tiny-skia set in main.rs unless the environment chose one; ICED_BACKEND=wgpu turns the GPU on",
+    "crates": {
+      "ewe-files-core": "crates/files-core: fs, ops, trash, archive, search, places, props, watch, apps, misc, devices, phones, dbus (+ rt.rs, a tokio runtime); events through an Emit callback, no Tauri handle",
+      "ewe-app-core": "crates/core: feature tauri (default) = app, commands, server, pointer, handler! macro, tauri + gtk + axum (Player, Viewer); ewe Files takes default-features = false: thumbs, text, picture, cover, recent, exif, mime, eep, launch, xdg, crash, trace — no GTK linked",
+      "ewe-files-app": "apps/files: the app (App::ID ewe-files-app); libewe from git by rev"
+    },
+    "libewe_pin": "libewe main eeac7a1 (apps/files/Cargo.toml) + [patch.crates-io] iced_tiny_skia from libewe at the same rev (workspace Cargo.toml); a local .cargo/config.toml patch only while developing, never in a release",
+    "release_profile": "opt-level s for the workspace, but tiny-skia, tiny-skia-path and iced_tiny_skia at opt-level 3: scrolling a 10 000-entry list cost 21.9 ms a frame (47 fps) at s, 9.6 ms with the whole app at 3, 13.0 ms (60 fps) with only the three crates at 3 under fat LTO (shipped; the release binary 18.8 MB)",
+    "depends_added": [
+      "gstreamer",
+      "gst-plugins-base-libs",
+      "glib2",
+      "wayland",
+      "libxkbcommon",
+      "poppler-glib",
+      "cairo"
+    ],
+    "depends_how": "gstreamer + gst-plugins-base-libs (libgstapp, libgstvideo) and glib2 linked; wayland + libxkbcommon opened with dlopen by winit; poppler-glib + cairo opened with dlopen on the first PDF",
+    "contracts_kept": "binary ewe-files-app, desktop id, app id / StartupWMClass, flags (--select= --open-with= --properties --tab --folders --install= --shot= --shot-width= --shot-height=), --version JSON (+ toolkit), org.freedesktop.FileManager1, Trash 1.0, recently-used.xbel, the thumbnail cache, sync-folders.json, GTK bookmarks, eep cards and activity",
+    "state": "$XDG_STATE_HOME/ewe-files-app/prefs.json (view, sort, hidden, zoom, per-folder, places, preview); 0.7's localStorage prefs not carried over",
+    "measured_2026_12_06": "packaged build vs installed 0.7.0, release, headless cage, medians of 7: painted 250 vs 872 ms; PSS 28 vs 316 MB",
+    "measured_2026_12_05": {
+      "tiny_skia": "painted 134 ms; PSS 29 MB (fixture home), 31 MB (3200 entries), 38 MB (10 000 entries); scrolling 10 000 at 60 fps, 13.0 ms (list) / 9.3 ms (grid) CPU a frame; 1080p video in quick look 54 % of a core",
+      "wgpu_intel_lnl": "painted 332 ms; PSS 69 / 72 / 79 MB; scrolling 60 fps, 4.0 / 4.8 ms; video 12-15 %; measured with cage on WLR_RENDERER=gles2",
+      "tauri_0_7_0": "painted ~405 ms; PSS ~213-230 MB (fixture home), 229-238 MB (3200 entries)"
+    },
+    "libewe_gained": [
+      "ewe::transfer (Wayland drag and drop + files clipboard on a worker joining the app's wl_display)",
+      "menu_at + MenuAt::Pointer/Widget",
+      "Dialog::action",
+      "bounded",
+      "text_field/search_field .borderless(true)",
+      "vector_icon",
+      "Images::state",
+      "virtual_grid stretched (stretch(false) keeps the centred block)",
+      "third_party/iced_tiny_skia (shadow damage + clip, one clip-mask fill per clip, damage regions capped at 8)",
+      "shortcuts::spend",
+      "a second window of the main kind is its own window"
+    ],
+    "differences_owner_to_decide": [
+      "menu shortcuts as key caps",
+      "the switch's knob shows a cross / a check",
+      "dialog title title-md, card lighter and rounder",
+      "toasts with a timer line and a kind icon",
+      "Operations panel buttons at control-sm"
+    ]
   }
 }

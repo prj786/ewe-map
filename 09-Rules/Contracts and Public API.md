@@ -52,7 +52,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.local/state/ewe/sync-now` (2026-10-31) | ewe-sync's Sync now (epoch ms) | ewe browser (runs a sync cycle) | no — rule 6's nudge: no other app gets a sync button |
 | `~/.config/xdg-desktop-portal/hyprland-portals.conf` (0.48) | the repo (`dotfiles/xdg-desktop-portal`, linked by `deploy_portal`) | xdg-desktop-portal (read before `/usr/share`) | yes — FileChooser + AppChooser → `ewe;gtk`, the rest `hyprland;gtk` ([[RFC-011 — One File Picker]]) |
 | D-Bus `org.freedesktop.impl.portal.desktop.ewe` + private `org.ewe.Portal1` at `/org/ewe/Portal` (0.48) | `ewe-portal` (user unit, D-Bus activated) | xdg-desktop-portal; the shell answers through `Answer(id, json)` → `b` | the impl name is a portal contract; `Answer` is internal to ewe |
-| D-Bus `org.ewe.<app id, '-'→'_'>` at `/org/ewe/App`, `org.ewe.App1.Activate(as argv, s cwd)` (libewe, 2026-12-05) | every libewe app's first instance (`ewe::app`) | a second launch of the same app | the name rule and the method are libewe's contract; owners never allow replacement ([[libewe]]) |
+| D-Bus `org.ewe.<app id, '-'→'_'>` at `/org/ewe/App`, `org.ewe.App1.Activate(as argv, s cwd)` (libewe, 2026-12-05) | every libewe app's first instance (`ewe::app`) | a second launch of the same app | the name rule and the method are libewe's contract; owners never allow replacement ([[libewe]]); first user: ewe Files 0.8 (`org.ewe.ewe_files_app`) |
 | `~/.local/state/ewe/filepicker.json` (0.48) | `ewe-portal` (from the shell's `remember` block) | `ewe-portal` → the shell | no — `folders` {app id or window class → last folder, at most 100, `order`}, `view` list\|grid, `hidden`, `sort` name\|modified\|size; local, never synced |
 | `$XDG_RUNTIME_DIR/ewe-portal/<id>.json` (0.48) | `ewe-portal` (0600, deleted when answered) | the shell's `FilePicker` / `AppChooser` (FileView) | yes — one request: `kind` open\|folder\|save\|saves\|app, filters as globs, choices, places, recent, remembered |
 | `~/.local/state/ewe/ewe-sync.json` | ewe-sync | ewe-sync | yes — per-machine folder state: local overrides, `paused`, last runs, conflicts, `remote_etag`, owned GTK bookmarks, the takeover record |
@@ -335,6 +335,24 @@ Komble `feat/stremio`.
   `ewe-apps` depends gain `yt-dlp` (pulls `yt-dlp-ejs` + `deno`) and
   `libheif`, optdepends `mpv`. **On demand only, never in a list:** fcitx5
   and its engines, other `hunspell-*` dictionaries, apps' language packs.
+
+### ewe Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
+
+Decision 93 ([[ewe Files Is a libewe App — drawn in software]]): the
+toolkit changed, **no contract did**. `ewe-files-app` keeps its binary,
+desktop id, app id / `StartupWMClass`, every flag (`--select=`,
+`--open-with=`, `--properties`, `--tab`, `--folders`, `--install=`,
+`--shot=`, `--shot-width=`, `--shot-height=`), `org.freedesktop.FileManager1`
+(`ShowFolders`, `ShowItems`, `ShowItemProperties`) and the files it reads and
+writes (Trash 1.0, `recently-used.xbel`, the thumbnail cache,
+`sync-folders.json`, GTK bookmarks, eep cards and `activity.json`).
+**Additive:** `--version` carries `"toolkit":"libewe 0.1.0-alpha.1"` beside
+`ok name product version`. **Internal, not a contract:** one instance is
+libewe's `org.ewe.ewe_files_app` (`org.ewe.App1.Activate(as argv, s cwd)`)
+instead of `tauri-plugin-single-instance` — callers still just run the
+binary; the view prefs live in `$XDG_STATE_HOME/ewe-files-app/prefs.json`. **Packaging:**
+`ewe-apps` depends gain `gstreamer`, `gst-plugins-base-libs`, `glib2`,
+`wayland`, `libxkbcommon`, `poppler-glib`, `cairo`.
 
 ### `ewe-conf sync-status` (D12)
 

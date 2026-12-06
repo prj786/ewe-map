@@ -9,9 +9,12 @@ up: "[[Home]]"
 # libewe — ewe's toolkit (iced + the design system)
 
 `~/Projects/ewe/libewe` · [github.com/prj786/libewe](https://github.com/prj786/libewe)
-(**public**, GPL-3.0-or-later, since 2026-12-05; CI on Arch: fmt, clippy, tests, docs, gallery shots). Version **0.1.0-alpha.1**, unreleased. The plan
+(**public**, GPL-3.0-or-later, since 2026-12-05; CI on Arch: fmt, clippy, tests, docs, gallery shots). Version **0.1.0-alpha.1**, unreleased — apps take
+it from git, pinned by rev (no crates.io release). The plan
 is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
-[[libewe — ewe's own toolkit on iced]] (92).
+[[libewe — ewe's own toolkit on iced]] (92). **The first app on it: ewe
+Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1` —
+[[ewe Files Is a libewe App — drawn in software]], decision 93).
 
 ## What is in it
 
@@ -21,6 +24,8 @@ is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
 | `libewe` (lib `ewe`) | `theme` (the `Theme` + every iced Catalog with ewe classes), `font` (Geist/Geist Mono static instances + Lucide, embedded), `icon` (Lucide by name, old/new names), `typography` (the type scale), `widget/*` (one module per design-system card), `app` (the runtime) |
 | `ewe-desktop` | no UI toolkit: `ewe.conf` read by dotted key + watched, writes only through `ewe-conf set` (secrets refused); app state in `$XDG_STATE_HOME/<app>/`; XDG, desktop entries, icon lookup, default apps (`mimeapps.list`, read only), open, recent files; FileChooser/OpenURI portals over zbus (→ ewe-portal); notifications; Fluent i18n (language = the machine's locale); panics to the journal |
 | `examples/gallery` | `ewe-gallery` (every component; `--page=<slug>`) and `ewe-shot` (headless PNGs of every page in Ewe Dark and Light through `iced_test`; JSON, exit 0) |
+| `third_party/iced_tiny_skia` | iced's software renderer 0.14.1, patched (shadow damage + clip, one clip-mask fill per clip, damage regions capped at 8; `README.ewe.md`, search `ewe:`); outside the workspace's lint; MIT, iced's |
+| `tools/transfer-peer` | the other side of a drag or a paste, for testing `ewe::transfer` in a headless compositor (JSON lines, exit 0) |
 
 ## The runtime (`ewe::app::run::<App>()`)
 
@@ -34,9 +39,9 @@ is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
   pins a built-in (shots, tests).
 - `Core::compact()` below 720px of window width folds the rail.
 
-## Status (2026-12-05)
+## Status (2026-12-06)
 
-Phases 0 and 1 built and merged on `main` (local): ~55 components — every
+Phases 0 and 1 built and merged on `main` (public since 2026-12-05): ~55 components — every
 app-side card (buttons, fields, select/combobox, switches/checks/radios,
 sliders, segmented, button groups, shortcut recorder, accent picker,
 badges, tags, keys, dividers, alerts, cards, empty states, links,
@@ -63,8 +68,58 @@ picker); content widgets (images + thumbnails, app icons, split view,
 toolbar, tree, icon grid, drag and drop, About, status pages, Markdown);
 the developer kit — **`cargo ewe new <app-id>`** generates a complete app
 (shell or single window, i18n, `.desktop`, PKGBUILD, CI, tests) and `cargo
-ewe check | shot | lint` keep it honest; `ewe::test`; 32 golden screenshot
-hashes checked in CI; `examples/{hello,notes}`; `docs/GUIDE.md`. 342 tests.
+ewe check | shot | lint` keep it honest; `ewe::test`; golden screenshot
+hashes checked in CI (34 on 2026-12-06); `examples/{hello,notes}`;
+`docs/GUIDE.md`. 342 tests at Phase 1b.
+
+## What ewe Files needed (2026-12-06 — `int/files-port`, merged as `eeac7a1`)
+
+The first port ([[ewe Files Is a libewe App — drawn in software]]) added:
+
+- **`ewe::transfer`** — Wayland drag and drop and the files clipboard.
+  winit 0.30 has **no Wayland data device** (no `FileDropped`, nothing can
+  start a drag), so one *transfer worker* per process joins the app's own
+  `wl_display` on its own event queue, with its own seat bindings and
+  `wl_data_device` — the way smithay-clipboard shares it for iced's text
+  clipboard. Drops in with their position (`text/uri-list`,
+  `x-special/gnome-copied-files`, plain text); drags out to other apps (the
+  serial from the worker's own `wl_pointer`, the icon a `wl_shm` surface at
+  the window's scale); copy/cut/paste of files through the seat's selection
+  (no `wlr-data-control`). `drag_area` / `drag_source` / `drop_target` use
+  it: an in-window drag keeps the lifted-chip look and becomes a system drag
+  when it leaves the window. Out of scope: anything but files and text, X11
+  drags, touch.
+- **`menu_at`** — a menu the app opens at the pointer (`MenuAt::Pointer`:
+  libewe remembers where the right press landed) or under a widget
+  (`MenuAt::Widget(id)`, for the Menu key / Shift+F10), one layer per
+  window; and `Dialog::action(label, msg)` for a third answer.
+- **`bounded`** — CSS `min-width`/`max-width` (and heights) for anything;
+  iced 0.14 has no minimum size.
+- **Borderless fields** — `text_field` / `search_field` `.borderless(true)`:
+  a sunken well without a border.
+- **`vector_icon`** — Lucide icons as vector paths with a stroke and a fill
+  (ewe Files' folder and file-kind tiles).
+- **`Images::state`** — what a picture is doing without asking for it (a
+  row that asked again on every redraw kept a core busy).
+- **A stretched `virtual_grid`** — columns of at least the cell width
+  stretched to share the width, the first at x 0 (CSS
+  `repeat(auto-fill, minmax(…, 1fr))`); `.stretch(false)` keeps the
+  centred block.
+- **`third_party/iced_tiny_skia`** (above) — libewe's workspace and **every
+  app on it** add `[patch.crates-io] iced_tiny_skia` at libewe's rev until
+  iced ships the fixes.
+- **Review fixes:** a key press that closed an overlay reaches no shortcut
+  (`shortcuts::spend`); a second window of the main kind is its own window
+  (the runtime routes `view`/`title` by window id — a second window drew the
+  first one's folder); a drop is finished only with a settled action and
+  every offer let go; a drag out the compositor ignores frees the slot; pipe
+  reads have a deadline and a size cap; the drag icon's buffer math is
+  checked; a window's scale is kept; the worker is up before the window
+  maps; the clip-mask cache is keyed per mask.
+- **CI after the merge:** the Arch container installs
+  `adobe-source-han-sans-otc-fonts` and runs tests and shots with
+  `LANG=en_US.UTF-8`; the frames a failed golden check compared are kept as
+  an artifact.
 
 > **Build guard:** tokens only — no raw colour/size/duration in a
 > component; paint from a theme class, layout from `theme::tokens()`. Look
@@ -76,8 +131,17 @@ hashes checked in CI; `examples/{hello,notes}`; `docs/GUIDE.md`. 342 tests.
 > iced_widget 0.14.2 DROPS a spacer with a zero width or height (use a
 > 1px-wide strut). Motion durations in `theme-tokens.json` already include
 > the animation speed — never divide again; movement uses `Motion::travel`.
+> An app on libewe patches `iced_tiny_skia` from libewe **at the same rev**
+> (unpatched 0.14.1 darkens toasts and menus frame by frame) and gives
+> `tiny-skia`, `tiny-skia-path` and `iced_tiny_skia` `opt-level = 3` in
+> release (at `"s"` a frame costs about twice as much). Files between apps go through
+> `ewe::transfer`, never winit (it has no Wayland data device). CI needs a
+> CJK face and a `LANG` for the goldens. Measure wgpu only on a real GPU
+> (cage with `WLR_RENDERER=gles2`; pixman gives llvmpipe).
 
 ## Related
 
-- [[libewe — ewe's own toolkit on iced]] · [[Design System]] ·
-  [[Theming Pipeline]] · [[Process Split — Shell vs Apps]]
+- [[libewe — ewe's own toolkit on iced]] ·
+  [[ewe Files Is a libewe App — drawn in software]] · [[ewe-apps]] ·
+  [[Design System]] · [[Theming Pipeline]] · [[Process Split — Shell vs Apps]] ·
+  [[Troubleshooting Knowledge]]

@@ -48,6 +48,12 @@ layer-shell. Moving them out:
 - gives each its own memory/lifecycle (Komble's tray, ewe-sync's tray);
 - lets them be written in Tauri (Rust) + Svelte instead of QML.
 
+The split is about processes, not toolkits: since ewe-apps 0.8.0-beta
+(2026-12-06) **ewe Files** is such a window drawn by ewe's own toolkit,
+[[libewe]], instead of a web view
+([[ewe Files Is a libewe App — drawn in software]], decision 93); the other
+apps move one at a time ([[libewe — ewe's own toolkit on iced]], 92).
+
 The in-shell Settings/AppStore panels remain **only as fallbacks** while
 the binaries are absent (`Globals.openStore()/openSettings()` launch the
 binaries when present).

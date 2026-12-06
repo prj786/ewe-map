@@ -32,7 +32,10 @@ the code is [[libewe]].
   big UIs stay separate processes); what changes, app by app, is their
   toolkit: Tauri + a web view → libewe. Proposed order (RFC-014 §6): ewe
   Sync first, then Settings, Komble, Safe, Mobile, Files/Viewer; Mail and
-  Player last (HTML bodies, video, PDFs need a backend spike each).
+  Player last (HTML bodies, video, PDFs need a backend spike each). The
+  owner picked **ewe Files first** (2026-12-05) — released 2026-12-06 in
+  ewe-apps 0.8.0-beta ([[ewe Files Is a libewe App — drawn in software]],
+  decision 93).
 - Layer-shell surfaces stay in the shell (house rule 3); libewe makes
   windows only.
 
@@ -50,6 +53,11 @@ one look, live theming like the shell's, and a window in 0.2 s.
   (accesskit PRs open); libcosmic's fork has one. Tracked, not forked.
 - An iced 0.15 migration is coming (done once, in libewe).
 - Apps that need web content, video or PDFs move last.
+- iced 0.14's software renderer drew shadows outside the damage; libewe
+  carries a patched copy (`third_party/iced_tiny_skia`) that every app on it
+  patches in at libewe's rev until iced ships the fix.
+- winit 0.30 has no Wayland drag and drop or file clipboard; libewe's
+  `transfer` does both itself (2026-12-06, for ewe Files).
 
 ## Licence and visibility (owner, 2026-12-05)
 
@@ -57,10 +65,13 @@ one look, live theming like the shell's, and a window in 0.2 s.
 is **public from day one** at `github.com/prj786/libewe` (overrides the
 private-first rule, like ewe Web). Before any app is ported, the toolkit is
 made complete — every app-side card, the capabilities real apps need, and
-the developer kit (RFC-014 Phase 1b). The first app is still open (ewe Sync
-proposed).
+the developer kit (RFC-014 Phase 1b) — built 2026-12-05. The first app is
+**ewe Files** (owner, 2026-12-05: "now try to use libewe for creating
+ewe-files"), released 2026-12-06 as ewe-apps 0.8.0-beta on libewe main
+`eeac7a1` (decision 93).
 
 ## Related
 
-- [[libewe]] · [[Design System]] · [[Process Split — Shell vs Apps]] ·
+- [[libewe]] · [[ewe Files Is a libewe App — drawn in software]] ·
+  [[Design System]] · [[Process Split — Shell vs Apps]] ·
   [[Foundation Choices]] · [[Decision Index]]

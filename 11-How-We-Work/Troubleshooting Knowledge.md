@@ -2147,12 +2147,6 @@ Building the app:
   [[Komble Installed Is the Applications Folder]] (91): a card missing there
   is a card `eep list --all` does not list.
 
-## Related
-
-- [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
-  [[Roadmap — ewe-cast]] · [[Plugin System]] · [[Quiet Lid — touch only a disabled panel]] ·
-  [[Overview Takes the Screen]] · [[Roadmap — ewe-safe]]
-
 ## A second libewe window instead of the first one raised (2026-12-05)
 
 **Symptom:** launching a libewe app twice gives two windows; `busctl --user
@@ -2175,3 +2169,56 @@ already divided by `[desktop.animations] speed` (and, under Reduce motion,
 Read the durations as written; only movement is cut under Reduce motion
 (`Motion::travel`). ([[libewe]])
 
+## ewe Files on libewe (2026-12-06, ewe-apps 0.8)
+
+What the port of ewe Files to [[libewe]] ran into
+([[ewe Files Is a libewe App — drawn in software]]); more in
+`ewe-apps/docs/FILES-LIBEWE.md` ("Gotchas met …": iced buttons top-align
+their content, no min-width, the `svg` widget parses its file in layout, a
+PNG handle is decoded while drawing, a cache that evicts by load time
+thrashes when the screen holds more than it does).
+
+- **No drag and drop with other apps:** winit 0.30 has no Wayland data
+  device — `FileDropped` never fires and nothing can start a drag — so
+  libewe's `transfer` joins the app's own `wl_display` on its own event
+  queue with its own `wl_data_device`, as smithay-clipboard does for iced's
+  text clipboard. Test it with libewe's `tools/transfer-peer` in a headless
+  cage; hold Ctrl as a modifier state (`wtype -M ctrl`), because a virtual
+  keyboard that exits releases its keys.
+- **Toasts, menus and dialogs went darker frame by frame:** iced_tiny_skia
+  0.14.1 drew a quad's shadow unclipped and outside the damage, so every
+  partial redraw painted it again over pixels nobody cleared; libewe vendors
+  the crate patched (`third_party/iced_tiny_skia`) and every app patches it
+  in at libewe's rev.
+- **Scrolling at 47 fps:** under `opt-level = "s"` tiny-skia's pixel
+  pipelines were 77 % of a frame and about twice as slow (21.9 vs 9.6 ms a
+  frame), so the release profile gives `tiny-skia`, `tiny-skia-path` and
+  `iced_tiny_skia` `opt-level = 3`. The grid was worse (24 fps) because it
+  damaged 47–89 rectangles a frame and the renderer walks every layer once
+  per rectangle — the patched renderer merges more than 8 into their
+  bounding box and fills the clip mask once per clip (`EWE_TS_TRACE=1`
+  prints what a frame redraws).
+- **wgpu looked slow and heavy in the harness:** headless cage on
+  `WLR_RENDERER=pixman` offers no `linux-dmabuf`, which Mesa's Intel Vulkan
+  WSI needs, so wgpu ran on llvmpipe (software Vulkan); run cage with
+  `WLR_RENDERER=gles2` to measure the real GPU.
+- **A hung network mount froze the window:** `inotify_add_watch` resolves
+  its path, and on a FUSE/sshfs mount that waits for the server, so watches
+  are set by one worker thread in order — never on the UI thread (a second
+  launch's `stat`s and the prefs file too).
+- **Eject said "busy" after a PDF was looked at:** poppler documents hold
+  their file open, and the PDF worker kept the last three for the life of
+  the process; `pdf::release(root)` closes them when the quick look or the
+  window closes and before an unmount or eject.
+- **libewe's gallery goldens failed in CI (2026-12-06):** the Arch container
+  had no CJK face, so the focus page's Japanese line drew as boxes, and with
+  no locale cosmic-text chose another CJK fallback (the line sat 2 px
+  higher); CI installs `adobe-source-han-sans-otc-fonts` (the face ewe
+  ships) and runs tests and shots under `LANG=en_US.UTF-8`, the locale the
+  goldens were drawn in.
+
+## Related
+
+- [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
+  [[Roadmap — ewe-cast]] · [[Plugin System]] · [[Quiet Lid — touch only a disabled panel]] ·
+  [[Overview Takes the Screen]] · [[Roadmap — ewe-safe]] · [[libewe]]
