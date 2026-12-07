@@ -11,12 +11,10 @@ up: "[[Home]]"
 `~/Projects/ewe/komble-arch` · [github.com/prj786/komble-arch](https://github.com/prj786/komble-arch)
 
 A compact app store for **Arch Linux** — your repositories, the **AUR**, and
-**AppImages**, in one window. Built with **Tauri v2 (Rust) + Svelte 5 +
-Tailwind 4**, so it ships as a small native binary rather than a browser in
-a trenchcoat.
-
-> **Status: early.** The frontend builds and the Rust type-checks, but this
-> has not yet been run against a live pacman. Treat it as a working skeleton.
+**AppImages**, in one window. Native Rust on [[libewe]] since 0.29.0-beta
+(`crates/komble-core` the back end, `app/` the window); a Tauri v2 + Svelte 5
+app until 0.28.0-beta (the tag `tauri-final`). The ewe desktop's app store,
+served from `[ewe]` as `komble-arch`; `ewe` depends on it.
 
 ## What it does
 
@@ -127,10 +125,11 @@ Where `eep` is on PATH, Komble gets **eep apps** as a source ([[eep]],
 an "eep apps" group in Installed and Updates (Update, Update all), the app
 page installs, updates, removes and links the homepage, and Settings ›
 System shows "eep apps — Ready / Not ready" (`eep doctor`). Everything runs
-through the `eep` CLI as the user (`src-tauri/src/eep.rs`), no password;
+through the `eep` CLI as the user (`crates/komble-core/src/eep.rs`), no password;
 eep always exits 0, so the JSON reply decides, never the exit status.
-Without eep nothing shows and nothing is spawned. Dev mock:
-`?noeep`, `?eepdown`, `?eepfail=install|update|remove`, `?eepnotready`.
+Without eep nothing shows and nothing is spawned. Scenes since 0.29:
+`--shot=discover-eep`, `discover-eepdown`, `discover-noeep`,
+`settings-eepnotready` (the 0.28 dev mock's `?noeep` etc. went with the page).
 
 ## Apps go through eep (0.27.0-beta, released 2026-11-30)
 
@@ -158,6 +157,35 @@ package — nothing for what `ewe` depends on, `pacman.rs` asks) or Hide (a
 found app). Packages without a card are listed under the grid; without eep
 the old lists (`InstalledLists.svelte`). `dev-mock.html`: `?nocards`,
 `?eepfail=start`.
+
+## Native on libewe (0.29.0-beta, released 2026-12-07)
+
+komble-arch#30 (merge `e0832ed`, release run 47748839996, `[ewe]` publish run
+47749758131); the port's record is `komble-arch/docs/KOMBLE-LIBEWE.md`.
+Painted in ~150 ms instead of ~470, ~58 MB instead of ~390. Nothing that
+calls Komble changed: `/usr/bin/komble`, every flag (`--updates`,
+`--search=`, `--plugins`/`--addons`, `--options=`, `--settings`, a file to
+install), `komble.desktop` (`StartupWMClass=komble`, the AppImage MIME
+types), the polkit action and `komble-helper`, the files under
+`io.github.komble.arch`, the `ewe-conf` writes. Single instance is the bus
+name `org.ewe.komble`; a second launch hands its flags to the first window.
+The package depends on `wayland`, `libxkbcommon`, `polkit`, `pacman`,
+`pacman-contrib`, `fakeroot` (no WebKit, GTK or appindicator); `cargo build
+--release --locked -p komble`. With it, the VM pass's fixes (also bugs in
+0.28): `fakeroot` for `checkupdates`, pacman's `error:` lines first in a
+failed run's reason, Relaunch Komble offered after Komble updates itself
+(the restart table names `komble-arch`), a catalogue AppImage eep keeps
+reads as installed. `--shot=<scene>` draws any page on demo data (115
+scenes; `scripts/shots.sh` all of them in both themes, headless).
+
+**Build-guard:** one `.tmp` name per icon download (`services/icons.rs`
+`tmp_name()`) — a shared `.{pid}.tmp` let two downloads finishing together
+store one app's icon under another's address, kept on disk from then on.
+`src/lib/curated.js` stays at that path: ewe-os' `sync-curated.sh` copies it
+and the app `include_str!`s it. komble-core finds `ewe-conf`/`ewe-plugin`/
+`ewe-theme` in `$HOME/bin` or `/usr/bin`, not on PATH (a test must stub
+there). `checkupdates` without `fakeroot` exits 1 with "Cannot find the
+fakeroot binary" — every update count then reads "up to date".
 
 ## What Arch forced (not stylistic choices)
 

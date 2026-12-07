@@ -17,7 +17,8 @@ Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1`; 0.8.1-beta on
 main `9fc1fe4`, libewe#1: a menu row centres its content —
 [[ewe Files Is a libewe App — drawn in software]], decision 93). **The
 second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
-[[ewe-sync]].
+[[ewe-sync]]. **The third: Komble** 0.29.0-beta (2026-12-07, on main
+`b5d53c6`, no libewe change of its own) — [[Komble]].
 
 ## What is in it
 

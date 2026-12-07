@@ -2240,6 +2240,30 @@ thrashes when the screen holds more than it does).
   instance yet would turn the first one passive; the runner lock answers for
   those. Any resident app whose new version changes how instances agree needs
   this for one release.
+
+## "Up to date" with updates waiting; the wrong app's icon (2026-12-07, ewe 0.55.1, Komble 0.29)
+
+- **Every update count says "up to date" on a fresh install** (bar, Welcome,
+  Komble's Updates, `update.sh --check`): `checkupdates` runs
+  `fakeroot -- pacman -Sy` into its own database and, without `fakeroot`,
+  stops with `==> ERROR: Cannot find the fakeroot binary`, exit 1 — the bar
+  then keeps its last count (none on a new install) and Komble reads an
+  empty list. base-devel brought `fakeroot` until ewe 0.44 dropped
+  base-devel (decision 57). Fixed: `fakeroot` in ewe's
+  `packages/common.list` (0.55.1) and Komble's depends (0.29). Check:
+  `pacman -Q fakeroot`; `checkupdates; echo $?` (0 = updates, 2 = none,
+  1 = error). A machine without it gets it with its next `pacman -Syu`.
+  Dropping a package group: list what its members did for us.
+- **A Komble card shows another app's icon, every time** (komble-next, found
+  before 0.29 shipped): each icon download wrote `.{pid}.tmp` and renamed it
+  to the address's hash; with six downloads at once, two finishing together
+  renamed one's bytes under the other's name, and the disk cache served the
+  wrong picture from then on (LM Studio drew Spotify's). Fixed: a temp name
+  per download (`services/icons.rs` `tmp_name()`), a test that fails on the
+  shared name. Clear a bad cache:
+  `rm -r ~/.cache/io.github.komble.arch/icons`. Any write-then-rename cache
+  with parallel writers needs a name per writer, not per process.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
