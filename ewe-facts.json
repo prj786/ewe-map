@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "project": "ewe",
-  "generated": "2026-12-06",
+  "generated": "2026-12-12",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.55.1-beta",
+    "ewe_de": "0.56.0-beta",
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.29.0-beta",
@@ -30,12 +30,12 @@
       "ewe.cast": "1.0.2",
       "ewe.dock": "1.7.0",
       "ewe.safe": "1.2.0",
-      "ewe.companion": "0.7.1",
+      "ewe.companion": "0.8.0",
       "ewe.slack": "0.4.0",
       "ewe.switcher": "1.0.1"
     },
     "ewe_safe": "0.5.3-beta",
-    "ewe_companion": "0.3.0-beta",
+    "ewe_companion": "0.4.0-beta",
     "ewe_apps": "0.8.1-beta",
     "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
@@ -70,7 +70,8 @@
     "release_2026_12_07_komble_029": "Komble on libewe + update checks on a fresh install: komble-arch 0.29.0-beta (komble-arch#30 merged as e0832ed, tag v0.29.0-beta, release run 47748839996; [ewe] publish run 47749758131; tag tauri-final = e1dce6f, the last Tauri commit) — crates/komble-core + app/ on libewe main b5d53c6, same binary/flags/entry/app id komble/helper/files, single instance org.ewe.komble; depends wayland, libxkbcommon, polkit, pacman, pacman-contrib, fakeroot (webkit2gtk-4.1, gtk3, libayatana-appindicator dropped); the VM pass fixes (fakeroot, error: lines first, Relaunch for komble-arch, eep AppImages installed, plugin sheet layer); icon downloads each write their own temp file. ewe 0.55.1-beta (ewe#112 merged as a54f756, [ewe] publish run 47743494316): fakeroot in packages/common.list — checkupdates needs it; base-devel brought it until 0.44 (decision 57).",
     "release_2026_12_06_sync_019": "ewe Sync on libewe: ewe-sync 0.19.0-beta (ewe-sync#21 merged as 3846d3d, tag v0.19.0-beta, release run 47689566811; [ewe] publish run 47690233649); libewe#2 (main b5d53c6) — the Tauri app and the Svelte page removed, crates/sync-core + app/ on libewe; same binary, flags, desktop entry, user unit and state files; depends drop webkit2gtk-4.1, gtk3, libayatana-appindicator; one folder runner per user (ewe-sync.lock); a 0.18 process still running after pacman -Syu keeps the folders until log-out (services/guard.rs: another ewe-sync whose /proc/<pid>/exe is another file)",
     "release_2026_12_06_files_081": "ewe Files' menus and Properties: ewe-apps 0.8.1-beta (ewe-apps#14 merged as 5971cb2, tag v0.8.1-beta, release run 47669121447; [ewe] publish run 47671054750); libewe#1 (main 9fc1fe4): a menu row centres its icon, label and key caps",
-    "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13 merged as f5f2ed3, tag v0.8.0-beta; RFC-014 section 13 in ewe#111, de5295c; release run 47629992096, [ewe] publish run 47631469646) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (both measured back to back on 2026-12-06, a slower day for the box: 0.7.0 itself took 405 ms on 2026-11-23 and the port 134 ms on 2026-12-05); PDF first pages in the grid through poppler-glib, written to the freedesktop cache (tags in the Version Ledger)"
+    "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13 merged as f5f2ed3, tag v0.8.0-beta; RFC-014 section 13 in ewe#111, de5295c; release run 47629992096, [ewe] publish run 47631469646) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (both measured back to back on 2026-12-06, a slower day for the box: 0.7.0 itself took 405 ms on 2026-11-23 and the port 134 ms on 2026-12-05); PDF first pages in the grid through poppler-glib, written to the freedesktop cache (tags in the Version Ledger)",
+    "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO"
   },
   "repos": [
     {
@@ -130,7 +131,7 @@
     },
     {
       "name": "ewe-companion",
-      "role": "desktop companion, shown as Shaun: ewe-companiond daemon, ewe-companion CLI + Claude Code hook relay, Claude Code plugin, the knowledge pack; later a Tauri window (RFC-007; 0.3.0-beta released 2026-11-21: faster, wiser, knowledge 2.0 - decisions 54, 71; first release 0.1.0-beta 2026-10-17; package in [ewe], opt-in, depends on arch-wiki-lite)",
+      "role": "desktop companion, shown as Shaun: ewe-companiond daemon, ewe-companion CLI + Claude Code hook relay, Claude Code plugin, the knowledge pack; later a Tauri window (RFC-007; 0.4.0-beta released 2026-12-12: Shaun's Assistant, decision 94; 0.3.0-beta released 2026-11-21: faster, wiser, knowledge 2.0 - decisions 54, 71; first release 0.1.0-beta 2026-10-17; package in [ewe], opt-in, depends on arch-wiki-lite)",
       "stack": "Rust",
       "license": "MIT"
     },
@@ -215,7 +216,7 @@
     },
     {
       "name": "ewe-plugin-companion",
-      "role": "plugin ewe.companion, shown as Shaun (decision 39): the island in the bar's centre + the card drop (RFC-007; 0.7.1, vendored in ewe 0.52.1-beta: the notch hangs from the top edge under the merged bar; 0.7.0 in ewe 0.47.0-beta, opt-in: streaming answers, chat.warm, do app)"
+      "role": "plugin ewe.companion, shown as Shaun (decision 39): the island in the bar's centre + the card drop (RFC-007; 0.8.0, vendored in ewe 0.56.0-beta: Shaun's Assistant — the star toggle, the home section, the assistant card; 0.7.1, vendored in ewe 0.52.1-beta: the notch hangs from the top edge under the merged bar; 0.7.0 in ewe 0.47.0-beta, opt-in: streaming answers, chat.warm, do app)"
     },
     {
       "name": "ewe-mobile",
@@ -616,9 +617,11 @@
         "debug",
         "version",
         "help",
-        "find"
+        "find",
+        "assistant",
+        "mcp"
       ],
-      "note": "find since P2.9 (ewe-companion#1); released since 0.1.0-beta (2026-10-17); debug undo <token> (debug daemon only) since 0.2.0-beta"
+      "note": "find since P2.9 (ewe-companion#1); released since 0.1.0-beta (2026-10-17); debug undo <token> (debug daemon only) since 0.2.0-beta; assistant (the Assistant's switches, CLI) and mcp --token (its run's MCP server: approve · facts · suggest) released 2026-12-12 in 0.4.0-beta (decision 94)"
     },
     {
       "tool": "ewe-safe",
@@ -927,7 +930,7 @@
     {
       "rfc": "RFC-007",
       "topic": "ewe-companion desktop companion (island plugin + daemon)",
-      "status": "accepted 2026-10-14; P1, P2, P2.5 (notch + chat groundwork), P2.6 (notch fixes + built-in ewe knowledge pack, ewe-companion/knowledge/), P2.7 (open apps and folders), P2.8 (runs proposed shell commands on a click), P2.9 (Safe, ewe browser, the finder) and P2.10 (wave 2: site search, more browser, desktop switches, timers, sums, proposals, the CLI knowledge) working; first released 2026-10-17 (ewe-companion 0.1.0-beta, plugin 0.4.0 in ewe 0.29.0-beta), 0.2.0-beta on 2026-10-18 (plugin 0.5.0 in ewe 0.30.0-beta) and 0.2.1-beta the same day (the pack's two-finger swipe direction); 0.3.0-beta on 2026-11-21 (P2.11 faster and wiser + P2.12 knowledge 2.0, decisions 54 and 71; plugin 0.7.0 in ewe 0.47.0-beta); P7 open: Komble DISCOVER, QEMU e2e (the website page /docs/apps/shaun/ landed 2026-10-23); the user-facing name is Shaun (decision 39)"
+      "status": "accepted 2026-10-14; P1, P2, P2.5 (notch + chat groundwork), P2.6 (notch fixes + built-in ewe knowledge pack, ewe-companion/knowledge/), P2.7 (open apps and folders), P2.8 (runs proposed shell commands on a click), P2.9 (Safe, ewe browser, the finder) and P2.10 (wave 2: site search, more browser, desktop switches, timers, sums, proposals, the CLI knowledge) working; first released 2026-10-17 (ewe-companion 0.1.0-beta, plugin 0.4.0 in ewe 0.29.0-beta), 0.2.0-beta on 2026-10-18 (plugin 0.5.0 in ewe 0.30.0-beta) and 0.2.1-beta the same day (the pack's two-finger swipe direction); 0.3.0-beta on 2026-11-21 (P2.11 faster and wiser + P2.12 knowledge 2.0, decisions 54 and 71; plugin 0.7.0 in ewe 0.47.0-beta); P7 open: Komble DISCOVER, QEMU e2e (the website page /docs/apps/shaun/ landed 2026-10-23); the user-facing name is Shaun (decision 39); 0.4.0-beta on 2026-12-12 (P2.13, Shaun's Assistant, decision 94: RFC-007's 'No autonomous loops' amended for what the user turns on; plugin 0.8.0 in ewe 0.56.0-beta)"
     },
     {
       "rfc": "RFC-008",

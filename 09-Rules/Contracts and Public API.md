@@ -537,6 +537,23 @@ desktop's own processes, `commands::SESSION`). A model's reply may carry up
 to three ACTION lines; a reply of *looks* (`persona::LOOKS`) runs them and
 asks again with their `facts`. `companion.db` migration `003_memory`.
 
+**The Assistant / P2.13** (`feat/assistant`, ewe-companion + ewe-plugin-companion
+0.8.0, **released 2026-12-12** in ewe-companion 0.4.0-beta and ewe 0.56.0-beta; added, nothing renamed;
+`ewe-companion/docs/ASSISTANT.md` is the whole contract): `state` gains
+**`assistant`** (`on`, `paused`, `ready`, `reason`, `next`, `running`, `brief`,
+`checkin`, `suggestions`, `recent`, `routines`, `connectors`, `rules` …);
+island → daemon **`assistant {act, id?, text?, name?, tool?, do?, on?}`**; card
+kind **`assistant`** (`payload {app, action, danger, private, fields, run}`,
+actions `allow` · `deny` · `always` only when private; ended only by a click,
+the run's end, Off or 30 minutes, never by a lock); a row button whose command
+starts with `assistant.` is that act (not a catalog command). CLI verbs
+**`assistant`**, **`assistant.gate`** (Claude Code's permission prompt through
+`ewe-companion mcp`; `{behavior: allow, updatedInput}` or `{behavior: deny,
+message}`), **`assistant.facts`**, **`assistant.suggest`** (each needs a live
+run's token) and `debug.pending`; **`ewe-companion mcp --token`**, the MCP
+server (stdio JSON-RPC: `approve`, `facts`, `suggest`). IPC `ewe.companion
+assistant <act>`. `companion.db` migration `004_assistant`.
+
 **Knowledge 2.0** (P2.12, `feat/shaun-knowledge`; **released 2026-11-21** in
 ewe-companion 0.3.0-beta, ewe-companion#9, with `ewe.companion` **0.7.0**,
 ewe-plugin-companion#7, vendored in ewe 0.47.0-beta, ewe#89; added, nothing

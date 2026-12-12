@@ -8,6 +8,19 @@ up: "[[Home]]"
 
 # Roadmap — ewe-companion
 
+**0.4.0-beta released 2026-12-12: P2.13, Shaun's Assistant** (decision 94,
+[[Shaun's Assistant — one gate before every action]]): Claude Duet's powers
+through the user's own Claude Code and claude.ai connectors (brief,
+check-ins, routines, tasks, suggestions), every tool call through Shaun's
+gate (`--permission-prompt-tool`, `ewe-companion mcp`); `feat/assistant` in
+ewe-companion (`docs/ASSISTANT.md`; core 142, daemon 80, `tests/assistant.sh`
+60, one real run against the owner's Gmail: a read allowed, a draft denied
+at the card) and ewe-plugin-companion **0.8.0** (the star toggle, the home
+section, the `assistant` card): ewe-companion#11 (`v0.4.0-beta` on `c13e451`),
+ewe-plugin-companion#10 (`aa15ecc`) vendored in **ewe 0.56.0-beta** (ewe#116),
+`[ewe]` publish run 49009866022. Open: the owner's real test, a real day of
+briefs and check-ins, a routine firing at its time.
+
 Current (2026-11-21): **0.3.0-beta released** — P2.11 (faster, wiser, four
 new groups of functions — decision 54, [[Shaun 0.3 — faster and wiser]])
 and P2.12 (knowledge 2.0 — decision 71,
