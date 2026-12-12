@@ -66,7 +66,7 @@ state), `toast` and `welcome` were missing from this sheet. (`cloud`,
 | [[Screenshot Plugin]] | `ewe.screenshot` | — | `shoot full\|region\|activewindow · pop <path> · dismiss` |
 | [[Passwords Plugin]] | `ewe.passwords` | — | `toggle · hide` (`Super+P`) |
 | [[System Monitor Plugin]] | `ewe.sysmon` | — (new in 2.0.0, ewe 0.39) | `toggle · hide` — the card under the bar readout |
-| Companion ([[RFC-007 — ewe Companion]]) | `ewe.companion` | — (new) | `toggle · open · hide · status · ask <text>` (`Super+A`; `status` is JSON: connected, presence, pending, sessions, peek, screen, open, provider; `ask` types into the chat) |
+| Companion ([[RFC-007 — ewe Companion]]) | `ewe.companion` | — (new) | `toggle · open · hide · status · ask <text> · assistant <act>` (`Super+A`; `status` is JSON: connected, presence, pending, sessions, peek, screen, open, provider, and the Assistant's state; `ask` types into the chat; `assistant on|off|pause|resume|brief|checkin` — plugin 0.8.0, ewe 0.56) |
 | third-party | `<ns>.<name>` | — | whatever the plugin registers |
 
 Quick-settings pages served by plugins: `qs ipc call quicksettings tab

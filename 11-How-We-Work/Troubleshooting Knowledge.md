@@ -2264,6 +2264,28 @@ thrashes when the screen holds more than it does).
   `rm -r ~/.cache/io.github.komble.arch/icons`. Any write-then-rename cache
   with parallel writers needs a name per writer, not per process.
 
+## Shaun's Assistant (2026-12-12, ewe-companion 0.4.0-beta, ewe 0.56)
+
+- **An Assistant run sees no Gmail at all, at random:** Claude Code in `-p`
+  may start the first turn before the claude.ai connectors connect (the
+  init message lists them `pending`). The run sets
+  `CLAUDE_CODE_MCP_CONNECTOR_PREWAIT_MS=20000` and
+  `MCP_CONNECTION_NONBLOCKING=false`; check them in `ewe-companion/crates/
+  daemon/src/assistant.rs` `claude_command`. `--setting-sources ""` keeps
+  the connectors (they come from the account); `--strict-mcp-config` drops
+  them.
+- **"The assistant needs Claude Code":** `claude` is not on PATH, or not
+  logged in with the claude.ai account (`claude` once in a terminal).
+  `claude mcp list` must show `claude.ai Gmail: … ✔ Connected` lines; the
+  panel's "look again" reruns it.
+- **A card waits and nothing happens:** the Assistant's cards wait for a
+  click up to 30 minutes, even across a lock; `ewe-companion assistant log`
+  shows each decision (`asked denied`, `asked timeout` …), never content.
+  Off stops every run and refuses the cards.
+- Test it with `ewe-companion/tests/assistant.sh` (a fake `claude` that
+  starts the real `ewe-companion mcp`), never a script against the real
+  `claude` (it spends the plan and reads the mail). [[Shaun's Assistant — one gate before every action]]
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

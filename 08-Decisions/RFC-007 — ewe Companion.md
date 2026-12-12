@@ -102,6 +102,13 @@ pipeline (ewe-conf writes, ewe-sync syncs, Komble installs).
    fallback.
 9. Package-cache cleaning through a Komble verb (P5).
 
+**Amended 2026-12-12 (decision 94):** the non-goal "No autonomous loops. It
+never starts work you did not ask for" gives way, for what the user turns
+on, to Shaun's Assistant: off by default and per machine; its brief and
+check-ins run on the user's schedule and only read and suggest; routines
+and tasks act only through a card the user clicks. See
+[[Shaun's Assistant — one gate before every action]].
+
 ## Related
 
 - [[Roadmap — ewe-companion]] · [[Decision Index]] · [[Plugin API 3]] ·

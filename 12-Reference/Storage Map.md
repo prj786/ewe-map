@@ -151,6 +151,11 @@ flowchart TB
   (migration `002_timers`, 50 waiting at most), so they survive a restart.
   What the user asks Shaun to remember is `003_memory` (0.3, 100 at most,
   secrets refused); it goes to the chosen provider with each question.
+  The Assistant (decision 94, 0.4.0-beta, 2026-12-12) keeps its
+  switch, schedule, connectors, routines, runs (summaries, 30 days),
+  suggestions, Always-allow rules and the gate's log (tool and decision,
+  never the input) in `004_assistant`, per machine on purpose; its runs
+  start in the empty `assistant-home/` beside the store.
   The user's own notes for Shaun are plain files in `~/Documents/Shaun`
   (0.3.0-beta, `EWE_COMPANION_NOTES`; `.md`/`.txt`, written by the user or
   by "learn this: …"): Shaun reads and indexes them, never syncs them. Its synced, non-secret prefs are `[companion]` in `ewe.conf`
