@@ -34,7 +34,7 @@
       "ewe.slack": "0.4.0",
       "ewe.switcher": "1.0.1"
     },
-    "ewe_safe": "0.5.3-beta",
+    "ewe_safe": "0.5.4-beta",
     "ewe_companion": "0.4.0-beta",
     "ewe_apps": "0.8.1-beta",
     "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev)",
@@ -71,7 +71,8 @@
     "release_2026_12_06_sync_019": "ewe Sync on libewe: ewe-sync 0.19.0-beta (ewe-sync#21 merged as 3846d3d, tag v0.19.0-beta, release run 47689566811; [ewe] publish run 47690233649); libewe#2 (main b5d53c6) — the Tauri app and the Svelte page removed, crates/sync-core + app/ on libewe; same binary, flags, desktop entry, user unit and state files; depends drop webkit2gtk-4.1, gtk3, libayatana-appindicator; one folder runner per user (ewe-sync.lock); a 0.18 process still running after pacman -Syu keeps the folders until log-out (services/guard.rs: another ewe-sync whose /proc/<pid>/exe is another file)",
     "release_2026_12_06_files_081": "ewe Files' menus and Properties: ewe-apps 0.8.1-beta (ewe-apps#14 merged as 5971cb2, tag v0.8.1-beta, release run 47669121447; [ewe] publish run 47671054750); libewe#1 (main 9fc1fe4): a menu row centres its icon, label and key caps",
     "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13 merged as f5f2ed3, tag v0.8.0-beta; RFC-014 section 13 in ewe#111, de5295c; release run 47629992096, [ewe] publish run 47631469646) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (both measured back to back on 2026-12-06, a slower day for the box: 0.7.0 itself took 405 ms on 2026-11-23 and the port 134 ms on 2026-12-05); PDF first pages in the grid through poppler-glib, written to the freedesktop cache (tags in the Version Ledger)",
-    "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO"
+    "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO",
+    "release_2026_12_13_safe": "Safe 0.5.4-beta (ewe-safe#27, 4bc9039): a --approve prompt closed by the compositor is Deny (exit 0 was Allow since 0.4.0); the agent wants stdout `allow` + exit 0; compact prompts exit 1 when closed; a failed Save keeps a card's code and PIN"
   },
   "repos": [
     {
