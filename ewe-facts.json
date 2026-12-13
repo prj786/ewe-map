@@ -11,7 +11,7 @@
     "ewe_sync": "0.19.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.27.1-beta",
+    "ewe_settings": "0.28.0-beta",
     "ewe_browser": "0.9.0-beta",
     "ewe_web": "0.2.1-beta",
     "plugin_api": 3,
@@ -98,7 +98,7 @@
     },
     {
       "name": "ewe-settings",
-      "role": "Settings app (0.24.0-beta, 2026-11-19: --page honoured by a running instance; Default apps rows Music player / Document viewer / Archives) 0.26.0-beta released 2026-11-21 (ewe-settings#28): the Language page (display language, Spell checking, Also for your apps), Time and place -> Formats, Keyboard and mouse -> Typing in other languages, install_packages (decisions 65-67).",
+      "role": "Settings app — a native Rust app on libewe since 0.28.0-beta (2026-12-13, decision 95; Tauri v2 + Svelte 5 before, tag tauri-final): crates/settings-core (back end + the old page's logic, byte-identical to the JS by 675 parity cases) + app/ (19 pages). Settings app (0.24.0-beta, 2026-11-19: --page honoured by a running instance; Default apps rows Music player / Document viewer / Archives) 0.26.0-beta released 2026-11-21 (ewe-settings#28): the Language page (display language, Spell checking, Also for your apps), Time and place -> Formats, Keyboard and mouse -> Typing in other languages, install_packages (decisions 65-67).",
       "stack": "Tauri v2 + Svelte 5"
     },
     {
@@ -1802,5 +1802,14 @@
       "toasts with a timer line and a kind icon",
       "Operations panel buttons at control-sm"
     ]
+  },
+  "settings_libewe": {
+    "status": "released 2026-12-13 as ewe-settings 0.28.0-beta (ewe-settings#33); decision 95",
+    "map": "ewe-settings/docs/SETTINGS-LIBEWE.md (plan, contract inventory, parts catalogue, how to add a page, shots, known differences, measured, switch checklist)",
+    "stack": "native Rust on libewe (iced 0.14, tiny-skia), libewe pinned at 0fa4886",
+    "conf_writes": "through the installed ewe-conf program (not libewe's in-process Writer::system)",
+    "monitors_lua": "follows the shell's HyprMon.qml luaArgs (disabled = false, transform, mirror = \"\")",
+    "title": "ewe Settings (hyprland.lua floats it by title)",
+    "measured": "first frame 132 vs 455 ms; PSS 23 vs 312 MB, 27 vs 347 MB after every page (release, headless, vs 0.27.1)"
   }
 }

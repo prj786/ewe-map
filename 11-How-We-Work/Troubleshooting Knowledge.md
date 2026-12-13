@@ -2264,6 +2264,27 @@ thrashes when the screen holds more than it does).
   `rm -r ~/.cache/io.github.komble.arch/icons`. Any write-then-rename cache
   with parallel writers needs a name per writer, not per process.
 
+## ewe Settings on libewe (2026-12-13, ewe Settings 0.28)
+
+- **A late answer lands on a page that was shown again** (found by the review before release):
+  a page's state starts over each time it is shown, so an async answer from the previous visit
+  (Keyboard and mouse's `hyprctl eval`) wrote the fresh state's defaults — every per-device
+  input override would have been wiped. Tag every job with the page's sequence number and drop
+  a mismatch; never write before the page has loaded what it writes back.
+- **iced's `pick_list` publishes `on_selected` for the value already shown** (bits-ui did not):
+  re-picking the current resolution re-applied it and opened the revert dialog; re-picking the
+  time zone ran `pkexec`. Guard every select's write on "is it a new value".
+- **tiny-skia leaves cached text unclipped** when a widget's clip lies inside its layer: a
+  select scrolled just above the page's scroll area drew its value over the page header. Draw
+  such a widget in a layer of its own visible part (libewe ask).
+- **The nested harness's `spawn` does not sandbox the app's HOME**: an app started with
+  `driver.sh spawn <cmd>` inherits the nested Hyprland's environment — the real `HOME` (only
+  the shell gets the sandbox). Start test apps as `driver.sh spawn "env HOME=$HS_WORK/home
+  XDG_CONFIG_HOME=… <cmd>"`; the nest also runs `hypr-min.lua`, not `hyprland.lua`, so add a
+  window rule under test with `driver.sh hc eval 'hl.window_rule({…})'`.
+- **Settings floats by its title**: `hyprland.lua` matches `^ewe [Ss]ettings$`, not the class
+  — a port's window must keep that exact title whatever its binary is called.
+
 ## Shaun's Assistant (2026-12-12, ewe-companion 0.4.0-beta, ewe 0.56)
 
 - **An Assistant run sees no Gmail at all, at random:** Claude Code in `-p`
