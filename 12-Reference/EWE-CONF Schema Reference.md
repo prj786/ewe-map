@@ -41,10 +41,17 @@ schema = 1
   size = 24                      # 24 | 36 | 48 | 60 | 72 | 96 (the sizes Mocu draws; others refused)
   color = "auto"                 # auto (white on dark, black on light) | white | black
 
-[desktop.game]                   # 0.42, domain `theme` → user-theme.json gameLevel/gameAuto/gameCloseApps ([[Game Mode — one, owned by the desktop]])
-  level = "ultra"                # ultra | balanced
-  auto = true                    # on while a Steam game / gamescope / a GameMode client runs
+[desktop.game]                   # 0.42; since 0.57 its own domain `game` → user-theme.json gameLevel/gameAuto/gameCloseApps/
+                                 #   gameDisplay/gameFullscreen/gameFpsCap ONLY — no theme rebuild, no Hyprland reload mid-game
+                                 #   ([[Game Mode — one, owned by the desktop]], [[Games Behave Like Games]]); ewe-game reads ewe.conf on every call
+  level = "auto"                 # auto (0.57 default: balanced on a laptop, ultra otherwise) | balanced | ultra
+  auto = true                    # game mode while a Steam game / gamescope / a GameMode client runs
   close_apps = true              # Ultra closes ewe Sync's service + ewe Browser's background process, reopens them
+  display = "auto"               # 0.57: where games open — auto (the largest lit external, else the built-in panel) | a connector (DP-1);
+                                 #   LOCAL_ONLY: a connector name never syncs
+  fullscreen = true              # 0.57: a game opens fullscreen, once; one you take out of fullscreen stays windowed
+  fps_cap = "off"                # 0.57: off | auto (no cap with VRR; half the refresh at 90 Hz and up, 99.95 → 50; else the refresh) | 30–360
+                                 #   — MangoHud for what Steam starts (restart Steam once after turning it on)
 
 [desktop.ime]                    # 0.46 (built), domain `ime` → `ewe-ime apply` ([[Typing in Other Languages — fcitx5 on demand]])
   enabled = false                # the switch (Settings → Keyboard and mouse → Typing in other languages)
@@ -124,6 +131,12 @@ schema = 1
   mark_read = "open"             # open | manual — when a message becomes read
   signatures = {}                # "<email>" = "text"; plain-text signature added once to a new message
                                  # never here: anything secret ([[ewe Mail]])
+[system.power]                   # 0.57, domain `power` — like all of [system], this machine's own, never synced
+  limits = "auto"                # auto (an Intel laptop's sustained power follows the power profile: Power saver 0.7 × base power,
+                                 #   Balanced = base power, Performance = the firmware's) | off (the firmware's own limits);
+                                 #   UNSET = no opinion: the machine's default stands (on for a new install, off for one updated to 0.57 —
+                                 #   `ewe-power status` `mode` says which). Written by `ewe-power set auto|off`; a direct `ewe-conf set`
+                                 #   hands off to `ewe-power sync` ([[Quiet Laptop Power — the sustained limit follows the profile]])
 [remote]                         # Remote (RFC-009) — LOCAL_ONLY: sharing THIS computer never travels
   sharing = false                # bool; written by `ewe-remote share on|off` (the unit's state is the truth)
   port = 3933                    # 1024–65535 (validated); the per-user sshd's port
@@ -158,6 +171,10 @@ sync-status             remote copy + this machine's sync record + `conflict` + 
   wrote a stray `[plugins.settings."\"ewe"]` table. Use `ewe-plugin set <id>
   <key> <value>` (it also checks the plugin's schema). After #58, quoted parts
   keep their dots and a broken key is refused (`bad-key`).
+- **A game key is written alone** (0.57): one `ewe-conf set desktop.game.<key>` per
+  change. ewe Settings' prefs `absorb` leaves every `game*` key out — a snapshot read a
+  moment earlier (or the stale `"gameLevel": "ultra"` older versions wrote into every
+  `user-theme.json`) would write the old value back.
 - Secrets never here — a feature needing one gets redesigned (rule 2,
   [[Rules of the House]]).
 - `ewe-conf effective_accent()` gives the scheme's accent to the border and

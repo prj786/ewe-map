@@ -12,6 +12,13 @@ up: "[[Decision Index]]"
 have integrated graphics … now i have feeling it does really nothing"). Built for
 ewe 0.42.0-beta + ewe Settings 0.23 + Shaun 0.2.4.
 
+**Amended 2026-12-13 (decision 96, ewe 0.57.0-beta):** the level's default is
+**`auto`** — Balanced on a laptop, Ultra on a desktop (Ultra's Performance profile
+was loud fans for little on a laptop); **Ultra no longer sets direct scanout** —
+`hyprland.lua` ships `render.direct_scanout = 2` for game content and `ewe-game scan`
+handles the rest, game mode on or off; `boost_allowed` asks polkit with `pkcheck`.
+Where games open, fullscreen and the frame cap: [[Games Behave Like Games]].
+
 **Why "it did nothing" (measured on the owner's Lunar Lake laptop):** Shaun's
 game mode held `gamemoded -r`, but GameMode's four root helpers (CPU governor,
 GPU clocks, core parking, `split_lock_mitigate`) are allowed by polkit only to the

@@ -29,7 +29,7 @@ flowchart TB
         MIGR["addons-migrated — JSON list of add-on ids<br/>already considered (0.25, local, never synced)"]
         PSTATE["plugins/<id>/ — a plugin's own stateDir (0.25)"]
         CAST["cast.log — cast debug trace (ewe.cast legacy path)"]
-        COMP["companion/companion.db (+ -wal/-shm) — the companion's history,<br/>sessions, cards, timers (002, 0.2.0-beta), memories (003, 0.3) (SQLite, per machine, never synced; RFC-007)"]
+        COMP["companion/companion.db (+ -wal/-shm) — the companion's history,<br/>sessions, cards, timers (002, 0.2.0-beta), memories (003, 0.3),<br/>the Assistant (004, 0.4), setup ideas (005, 0.5) (SQLite, per machine, never synced; RFC-007)"]
         SAFE["safe/ — sync.json · cache/passwords.kdbx (encrypted) ·<br/>backups/ (20, encrypted) · machine.json ·<br/>ssh-public.json (0.2.0-beta: public keys only, 0600)<br/>(RFC-008, never synced)"]
     end
     subgraph RUN["$XDG_RUNTIME_DIR"]
@@ -156,11 +156,33 @@ flowchart TB
   suggestions, Always-allow rules and the gate's log (tool and decision,
   never the input) in `004_assistant`, per machine on purpose; its runs
   start in the empty `assistant-home/` beside the store.
+  Shaun 0.5 (decision 98, 2026-12-13) adds `005_advisor`: the setup ideas
+  (`advisor_kv`: the list, `checked_ms`, `advised_version` — the ewe version
+  last looked at), "Don't suggest again" by id (`advice_never`), and
+  `assistant_items.command` (a suggestion that is a command — never its
+  output). What a watched command printed lives only in
+  `$XDG_RUNTIME_DIR/ewe-companion/jobs/` (tmpfs, 0700), cleaned, for three
+  hours; a terminal's raw log and its typed-input log are deleted when it
+  ends — never in companion.db, never in a log.
   The user's own notes for Shaun are plain files in `~/Documents/Shaun`
   (0.3.0-beta, `EWE_COMPANION_NOTES`; `.md`/`.txt`, written by the user or
   by "learn this: …"): Shaun reads and indexes them, never syncs them. Its synced, non-secret prefs are `[companion]` in `ewe.conf`
   (`ewe-conf` domain `companion`, applies nothing); API keys (P4) go in the
   keyring, never the file.
+
+## Games and quiet laptop power (0.57, released 2026-12-13)
+
+| Path | What |
+|---|---|
+| `$XDG_RUNTIME_DIR/ewe/game.json` (+ `.lock`) | game mode's one state (0.42); `game-windows.json` (windows placed this session) and `game-vrr.json` (each connector's VRR) beside it — gone at power-off |
+| `$XDG_STATE_HOME/ewe/game-windowed.json` | the games you keep windowed (app id + first class); per machine, never synced |
+| `$XDG_STATE_HOME/ewe/mangohud.conf` | the frame cap MangoHud follows (`fps_limit`, `no_display`); stays at 0 when off |
+| `~/.local/bin/steam` · `~/.local/share/applications/steam.desktop` | the frame cap's way into Steam, only while `fps_cap` is on, each with ewe's mark — eep's hidden copy is eep's |
+| `$XDG_STATE_HOME/ewe/game-trace-<time>.jsonl` | `ewe-game trace`'s recordings |
+| `/var/lib/ewe-power/mode` · `enabled-once` | quiet power's system side: `off` recorded by an upgrade (absent = auto); enabled once ([[Quiet Laptop Power — the sustained limit follows the profile]]) |
+| `/run/ewe-power/state.json` | the firmware's power limits found before ewe's first write this boot (0644) |
+| `$XDG_RUNTIME_DIR/ewe/power-follow.json` | a change the system side refused (polkit), until it matches |
+| `ewe.conf` `[desktop.game]` · `[system.power]` | the person's choices; `desktop.game.display` and all of `[system]` stay on this machine |
 
 ## The file picker (0.48, released 2026-11-22)
 

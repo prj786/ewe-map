@@ -23,6 +23,13 @@ RFC-016 the Assistant lives in the daemon; ewe-shell's Shaun plugin draws
 the same `state.assistant` and card when it comes. Status in [[Roadmap — ewe-companion]]
 (P2.13).
 
+**Amended 2026-12-13 (decision 98, ewe-companion 0.5.0-beta in ewe 0.57.0-beta):**
+rule 3's "no shell, no files" became **no shell of its own**: the Assistant runs
+commands only through Shaun's `mcp__shaun__run` — an exact read allowlist inside
+bubblewrap runs at once, everything else is a card (Allow once / Deny, never Always),
+and a setup check after an ewe update runs with no connectors at all. See
+[[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]].
+
 ## What it is
 
 Claude Duet (Anthropic, out of preview 2026-12-10) is a proactive agent on

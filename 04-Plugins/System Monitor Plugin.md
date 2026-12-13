@@ -10,7 +10,7 @@ up: "[[Plugin System]]"
 
 `~/Projects/ewe/ewe-plugin-sysmon` ·
 [github.com/prj786/ewe-plugin-sysmon](https://github.com/prj786/ewe-plugin-sysmon)
-· **v2.1.0 (ewe 0.45): the card is the shell's `BarPopup` — its head became `PopupHead`, the one every bar card wears ([[One Bar Card — BarPopup]])** · v2.0.0 (in ewe 0.39.0-beta, the UI revamp); 1.1.0 in 0.25.1, 1.0.0 in 0.25.0 · API 3 ·
+· **v2.2.0 (ewe 0.57): the graphics share of memory** · **v2.1.0 (ewe 0.45): the card is the shell's `BarPopup` — its head became `PopupHead`, the one every bar card wears ([[One Bar Card — BarPopup]])** · v2.0.0 (in ewe 0.39.0-beta, the UI revamp); 1.1.0 in 0.25.1, 1.0.0 in 0.25.0 · API 3 ·
 **plugin since 0.25** (was the CPU + memory meters in Quick settings).
 
 **2.0.0 (owner, 2026-11-01): "plugin for ram usages should have one more section for
@@ -47,6 +47,14 @@ There is **no `quick-tile`** any more (1.x's span-2 tile and `Tile.qml` are gone
 - **Memory** (2.0.1): used = MemTotal − (MemAvailable + `GPUReclaim`) — the GPU
   driver's reclaimable buffer pool (kernel 6.18+) is free memory; 4.47 GB of it read as
   used on the owner's xe laptop.
+- **Graphics memory** (2.2.0, ewe 0.57, 2026-12-13): on a computer whose GPU is the
+  processor's own, the GPU borrows RAM; since kernel 6.18 `/proc/meminfo` says how much —
+  `GPUActive` (held now) and `GPUReclaim` (the driver's cache, already left out of used).
+  `sample.sh` adds `memGpu` = `GPUActive` in kB, never more than `memUsed`, `null` without
+  the line (older kernels: nothing changes). The card's caption reads "28% in use · 1.1 GB
+  for graphics · 10.7 GB in swap", the desktop widget has a line under the total, the bar
+  tooltip "memory 28% (1.1 GB for graphics)"; nothing under 1 MB. Why: the owner's "Dota
+  takes 15–16 GB" was mostly graphics memory ([[Games Behave Like Games]]).
 - `sample.sh` (one process per tick, one JSON object): `/proc/stat`, `/proc/meminfo`
   (+ swap, core count), and the **default-route interface** (lowest metric of the UP
   routes in `/proc/net/route`) with its `/proc/net/dev` byte counters. The rate is a
@@ -65,6 +73,10 @@ There is **no `quick-tile`** any more (1.x's span-2 tile and `Tile.qml` are gone
 > **Build guard:** never sample without a holder — the readout is on by default now,
 > so a stray poll costs battery on every machine that installed it. And never put the
 > monitor back into Quick settings (owner, 2026-11-01).
+
+> **Build guard:** `GPUActive` is used memory — show it as the graphics share of
+> *used*, never subtract it; only `GPUReclaim` is free (2.0.1). *Breaks if violated:*
+> the meter hides memory a game really holds, or counts the driver's cache as used.
 
 ## Related
 

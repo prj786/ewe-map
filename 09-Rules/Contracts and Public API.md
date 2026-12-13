@@ -42,6 +42,15 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.local/state/ewe/plugin-boots.json` | `ewe-plugin` | crash guard | no |
 | `$XDG_RUNTIME_DIR/ewe/game.json` (0.42) | `ewe-game` only (atomic, under `game.json.lock`) | shell `GameMode.qml` (FileView), Shaun's hub (`game_mode` in the snapshot), ewe Settings through `ewe-game status` | yes — `on`, `level`, `reasons` (manual / window / gamemode), `steps`, `undo`; tmpfs, gone at power-off — [[Game Mode — one, owned by the desktop]] |
 | `~/.config/gamemode.ini` (0.42) | `ewe-game setup` while its first line is `; ewe-game setup` | gamemoded | no — delete the first line to keep your own edits; `setup --force` replaces a file of yours |
+| `$XDG_STATE_HOME/ewe/game-windowed.json` (0.57) | `ewe-game scan` (under the game-mode lock) | `ewe-game` (`status.windowed_apps`) | no — the games you keep windowed: `<app id or class:…>\|<first class>` (e.g. `570\|dota2`), added only after 5 s of fullscreen, removed when you fullscreen one again; per machine ([[Games Behave Like Games]]) |
+| `$XDG_RUNTIME_DIR/ewe/game-windows.json` · `game-vrr.json` (0.57) | `ewe-game` | `ewe-game` | yes — internal: the windows placed this session (never placed twice), each connector's `vrr_capable` (read once a session with `modetest`) |
+| `~/.local/bin/steam` (first line `# ewe-game: frame cap`) + `~/.local/share/applications/steam.desktop` (`X-Ewe-Game=frame-cap`) (0.57) | `ewe-game` while `fps_cap` is on (removed when off, and by `uninstall.sh`) | Steam's launch (`/usr/bin/steam` with `MANGOHUD=1 MANGOHUD_CONFIGFILE=…`) | yes — ewe owns only an unhidden copy with its mark; a user's own file and **eep's hidden copy** (`NoDisplay=true`, `X-Eep-Hides`) are never rewritten or removed; the entry runs `steam` from PATH, so eep's copy still starts Steam after the shim is gone |
+| `$XDG_STATE_HOME/ewe/mangohud.conf` (0.57) | `ewe-game` (`no_display`, `fps_limit`, `fps_limit_method=early`; stays at `fps_limit=0` when the cap is off) | MangoHud's Vulkan layer in what Steam starts (it watches the file: a new cap applies in a running game) | yes |
+| `$XDG_STATE_HOME/ewe/game-trace-<time>.jsonl` (0.57) | `ewe-game trace` | you, a bug report | no — one JSON line a second, read-only recorder |
+| `/var/lib/ewe-power/mode` · `enabled-once` · `/run/ewe-power/state.json` (0644) (0.57) | `ewe-power-helper` (root) and `system/power/apply.sh` | `ewe-power status`, `ewe-power-helper check` | yes — `mode` = the system side's choice (`off` recorded by an upgrade; absent = auto); `enabled-once` = the service was enabled once (an admin's later `disable` stands); `state.json` = the firmware's values found before ewe's first write this boot ([[Quiet Laptop Power — the sustained limit follows the profile]]) |
+| `$XDG_RUNTIME_DIR/ewe/power-follow.json` (0.57) | `ewe-power` | `ewe-power status` (`errors`) | no — a refused follow (polkit) remembered until the system side matches |
+| `ewe-power.service` · `ewe-power-set@.service` · `thermald.service.d/50-ewe-power.conf` · polkit `70-ewe-power.rules` (0.57) | the package (`/usr/lib/systemd/system`, `/usr/share/polkit-1/rules.d`) or `apply.sh` for install.sh (`/etc/…`, each copy marked `# ewe: managed copy, removed on upgrade` / `//` in the rule) | systemd, polkit | yes — the rule allows a local, active session to **start** exactly `ewe-power-set@auto.service` and `ewe-power-set@off.service`; only marked copies are refreshed or removed, so an admin's own file survives |
+| `/etc/sysctl.d/70-ewe-responsive.conf` (0.57) | `system/tuning/apply.sh` (every machine; `--remove` takes it away) | the kernel at boot | yes — `vm.dirty_bytes` 256 MB, `vm.dirty_background_bytes` 64 MB, `vm.vfs_cache_pressure` 50, `vm.compaction_proactiveness` 0, `vm.watermark_boost_factor` 0, `kernel.nmi_watchdog` 0; no key shared with `70-ewe-memory` |
 | `/Applications/<Name>.eep` (eep 0.5; `~/Applications` in eep 0.1–0.4, moved over by eep) — a **root-owned folder** with `card.toml` and the app's files (an installed app) or a small **card file** (a found app, a Nix app, JetBrains Toolbox) | eep only (card files atomic, temp + rename; folders by `eep-helper`, root's) | ewe Files, Komble, the website, the launcher (skips them as files, and anything inside a `*.eep/` folder) | **yes — `eep/docs/CARD.md`**: TOML; Files reads `id`/`name`/`version`/`kind`/`icon_type`/`icon_data`, ignores the rest; a `.eep` folder is an app only when it and its `card.toml` (a regular file) are root's; `source` = `arch` \| `appimage` \| `nix` \| `system`; `sys-` ids are found apps (`entry` = desktop id, `from` = pacman \| appimage \| steam \| flatpak \| toolbox \| local \| system), never in the catalog; `archive` = the file an app was made from (0.6) — [[Apps Live in Applications — libraries do not]] |
 | `X-Eep-Id=<id>` / `X-Eep-Hides=<id>` in `~/.local/share/applications/*.desktop` (eep 0.1 / 0.2) | eep | eep (ownership) | yes — eep deletes or replaces only entries carrying its mark; `X-Eep-Hides` = the `NoDisplay` copy hiding a found app |
 | `eep list` (eep's apps) · `eep list --all` (every card) (eep 0.2) | eep's CLI | Komble (`eep list`) | yes — `eep list` without `--all` never lists found apps |
@@ -336,6 +345,41 @@ Komble `feat/stremio`.
   `libheif`, optdepends `mpv`. **On demand only, never in a list:** fcitx5
   and its engines, other `hunspell-*` dictionaries, apps' language packs.
 
+### The 0.57 wave (2026-12-13) — games, quiet laptop power (decisions 96, 97)
+
+Added, nothing renamed. `ewe-game --help` and `ewe-power --help` are the contracts;
+ewe Settings 0.29 and Shaun 0.5 read exactly these.
+
+- **`ewe-game status`** adds `level` (configured: `auto`|`balanced`|`ultra`),
+  `effective_level`, `laptop`, `display` (the game display or null), `displays`
+  `[{name, description, width, height, refresh, scale, vrr_capable, vrr, external}]`,
+  `fullscreen`, `fps_cap` (the cap in force or null), `fps_cap_ready`, `fps_cap_why`,
+  `windowed_apps`, `ready.mangohud`, `ready.ntsync`; `ready.boost_allowed` now asks
+  `pkcheck`. **`scan`** adds `games` (null when Hyprland did not answer, with
+  `"hyprland": false` — then nothing changes), `placed`, `pending`. New verb **`trace
+  [--seconds N] [--out FILE]`**; `on --level` takes `auto`. The shell's tile shows
+  `effective_level`, never `Globals.gameLevel`.
+- **`hyprland.lua`:** `render.direct_scanout = 2`; window rules `ewe-game-class`
+  (class `^(steam_app_[0-9]+|gamescope)$`) and `ewe-game` (tag `ewe-game`, which
+  `ewe-game scan` sets), each `content = "game"`, `idle_inhibit = "fullscreen"`. The
+  tag's name is shared by the two repos' files.
+- **`ewe-conf`:** `desktop.game.*` is its own domain **`game`** (a `set`, or an
+  `absorb` whose only changes are game keys, writes `user-theme.json` and nothing else —
+  no theme, no `colorscheme.sh`, no Hyprland reload); `apply --only game --no-hooks`
+  (ewe-setup, phase 60) refreshes the shell's copy. `system.power` is the domain
+  **`power`** (a write hands off to `ewe-power sync`; a full apply never does).
+  `desktop.game.display` is LOCAL_ONLY.
+- **`ewe-power`** (new): `status` →
+  `{ok, supported, reason, on, mode, mechanism, profile, base_w, pl1_w, pl2_w,
+  firmware_pl1_w, firmware_pl2_w, laptop, zones:[{name, locked, pl1_w}], errors:[…]}`
+  — `mode` (`auto`|`off`) is the choice in effect (bind a switch to it), `on` is
+  whether ewe holds a lower limit right now (never say "on" from `mode`), `reason` one
+  plain sentence whenever `on` is false or something is off, `mechanism`
+  `ewe`|`thermald`|`throttled`|`firmware`, watts with one decimal; `set auto|off`
+  and `sync` answer the same shape; errors `{ok:false, error, code}` with `bad-arg`,
+  `conf`, `not-applied` (saved, the system side did not follow).
+  `ewe-power-helper check` (root half, read-only, anyone) adds each zone's `held`.
+
 ### ewe Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
 
 Decision 93 ([[ewe Files Is a libewe App — drawn in software]]): the
@@ -553,6 +597,30 @@ message}`), **`assistant.facts`**, **`assistant.suggest`** (each needs a live
 run's token) and `debug.pending`; **`ewe-companion mcp --token`**, the MCP
 server (stdio JSON-RPC: `approve`, `facts`, `suggest`). IPC `ewe.companion
 assistant <act>`. `companion.db` migration `004_assistant`.
+
+**Setup ideas, jobs and the terminal / 0.5** (`feat/advisor-terminal`,
+ewe-companion 0.5.0-beta + `ewe.companion` 0.9.0, **released 2026-12-13** in ewe
+0.57.0-beta; added, nothing renamed; decision 98,
+[[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]]):
+`state` gains **`advice`** (`{items: [{id, title, why, action, source, reworded?}],
+checking, checked_ms, version, hidden}`; `action.kind` `conf` {key, value — only
+`ADVICE_KEYS`} · `settings` {page} · `command` {command, terminal, undo?} · `call`
+{command, args — only `ADVICE_CALLS`}; `source` `rule`|`assistant`) and **`jobs`**
+(`[{id, command, about, mode run|terminal, owner you|assistant, handed, status
+running|done|failed|stopped|timed-out|lost, code, started_ms, ended_ms,
+lines}]`). Island → daemon **`advice {act: check|do|later|never|reset, id?}`**
+and **`job {act: stop|dismiss, id}`**; row buttons `advice.do|later|never` (not
+catalog commands). `chat.reply` gains `job?`; `do term` gains `watch {log, exit, pid,
+in}` (four paths in the daemon's jobs folder; the island runs `script -qfec … -O log -I
+in` with `SUDO_PROMPT` fixed and answers `data: {watched: true}`) and `dir`. A
+suggestion in `state.assistant` gains `command`; an `assistant` card with
+`payload.command: true` has the actions `allow` ("Allow once"), `terminal`, `deny` —
+never `always`. CLI verbs **`advice [state|check|do|later|never|reset] [<id>]`**,
+**`jobs`**, **`job stop|dismiss <id>`**; socket verbs **`assistant.run {token,
+command, why, folder?}`** and **`assistant.job {token, id}`**; `assistant.suggest`
+takes `command?`, `page?`, `advice?` (setup runs); the MCP server adds the tools `run`
+and `job`; run kind **`setup`**. IPC `ewe.companion advice`. `companion.db`
+migration `005_advisor`.
 
 **Knowledge 2.0** (P2.12, `feat/shaun-knowledge`; **released 2026-11-21** in
 ewe-companion 0.3.0-beta, ewe-companion#9, with `ewe.companion` **0.7.0**,
