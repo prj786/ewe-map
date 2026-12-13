@@ -18,7 +18,9 @@ main `9fc1fe4`, libewe#1: a menu row centres its content —
 [[ewe Files Is a libewe App — drawn in software]], decision 93). **The
 second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
 [[ewe-sync]]. **The third: Komble** 0.29.0-beta (2026-12-07, on main
-`b5d53c6`, no libewe change of its own) — [[Komble]].
+`b5d53c6`, no libewe change of its own) — [[Komble]]. **The fourth: ewe Settings**
+0.28.0-beta (2026-12-13, on main `0fa4886`, no libewe change of its own — its asks are
+below) — [[ewe-settings]], decision 95.
 
 ## What is in it
 
@@ -75,6 +77,23 @@ the developer kit — **`cargo ewe new <app-id>`** generates a complete app
 ewe check | shot | lint` keep it honest; `ewe::test`; golden screenshot
 hashes checked in CI (34 on 2026-12-06); `examples/{hello,notes}`;
 `docs/GUIDE.md`. 342 tests at Phase 1b.
+
+## What ewe Settings needed (2026-12-13 — app-side, libewe untouched at `0fa4886`)
+
+Built in the app (`ewe-settings/app/src/parts.rs`, `grid.rs`); each is a libewe ask
+(`docs/SETTINGS-LIBEWE.md`, "libewe asks"):
+
+- **tiny-skia's cached text is not clipped** when the widget's clip lies inside its layer: a
+  pick list scrolled just above a page's scroll area drew its value over the header. Worked
+  around by drawing each select in a layer of its own visible part; the fix belongs in
+  `third_party/iced_tiny_skia`.
+- **A select the app controls:** iced's `pick_list` is as wide as its widest option (0.27.1
+  sized it to its value), keeps its open state private (no scene can open it), shows no check,
+  and publishes `on_selected` for the value already shown (a re-pick re-ran Displays' apply and
+  Time zone's pkexec — guard it).
+- An alert, a list well and a page header with CSS box sizing; a flex-wrap fold and an
+  auto-fill grid; a side nav with a search field; toast timers that pause; programmatic focus
+  without a ring; a dashed border; a danger variant of the icon button.
 
 ## What ewe Sync needed (2026-12-06 — `feat/sync-port`, libewe#2, merged as `b5d53c6`)
 
@@ -156,7 +175,7 @@ The first port ([[ewe Files Is a libewe App — drawn in software]]) added:
 > `tiny-skia`, `tiny-skia-path` and `iced_tiny_skia` `opt-level = 3` in
 > release (at `"s"` a frame costs about twice as much). Files between apps go through
 > `ewe::transfer`, never winit (it has no Wayland data device). CI needs a
-> CJK face and a `LANG` for the goldens. Measure wgpu only on a real GPU
+> CJK face and a `LANG` for the goldens. tiny-skia leaves cached text unclipped when a widget's clip lies inside its layer (a select in a scroll area: draw it in a layer of its own visible part). iced's `pick_list` fires `on_selected` for the value already shown — guard every write. Measure wgpu only on a real GPU
 > (cage with `WLR_RENDERER=gles2`; pixman gives llvmpipe).
 
 ## Related

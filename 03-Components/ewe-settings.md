@@ -9,8 +9,35 @@ up: "[[Home]]"
 # ewe-settings — the Settings app
 
 `~/Projects/ewe/ewe-settings` · [github.com/prj786/ewe-settings](https://github.com/prj786/ewe-settings) ·
-Tauri v2 + Svelte 5 · formerly `hypr-shell-settings` (the package
+a native Rust app on [[libewe]] since **0.28.0-beta** (2026-12-13; before that Tauri v2 + Svelte 5 — the tag `tauri-final`;
+[[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · formerly `hypr-shell-settings` (the package
 `provides`/`replaces` the old name and ships a `hypr-settings` symlink)
+
+## On libewe (0.28.0-beta, 2026-12-13)
+
+The fourth libewe app (after ewe Files, ewe Sync, Komble). One cargo workspace:
+`crates/settings-core` (the back end, moved unchanged from `src-tauri`, and the old page's
+logic in Rust — `hypr`, `overrides`, `animations`, `search`, `net`, `js` for JavaScript's number
+and string semantics) and `app/` (the binary `ewe-settings`: a module per page in
+`app/src/pages/`, the shared parts in `parts.rs`). The plan, the contract inventory, the
+parts catalogue, "How to add a page" and every known difference: `docs/SETTINGS-LIBEWE.md`.
+
+- **Byte-identical files:** 675 parity cases hold every generated file to the old JavaScript
+  (`crates/settings-core/tests/hypr_parity.rs`, `tests/parity/expected.json`); `monitors.lua`
+  follows the shell's `HyprMon.qml` instead (decision 95).
+- **Same contracts:** binary, app id `ewe-settings` (bus name `org.ewe.ewe_settings`), the
+  title `ewe Settings` that `hyprland.lua` floats by, the desktop entry, `--page <id>` /
+  `--page=<id>` handed to the running window, the files, the `ewe-conf` keys (through the
+  installed program), the `qs ipc` verbs.
+- **Measured** (release, headless, vs 0.27.1): first frame 132 vs 455 ms; PSS 23 vs 312 MB, 27
+  vs 347 after every page; one process instead of three.
+- **Tests:** 220 (flows on a recording fake back end: exact calls, secrets in one call each,
+  opening a page writes nothing); 197 screenshot scenes × dark/light beside 0.27.1
+  (`scripts/scenes.md`, `scripts/shots.sh`, `scripts/side.py`).
+- **Intended differences:** the Displays countdown holds the window; busy guards on connect and
+  toggles; Keyboard and mouse goes live only with its overrides read; Custom accent is an
+  in-window hex field. **Open:** `hostname_get` shows a refused hostnamectl's error as the name
+  (kept for parity — the owner's call); `ewe-system` not adopted.
 
 ## Why it is a separate process
 
