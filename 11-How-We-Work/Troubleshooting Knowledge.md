@@ -2307,6 +2307,21 @@ thrashes when the screen holds more than it does).
   starts the real `ewe-companion mcp`), never a script against the real
   `claude` (it spends the plan and reads the mail). [[Shaun's Assistant — one gate before every action]]
 
+## A closed SSH approve prompt allowed the key (2026-12-13, Safe 0.5.4)
+
+- **Symptom:** none visible — closing Safe's "Allow ssh (from git) to use GitHub key?" prompt
+  with Super+Q signed anyway. Found by reading the window's code for the libewe port, then
+  proven in the nested harness (`driver.sh spawn` the prompt with a sandboxed HOME and
+  `XDG_RUNTIME_DIR`, `hc dispatch 'hl.dsp.window.close()'`, read the exit code): 0.5.3 → 0.
+- **Why:** Tauri ends the process with 0 when its last window closes; the agent took exit 0 as
+  Allow. Deny, Esc and the countdown called `quit(1)` and were right.
+- **Fix (0.5.4):** the agent allows only on the line `allow` on the prompt's stdout AND exit 0;
+  the line is read on a thread while the prompt runs (a helper process holding the pipe can't
+  hold the agent); every compact prompt exits 1 on `RunEvent::ExitRequested { code: None }`.
+  Check: `ewe-safe-app --approve` closed → exit 1, nothing printed; Allow → 0 + `allow`.
+- **Lesson:** an exit code that means "yes" must be the only path to 0 — test the window
+  manager's close, not just your own buttons.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
