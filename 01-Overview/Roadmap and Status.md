@@ -20,7 +20,7 @@ Snapshot as of **2026-12-13**. Released 2026-12-13: **ewe Settings 0.28.0-beta**
 The owner: "follow plan and move one repo to libewe … plan next app and implement it with libewe
 … ewe-shell we are not improving it here, just apps migration", then "keep going, then release it
 so i can test". **Released 2026-12-13:** ewe-settings `v0.28.0-beta` (ewe-settings#33, merge
-`@@MERGE@@`, release run @@RELRUN@@, `[ewe]` publish run @@PUBRUN@@). The tag `tauri-final`
+`04579c3`, release run 49115091205, `[ewe]` publish run 49115893562). The tag `tauri-final`
 (`359a00d`) is the last commit with the Tauri app.
 [[ewe Settings Is a libewe App — one writer, the shell's display file]] (decision 95).
 
