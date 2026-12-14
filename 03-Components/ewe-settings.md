@@ -39,6 +39,29 @@ parts catalogue, "How to add a page" and every known difference: `docs/SETTINGS-
   in-window hex field. **Open:** `hostname_get` shows a refused hostnamectl's error as the name
   (kept for parity — the owner's call); `ewe-system` not adopted.
 
+## Power → Gaming and Quiet power limits (0.29.0-beta, 2026-12-13)
+
+For ewe 0.57's games and quiet laptop power ([[Games Behave Like Games]], decision 96;
+[[Quiet Laptop Power — the sustained limit follows the profile]], decision 97). On an
+older ewe the page keeps the rows it had.
+
+- **Gaming:** Game mode level **Auto** (recommended) / Balanced / Ultra, with a line
+  saying what Auto picks here ("Balanced on this laptop: quiet, no performance fan
+  curve"); **Games open on** — Auto + each display from `ewe-game status` (name · size
+  · Hz); **Open games fullscreen**; **Frame rate cap** — Off / Auto / 30–144 fps with one
+  line of advice for the display games open on ("a steady 50 looks smoother than 55–75"),
+  dimmed only when it cannot work at all (MangoHud or Steam missing). Each row shows only
+  when `ewe-game status` carries its fields.
+- **Every game key is one `ewe-conf set desktop.game.<key>`**, read back from `ewe-game
+  status` + `ewe-conf get`; `set_conf` never reloads Hyprland for `desktop.game` keys;
+  `write_prefs`' absorb leaves out every `game*` key the patch does not set
+  (`absorb_payload`), so a stale `"gameLevel": "ultra"` can't be written back.
+- **Performance → Quiet power limits** (laptops): a switch bound to `ewe-power set
+  auto|off` (never `ewe-conf` directly) showing `mode`; under it `reason` when there is
+  one, else the first of `errors`, else the watts while `on`. A refused set
+  (`not-applied`, polkit) says so plainly and reads the state again. Left out on a
+  desktop or without `ewe-power`.
+
 ## Why it is a separate process
 
 The shell itself is Quickshell/QML, and everything that has to be a

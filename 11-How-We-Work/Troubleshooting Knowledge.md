@@ -2322,8 +2322,80 @@ thrashes when the screen holds more than it does).
 - **Lesson:** an exit code that means "yes" must be the only path to 0 — test the window
   manager's close, not just your own buttons.
 
+## Games, quiet laptop power, Shaun's terminal (2026-12-13, ewe 0.57)
+
+From the owner's Dota 2 report and the wave that answered it ([[Games Behave Like Games]],
+[[Quiet Laptop Power — the sustained limit follows the profile]],
+[[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]]).
+
+- **Dota 2 runs under XWayland whatever ewe exports:** its `game/dota.sh` sets
+  `SDL_VIDEO_DRIVER=x11` unless already set, and ewe exports only SDL2's name
+  `SDL_VIDEODRIVER=wayland`. As an X11 window, Super+F resizes it to the display (2560×1440)
+  and Dota renders at that size: 2.3× the pixels of its 1600×1000 borderless window, which an
+  integrated GPU feels as lag. Check: `hyprctl clients -j` (`xwayland: true`) and Dota's
+  `video.txt`. ewe 0.57 does not change `dota.sh`; it fullscreens the game once on the game
+  display, and a game you take out of fullscreen stays windowed.
+- **Hyprland 0.57.2 cannot set a window's content type after it opened:** `setprop` has no
+  `content`, and a tag added later does not re-run a static rule (checked in the nest and the
+  source). So `content = "game"` (and `direct_scanout = 2`) works only for windows a class rule
+  knows at open (`steam_app_N`, gamescope); for a game known only by `SteamAppId` (Dota, class
+  `dota2`) `ewe-game scan` sets `render.direct_scanout = 1` while it is fullscreen and back to 2
+  after. Check: `ewe-game trace` (`directScanoutTo`).
+- **"The game takes 15–16 GB":** an integrated GPU's memory is RAM. `/proc/meminfo`
+  `GPUActive` (held now) and `GPUReclaim` (the driver's cache, given back under pressure)
+  count as used in most meters; on the owner's laptop 3.5 GB with no game running. Dota also
+  leaks per match (Valve's Dota-2 #3586, open: restart it after 2–3 matches). System monitor
+  2.2.0 shows the graphics share on its own; `GPUReclaim` was already left out (2.0.1).
+- **An ASUS laptop is loud in every power mode on Linux:** `platform_profile` changes only the
+  fan curve and EPP; the firmware's PL1 stays 37 W in Quiet, Balanced and Performance (Windows'
+  DTT holds 12/17/24 W). Check: `cat /sys/class/powercap/intel-rapl{,-mmio}:0/constraint_0_power_limit_uw`
+  and `ewe-power status`. Fix: Quiet power limits (Settings → Power, `ewe-power set auto`) — off
+  on a machine that updated to 0.57, on for a new install.
+- **`ewe-game status` said `boost_allowed: false` on every machine:** it looked for the polkit
+  rule in `/etc/polkit-1/rules.d`, which only root and polkit can read. Never test for a rule's
+  file as a user — ask polkit: `pkcheck --action-id <id> --process $$` (exit 0 = allowed).
+- **A game setting during game mode brought the effects back:** `ewe-conf set desktop.game.*`
+  ran the theme hook and `hyprctl reload`, which undid game mode's animations/blur/shadows off.
+  Since 0.57 `game` is its own domain (writes `user-theme.json` only); ewe Settings' `set_conf`
+  skips the reload for `desktop.game` keys. Any new game key must stay in that domain.
+- **The tile said Ultra while game mode ran Balanced:** older versions wrote the default
+  `"gameLevel": "ultra"` into every `user-theme.json`, and Settings saved that whole file back.
+  The tile now shows `ewe-game status`'s `effective_level`; ewe-setup and phase 60 run `ewe-conf
+  apply --only game --no-hooks`; Settings never absorbs a game key.
+- **One missed `hyprctl` answer ended game mode mid-game** (found by review): a failed or
+  timed-out `hyprctl clients` read as "no windows". It is "no answer" now — scan changes
+  nothing and says `"hyprland": false`.
+- **`SteamAppId` is inherited by everything a game starts** (a browser for a sign-in, helpers
+  Steam's reaper adopts): a game is its class, or `SteamAppId` AND its own program under
+  `steamapps/common` or Wine's.
+- **eep's hidden `.desktop` copies carry the original's marks:** to hide Steam's card, eep
+  copies the entry in force — which may be ewe's frame-cap copy with `X-Ewe-Game=frame-cap` —
+  and adds `NoDisplay=true` + `X-Eep-Hides`. A mark alone does not make a file ewe's: check for
+  `NoDisplay`/`X-Eep-Hides` before rewriting or deleting (ewe-game and `uninstall.sh` do).
+  ewe's entry runs `steam` from PATH, so eep's copy still starts Steam once the shim is gone.
+- **Testing game placement in the nest:** the nest loads `hypr-min.lua`, not `hyprland.lua`
+  (pass the game rules with `HS_EXTRA_LUA`); a second display is `hyprctl output create
+  headless DP-9`; give `ewe-game` its own `EWE_GAME_STATE`, HOME and XDG dirs and fake
+  busctl/systemctl/gamemoded (`EWE_GAME_TOOL`, `EWE_GAME_NO_SCOPE=1`) — the default state file
+  is the LIVE `game.json`, and a real toggle changes the live power profile.
+- **Never run the real `sudo` in a test** (Shaun's watched terminal, 2026-12-13): a probe of
+  what `script` keeps sent a made-up password to the real sudo twice, and faillock counted both
+  — three in 15 minutes lock sudo for 10. Probe a silent prompt with bash's `read -s`
+  (`ewe-companion/tests/advisor.sh`).
+- **An agent's read must not run in `$HOME`:** a relative path is then a home file
+  (`grep --color . .zsh_history` sent a history, and Claude Code's OAuth tokens, to the
+  model). The Assistant's reads take absolute paths only, run in an empty working folder inside
+  bubblewrap with an empty tmpfs home, and a card's folder is resolved first — a missing one is
+  an error, never home.
+- **`systemctl --user` needs the host's process ids inside bwrap** (the user manager checks who
+  asks: "No data available" under `--unshare-pid`); every other read gets its own pid namespace.
+- **`script` logs more than the screen:** a "Script started on … [COMMAND=…]" header and
+  COMMAND_EXIT_CODE even with `-q`, and type-ahead echoed before a silent prompt. Shaun drops
+  both, logs typed input with `-I` and takes every typed line out of the output.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
   [[Roadmap — ewe-cast]] · [[Plugin System]] · [[Quiet Lid — touch only a disabled panel]] ·
-  [[Overview Takes the Screen]] · [[Roadmap — ewe-safe]] · [[libewe]]
+  [[Overview Takes the Screen]] · [[Roadmap — ewe-safe]] · [[libewe]] ·
+  [[Games Behave Like Games]]

@@ -109,6 +109,12 @@ check-ins run on the user's schedule and only read and suggest; routines
 and tasks act only through a card the user clicks. See
 [[Shaun's Assistant — one gate before every action]].
 
+**Amended 2026-12-13 (decision 98):** Shaun looks at the computer by itself after
+an ewe install or update ("What you can do") — it informs with a count-only
+notification and changes nothing until a click; the Assistant runs commands only
+through Shaun (reads in a sandbox, the rest a card). See
+[[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]].
+
 ## Related
 
 - [[Roadmap — ewe-companion]] · [[Decision Index]] · [[Plugin API 3]] ·

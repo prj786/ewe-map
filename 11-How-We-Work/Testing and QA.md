@@ -45,6 +45,9 @@ it.
 | X11 scale at login (9 checks) | `ewe/tests/x11-scale-test.sh` |
 | workspaces per display: `workspaces.lua` against a fake `hl` + the `desktop.workspaces.mode` key (21 checks) | `ewe/tests/ewe-workspaces-test.sh` |
 | logind bridge (buffered reads, 17 checks) | `ewe/tests/logind-bridge-test.py` |
+| games: level auto, displays + VRR, the game display, fullscreen once + opt-out, launchers skipped, inherited `SteamAppId`, Hyprland not answering, the frame cap's files (eep's hidden copy left alone), the scanout fallback, `boost_allowed`, trace (118 checks, 0.57) | `ewe/tests/ewe-game-test.sh` (fake /proc, /sys, hyprctl, busctl, systemctl, gamemoded, pkcheck, modetest) |
+| quiet laptop power: AMD/desktop/no RAPL, MSR + MMIO zones, locked zones, the three profiles, wake/charger resets, thermald/throttled by unit, root process, never a user's, the new-install vs upgrade default, the managed-copy marker, the polkit rule under node (99 checks, 0.57) | `ewe/tests/ewe-power-test.sh` (`EWE_POWER_SYS/PROC/RUN/LIB`) |
+| Shaun's setup ideas and watched commands (72 checks; a watched terminal's password prompt is bash's `read -s` — **never the real `sudo`**, faillock counts a wrong password) · the Assistant's terminal and the security review's probes (116 checks, needs `bwrap`) | `ewe-companion/tests/advisor.sh` · `tests/assistant.sh` |
 | shell suite (17) | `ewe/tests/` |
 | plugins' own logic | `test.sh` in `ewe-plugin-{sysmon,cast,phone,mail,dock,passwords}` (sample.sh contract 18 checks; cast scripts vs fake tools; bridge framing; mail compat contract; dock manifest + Rule 8 sweep) |
 | every API 3 kind in the harness | `ewe/tests/fixtures/plugins/acme.v3demo` with `HS_PLUGIN_DIRS` |

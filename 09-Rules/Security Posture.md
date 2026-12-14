@@ -76,6 +76,17 @@ angles: secrets in the keyring, identity in the file.
   argv-only, validated twice. See [[Komble — Arch Forced Decisions]].
 - **Installer** — `run()`/`sudo_run()` choke point; `--dry-run` honest;
   never passwords on argv.
+- **Quiet laptop power (ewe 0.57)** — one root service, `ewe-power.service`,
+  that writes only PL1 under `/sys/class/powercap` (never above the firmware's
+  value, the firmware's values back on stop), `/run/ewe-power` and
+  `/var/lib/ewe-power`; `ProtectSystem=full`, `ProtectHome`, `NoNewPrivileges`,
+  `AF_UNIX` only. The person's way in is polkit's `70-ewe-power.rules`: a local,
+  active session may **start** exactly `ewe-power-set@auto.service` or
+  `ewe-power-set@off.service` — no argument of the user's reaches root but that
+  word, checked again by the helper. Another owner (thermald, throttled) counts
+  only as an active unit or a process root started — a user's process of that
+  name can't make the service step aside
+  ([[Quiet Laptop Power — the sustained limit follows the profile]]).
 - **Plugins** — unsandboxed by necessity; the tool says so; no install
   hooks, no privileges at install. See [[Plugins Unsandboxed]].
 - **Safe (RFC-008)** — zero privileges. `ewe-safed`'s socket is `0600` in
@@ -150,6 +161,19 @@ angles: secrets in the keyring, identity in the file.
   risky ones, and sends sudo and interactive programs to a terminal so the
   user types their own password. A guard rail, not a sandbox: same uid, the
   user's own shell.
+- **The Assistant's terminal (ewe-companion 0.5.0-beta)** — the Assistant has no
+  shell of its own; every command goes through Shaun's `mcp__shaun__run`, decided
+  in the daemon. A read runs at once only from an exact allowlist (argv, no shell,
+  getopt-exact flags, ewe's tools as exact pairs, every file operand checked by name
+  and again after symlinks) **and inside bubblewrap**: a read-only root, no network,
+  a clean environment, an empty tmpfs home with only a few settings folders bound
+  back read-only, an empty working folder. Keys, histories, credentials, browser
+  data, Shaun's own switches and other agents are refused outright. Everything else
+  is a card with the exact command and its resolved folder — Allow once or Deny,
+  never Always; `sudo` only in a watched terminal, where every typed line is taken
+  out of the output before anything reads it. Output to a model is cleaned
+  (`core/redact.rs`) and marked as data
+  ([[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]]).
 - **kitty remote control** (`dotfiles/kitty`, for the companion's jump to
   a tab) is `socket-only` on a **file** socket in `$XDG_RUNTIME_DIR`, never
   an abstract `@` socket (which any local user could reach). Same uid, same

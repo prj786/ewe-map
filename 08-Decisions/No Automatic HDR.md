@@ -23,7 +23,10 @@ decision 63). Built in ewe 0.45.0-beta (`dotfiles/hypr/hyprland.lua`).
 - **Fix:** `hl.config({ render = { cm_auto_hdr = 0 } })`. ewe's display
   profiles write `bitdepth = 8` and no `cm` (sRGB) explicitly, so the
   switch only ever cost a blink. `ewe-game` (Ultra) sets
-  `render.direct_scanout` only — no conflict.
+  `render.direct_scanout` only — no conflict. (Since ewe 0.57 Ultra leaves
+  it alone: `hyprland.lua` ships `direct_scanout = 2` and `ewe-game scan`
+  sets `1` only while a game it found by `SteamAppId` is fullscreen —
+  [[Games Behave Like Games]]; still no colour-management key.)
 - **Not now:** a per-display "HDR in fullscreen" switch in Settings →
   Displays (shown only for `hdr: yes` outputs, writing `cm = "hdr"` +
   `bitdepth = 10`) — parked until someone with an HDR monitor asks.
