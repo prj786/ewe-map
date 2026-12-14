@@ -11,7 +11,7 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-settings` · [github.com/prj786/ewe-settings](https://github.com/prj786/ewe-settings) ·
 a native Rust app on [[libewe]] since **0.28.0-beta** (2026-12-13; before that Tauri v2 + Svelte 5 — the tag `tauri-final`;
 [[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · **0.29.2-beta released 2026-12-14**
-(ewe-settings#37, release run @@SETTINGS_RUN@@: Language → Spell checking no longer says "Not in
+(ewe-settings#37, release run 49296753261: Language → Spell checking no longer says "Not in
 ewe Browser yet" — ewe Web checks with `/usr/share/hunspell`, the `BROWSER` list and `in_browser()`
 are gone; Power → Gaming's Ultra text names only ewe Sync; [[Every New Install Has ewe's Apps — ewe Browser retired]].
 **Open, the owner's call:** *Check spelling as you type* and its language list are read by nothing

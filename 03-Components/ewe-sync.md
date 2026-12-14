@@ -11,7 +11,7 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-sync` · [github.com/prj786/ewe-sync](https://github.com/prj786/ewe-sync) ·
 native on [[libewe]] since **0.19.0-beta** (a Tauri v2 + Svelte 5 app until 0.18;
 `docs/SYNC-LIBEWE.md` in the repo tells the port) · **0.19.2-beta released 2026-12-14**
-(ewe-sync#23, release run @@SYNC_RUN@@: ewe Browser retired from the Overview — its row and
+(ewe-sync#23, release run 49296759369: ewe Browser retired from the Overview — its row and
 switch, `Need::Browser` and its alert, `browser_status`, the Welcome back look at `ewe/browser/`
 and "browser" in the Account pane's words are gone; `sync.browser` is no longer a key the window
 may set; `folder_open` always uses `xdg-open`. Nothing of the person's is touched: `ewe/browser/`

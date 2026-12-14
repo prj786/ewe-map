@@ -18,7 +18,7 @@ an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below
 **0.8.1-beta** released 2026-12-06 — menus centred, a tidy Properties;
 **0.9.0-beta** released 2026-12-14 — **ewe Viewer and ewe Player on libewe** too, decisions
 101 and 102 — below; **0.9.1-beta** released 2026-12-14 (ewe-apps#16, release run
-@@APPS_RUN@@) — ewe Player's failure card says **Open in ewe Web** and `browser_command` runs
+49296745958) — ewe Player's failure card says **Open in ewe Web** and `browser_command` runs
 `ewe-web`, else `xdg-open` (the retired `ewe-browser` step is gone; test
 `the_browser_is_ewe_web_then_xdg_open`) — [[Every New Install Has ewe's Apps — ewe Browser retired]])
 

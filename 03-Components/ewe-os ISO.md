@@ -9,7 +9,7 @@ up: "[[Home]]"
 # ewe-os — the Distro / ISO
 
 `~/Projects/ewe/ewe-os` · [github.com/prj786/ewe-os](https://github.com/prj786/ewe-os) ·
-**0.19.0-beta** released 2026-12-14 (the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, ewe Settings 0.29.2, ewe Sync 0.19.2 and Dock 1.7.2 — built after the `[ewe]` publish: every new install has ewe's ten apps, ewe Web is the only browser, the installer wears ewe's design system and 28 UI bugs are fixed — ewe-os#25, merge `@@OS_MERGE@@`, ISO run @@ISO_RUN@@, [[Every New Install Has ewe's Apps — ewe Browser retired]]); before it **0.18.0-beta** 2026-11-27 (the ISO for ewe 0.50.2: the live overlay cannot fill, ewe's own login screen, ewe Mobile on the Apps screen, `vm.sh up --video` — ewe-os#24) and **0.17.0-beta** 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
+**0.19.0-beta** released 2026-12-14 (the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, ewe Settings 0.29.2, ewe Sync 0.19.2 and Dock 1.7.2 — built after the `[ewe]` publish: every new install has ewe's ten apps, ewe Web is the only browser, the installer wears ewe's design system and 28 UI bugs are fixed — ewe-os#25, merge `4af3034`, ISO run 49307521638, [[Every New Install Has ewe's Apps — ewe Browser retired]]); before it **0.18.0-beta** 2026-11-27 (the ISO for ewe 0.50.2: the live overlay cannot fill, ewe's own login screen, ewe Mobile on the Apps screen, `vm.sh up --video` — ewe-os#24) and **0.17.0-beta** 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
 
 The distro layer: the **archiso profile** that builds the live/install ISO.
 The DE, apps and packaging live in their own repos — this one turns them
@@ -207,9 +207,18 @@ nothing they did not pick.
   at that size. **`vm.sh shot` answers "no surface" under `--video`** (QMP
   cannot read a GL scanout) — check the guest with `vm.sh ga`; install
   headless, then `--video` only for the take.
+- **`EWE_VM_GRAB_HOVER=1`** (ewe-os#26): `vm.sh` adds `grab-on-hover=on` to the
+  windowed modes (off by default).
+- **"Restart now" boots the ISO again in QEMU** — `vm.sh`'s `-boot d` makes
+  OVMF rebuild BootOrder from fw_cfg and drop the disk's entry. A VM quirk:
+  on metal `bootctl install` writes the NVRAM entry and the fallback
+  `BOOTX64.EFI`. In the VM: `vm.sh down`, then `reboot-disk`.
+- **How long:** a real install takes about 8–13 minutes, almost all of it
+  downloading ~2 GB.
 - **The owner's demo VM** (2026-12-14, the owner's own, outside the repo):
   `~/vm/ewe-demo/start.sh` — a disk installed from a 0.19 test ISO with seven
-  plugins, saved as `demo` after the first sign-in.
+  plugins, saved as `demo` after the first sign-in; its `start.sh --after`
+  boots the installed disk (the `down` + `reboot-disk` above).
 
 ## Docs in-repo
 

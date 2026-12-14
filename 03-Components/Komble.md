@@ -15,7 +15,7 @@ A compact app store for **Arch Linux** — your repositories, the **AUR**, and
 (`crates/komble-core` the back end, `app/` the window); a Tauri v2 + Svelte 5
 app until 0.28.0-beta (the tag `tauri-final`). The ewe desktop's app store,
 served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.29.2-beta released 2026-12-14**
-(komble-arch#32, release run @@KOMBLE_RUN@@): the retired Electron `ewe-browser` leaves
+(komble-arch#32, release run 49296741029): the retired Electron `ewe-browser` leaves
 `first_party::DISCOVER` (search, the Installed page's first-party rows and Updates never offer
 it; test `the_retired_electron_browser_is_never_offered`), and `ewe-web` displays as "ewe Web"
 — ewe Web is not added to that list: it is an `ewe` dependency served by `[ewe]`, like

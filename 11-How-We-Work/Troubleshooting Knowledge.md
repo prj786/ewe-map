@@ -2489,6 +2489,13 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   new package is never seen. *Fix:* `pacman -Syy` (force the refresh), or let a second pass (or
   `touch` the db a second later) before syncing. A test that "proves nothing changes" may be
   proving only this. [[ewe-repo]]
+- **In QEMU the installer's "Restart now" boots the ISO again, not the new disk** (ewe-os
+  `scripts/vm.sh`): `-boot d` makes OVMF rebuild BootOrder from fw_cfg and drop the disk's
+  entry. A VM quirk — on real hardware `bootctl install` writes the NVRAM entry and the
+  fallback `BOOTX64.EFI`. `vm.sh down`, then `vm.sh reboot-disk` (the owner's demo
+  `start.sh --after` does that).
+- **Ctrl+A selects the whole installer page** when no text field has focus (0.19, open: a
+  one-line CSS fix).
 - **An installer from ISO ≤ 0.18 stopped after the disk was erased** with "invalid username" /
   "invalid hostname": "2pac" or "My PC" passed *Your login* and failed the helper's own check.
   0.19 refuses them on the screen; on an old stick use lowercase letters and digits, a letter

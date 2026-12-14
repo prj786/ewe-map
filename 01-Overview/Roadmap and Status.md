@@ -21,18 +21,18 @@ The owner (2026-12-14): "update installer, it had some UI bugs. i want ewe brows
 and replace it ewe web. every app we ported from tauri to libewe should be preinstalled on newly
 installed hardware. a vm for demo.", then "Release everything". Decision 104,
 [[Every New Install Has ewe's Apps — ewe Browser retired]]. **Released 2026-12-14** (`[ewe]`
-publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
+publish run 49300078159; the ISO from the tag, run 49307521638):
 
 | repo | release | PR · merge · release run | what |
 |---|---|---|---|
-| ewe-os | `v0.19.0-beta` | #25 · `@@OS_MERGE@@` · ISO run @@ISO_RUN@@ | the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, ewe Settings 0.29.2, ewe Sync 0.19.2 and Dock 1.7.2 (built after the `[ewe]` publish); ten apps on every new install; the installer in ewe's look; 28 UI bugs; `webkit2gtk-4.1` and `gnome-keyring` in the image |
-| ewe | `v0.57.1-beta` | #118 · `@@EWE_MERGE@@` | `conflicts`/`replaces` ewe-browser; the login sweep; ewe Web only in the shell |
-| ewe-repo | — | #13 | stops carrying ewe-browser; gate `replaces = ewe-browser` |
-| ewe-plugin-dock | 1.7.2 (`@@DOCK_TAG@@`) | #8 · `ad7d421` (vendored) | Downloads reads only ewe Web's record |
-| komble-arch | `v0.29.2-beta` | #32 · run @@KOMBLE_RUN@@ | ewe-browser out of the first-party list; "ewe Web" |
-| ewe-apps | `v0.9.1-beta` | #16 · run @@APPS_RUN@@ | ewe Player: *Open in ewe Web* |
-| ewe-settings | `v0.29.2-beta` | #37 · run @@SETTINGS_RUN@@ | no "Not in ewe Browser yet"; Ultra names only ewe Sync |
-| ewe-sync | `v0.19.2-beta` | #23 · run @@SYNC_RUN@@ | the Overview's ewe Browser row and its checks gone |
+| ewe-os | `v0.19.0-beta` | #25 · `4af3034` · ISO run 49307521638 | the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, ewe Settings 0.29.2, ewe Sync 0.19.2 and Dock 1.7.2 (built after the `[ewe]` publish); ten apps on every new install; the installer in ewe's look; 28 UI bugs; `webkit2gtk-4.1` and `gnome-keyring` in the image |
+| ewe | `v0.57.1-beta` | #118 · `0f17081` | `conflicts`/`replaces` ewe-browser; the login sweep; ewe Web only in the shell |
+| ewe-repo | — | #13 · `8c7db58` | stops carrying ewe-browser; gate `replaces = ewe-browser` |
+| ewe-plugin-dock | 1.7.2 (`ad7d421`; the repo has no tags) | #8 · `8b05c55` · vendored by ewe 0.57.1 | Downloads reads only ewe Web's record |
+| komble-arch | `v0.29.2-beta` | #32 · `e6ad30d` · 49296741029 | ewe-browser out of the first-party list; "ewe Web" |
+| ewe-apps | `v0.9.1-beta` | #16 · `bf508bc` · 49296745958 | ewe Player: *Open in ewe Web* |
+| ewe-settings | `v0.29.2-beta` | #37 · `9490940` · 49296753261 | no "Not in ewe Browser yet"; Ultra names only ewe Sync |
+| ewe-sync | `v0.19.2-beta` | #23 · `f8feded` · 49296759369 | the Overview's ewe Browser row and its checks gone |
 
 - **Ten apps on every new install** ([[ewe-os ISO]], [[Install Flow]]): ewe Web, ewe Files, ewe
   Player, ewe Viewer, ewe Mail, **ewe Safe**, **ewe Mobile**, ewe Sync, ewe Settings and Komble.
@@ -52,7 +52,10 @@ publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
   **chipass** came in as the `org.freedesktop.secrets` provider for qtkeychain — `gnome-keyring`
   is named in the layer's pacman run and the list; **gnu-free-fonts** came in for ewe Web's
   `ttf-font` — `noto-fonts` is named. Test ISO: CI run 49281183777, 2,685,173,760 bytes; the
-  release ISO @@ISO_SIZE@@ bytes, sha256 `@@ISO_SHA@@`.
+  release ISO 2,685,173,760 bytes, sha256 `fe6ab61974b23be228b164d53a47325450bfc60b3982664ea60e1dd50dfb40eb`
+  (two `.part` files + `SHA256SUMS` on the release — the Archive upload skipped again, no IA keys;
+  the test ISO's sum differs, it was built from the repo before the publish). A real install takes
+  about 8–13 minutes, almost all of it downloading ~2 GB.
 - **ewe Browser retired** ([[ewe-browser]]): `pacman -Syu` asks *Replace ewe-browser with
   ewe/ewe?* (default yes; proven in a podman container); phase 20 removes it on the get.sh
   path; at login `start-hyprland.sh` drops `ewe-browser-folders.desktop`, an old
@@ -63,7 +66,11 @@ publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
   repo `prj786/ewe-browser` is kept, not archived; the person's data stays
   (`~/.config/ewe-browser`, `<dav>/ewe/browser/{bookmarks,history,settings,tabs-<machine>}.json`)
   and ewe Web imports none of it yet.
-- **Checked:** the 0.19 QEMU pass and the demo VM (`~/vm/ewe-demo`, the owner's) — on the
+- **ewe-os#26** (merge `1a2e174`): `EWE_VM_GRAB_HOVER=1` makes `scripts/vm.sh` add
+  `grab-on-hover=on` in the windowed modes (off by default).
+- **Checked:** the `[ewe]` publish's `ewe.db` (ewe 0.57.1beta-1 with REPLACES/CONFLICTS
+  ewe-browser + strongswan, komble-arch 0.29.2beta-1, ewe-apps 0.9.1beta-1, ewe-settings
+  0.29.2beta-1, ewe-sync 0.19.2beta-1, no ewe-browser); the 0.19 QEMU pass and the demo VM (`~/vm/ewe-demo`, the owner's) — on the
   installed disk all ten apps, no ewe-browser, no gnu-free-fonts, no chipass, ewe Web the
   default browser, exactly the picked plugins; `vm.sh up --video`'s first run (virgl,
   1920×1080; `vm.sh shot` cannot capture under it). The *Replace?* upgrade in a podman
@@ -75,9 +82,12 @@ publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
   you type* switch and language list are read by nothing (the owner's call); ewe Web importing
   ewe Browser's bookmarks (easy, an HTML file) and history (needs ewe Web code); some text shows
   behind the dock in the live session (source unknown, the desktop's side); the owner's look at
-  the new installer; **the website's launcher picture** (`static/img/launcher.{jpg,webp}` on
+  the new installer; Ctrl+A outside a text field selects the whole installer page (a one-line CSS
+  fix); **the website's launcher picture** (`static/img/launcher.{jpg,webp}` on
   the home page) still shows ewe Browser — a real-desktop capture for the owner (the VM's shot
   is not good enough).
+- **Website:** prj786.github.io#24 (merge `9fb2f51`) — ewe Web's page, the 0.19 installer in the
+  install docs, the download at 0.19.0-beta / 2.7 GB (the GitHub parts; no Archive copy).
 - **Vault drift fixed on the way:** `[ewe]` has been **signed** since 2026-08-27 and new installs
   require signatures since 2026-08-28 (ewe-repo `ff9d4e2`, ewe `0b3950a`, ewe-os `c89bf7a`); the
   vault still called it unsigned (decision 10, [[Unsigned Repo — for now]]) — corrected. ewe-repo's

@@ -105,7 +105,7 @@ release (`npm run apps`); the ISO version and download links are
 leads to the GitHub release's parts). ewe Mobile has a docs page,
 `/docs/apps/mobile/` ([[ewe Mobile]], decision 82).
 
-**ISO 0.19 / ewe 0.57.1** (prj786.github.io#24, 2026-12-14): `/docs/apps/browser/`
+**ISO 0.19 / ewe 0.57.1** (prj786.github.io#24, merge `9fb2f51`, deployed 2026-12-14; `ISO_SIZE` '2.7 GB', `WHOLE_ISO_LIVE` still false — the button opens the release's two parts): `/docs/apps/browser/`
 keeps its URL and is ewe Web's page (a box says ewe Browser is gone and its
 data stays; the old `ewe-browser` command section went — ewe Web has none);
 nothing presents ewe Browser as the browser any more; the install docs,
