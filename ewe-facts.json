@@ -4,9 +4,7 @@
   "generated": "2026-12-14",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.57.1-beta",
-    "ewe_de_next": "0.57.2-beta",
-    "ewe_de_next_note": "ewe main's VERSION moved to 0.57.2-beta (another session's wave: Dock 1.8.0) right after this wave; that session's vault branch records it — accepted here only so the honesty check passes",
+    "ewe_de": "0.57.2-beta",
     "ewe_os": "0.19.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.29.2-beta",
@@ -30,7 +28,7 @@
       "ewe.phone": "1.2.1",
       "ewe.mail": "1.2.0",
       "ewe.cast": "1.0.2",
-      "ewe.dock": "1.7.2",
+      "ewe.dock": "1.8.0",
       "ewe.safe": "1.2.0",
       "ewe.companion": "0.9.0",
       "ewe.slack": "0.4.0",
@@ -77,6 +75,7 @@
     "release_2026_12_13_safe": "Safe 0.5.4-beta (ewe-safe#27, 4bc9039): a --approve prompt closed by the compositor is Deny (exit 0 was Allow since 0.4.0); the agent wants stdout `allow` + exit 0; compact prompts exit 1 when closed; a failed Save keeps a card's code and PIN",
     "release_2026_12_13_gaming": "games, quiet laptop power and Shaun 0.5 (decisions 96-98): ewe 0.57.0-beta (ewe#117 merged as 4ba1d76, tag v0.57.0-beta; branch feat/gaming-wave = feat/gaming + feat/power-limits) with ewe-settings 0.29.0-beta (ewe-settings#35, release run 49161615696), ewe-companion 0.5.0-beta (ewe-companion#12, release run 49165285019), ewe.companion 0.9.0 (ewe-plugin-companion#11) and ewe.sysmon 2.2.0 (ewe-plugin-sysmon#4) vendored; [ewe] publish run 49221399994; no ISO",
     "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)",
+    "release_2026_12_14_dock_180": "a minimized window keeps its picture, released 2026-12-14: ewe 0.57.2-beta (ewe#119, merge 3bc85af, v0.57.2-beta by release.sh --publish; [ewe] publish run 49315357130) + ewe.dock 1.8.0 (ewe-plugin-dock#9, 90807ba, merged in e8ca507, no tag, vendored) — Hyprland 0.57 captures no window on the hidden special:minimized, so Super+Z dispatches the global ewe.dock:minimize and moves the window itself after 120 ms unless the dock claims it (ewe_minimize_claim); the dock takes the picture first; window tiles come from the dock cell (tileInset), not the control tokens Text size grows",
     "release_2026_12_14_new_installs": "every new install has ewe's apps, ewe Browser retired (decision 104), released 2026-12-14: ewe-os 0.19.0-beta (ewe-os#25, merge 4af3034; ISO run 49307521638, 2685173760 bytes, sha256 fe6ab61974b23be228b164d53a47325450bfc60b3982664ea60e1dd50dfb40eb, two .part files + SHA256SUMS on a non-pre-release, the Archive upload skipped (no IA keys); test ISO run 49281183777, 2685173760 bytes; built after the [ewe] publish, it carries ewe 0.57.1, komble 0.29.2, ewe-apps 0.9.1, ewe-settings 0.29.2, ewe-sync 0.19.2, ewe.dock 1.7.2) — ten ewe apps on every new install, the installer in ewe's design system, 28 UI bugs; ewe 0.57.1-beta (ewe#118, merge 0f17081, tag by release.sh --publish, main CI 49299747618) — conflicts/replaces ewe-browser; ewe.dock 1.7.2 (ewe-plugin-dock#8, ad7d421, merged in 8b05c55, no tag, vendored); komble-arch 0.29.2-beta (#32, run 49296741029), ewe-apps 0.9.1-beta (#16, run 49296745958), ewe-settings 0.29.2-beta (#37, run 49296753261), ewe-sync 0.19.2-beta (#23, run 49296759369); ewe-repo#13 (merge 8c7db58; no ewe-browser; gate replaces = ewe-browser); [ewe] publish run 49300078159 (the gate passed; ewe.db: ewe 0.57.1beta-1, komble-arch 0.29.2beta-1, ewe-apps 0.9.1beta-1, ewe-settings 0.29.2beta-1, ewe-sync 0.19.2beta-1, ewe-safe 0.6.0beta-1, ewe-mobile 0.3.0beta-1, ewe-mail 0.2.0beta-1, ewe-web 0.2.1beta-1, eep 0.6.0beta-1, ewe-cast 0.13.0beta-1, ewe-companion 0.5.0beta-1, no ewe-browser)"
   },
   "repos": [
