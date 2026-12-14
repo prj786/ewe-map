@@ -20,7 +20,29 @@ second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
 [[ewe-sync]]. **The third: Komble** 0.29.0-beta (2026-12-07, on main
 `b5d53c6`, no libewe change of its own) — [[Komble]]. **The fourth: ewe Settings**
 0.28.0-beta (2026-12-13, on main `0fa4886`, no libewe change of its own — its asks are
-below) — [[ewe-settings]], decision 95.
+below) — [[ewe-settings]], decision 95. **2026-12-14, the libewe wave:** Safe's window
+(Safe 0.6.0-beta, decision 99), ewe Mobile (0.3.0-beta, decision 100), ewe Viewer and ewe Player
+(ewe-apps 0.9.0-beta, decisions 101, 102) and ewe Mail (0.2.0-beta, decision 103,
+ewe-mail#2) — **every app of RFC-014's list is on libewe** (the table:
+[[libewe — ewe's own toolkit on iced]] → "Where the move stands"). With them libewe#12
+(`ddb04cb`: one Wayland data device per app — drops and the clipboard on Hyprland) and libewe#13
+(`6fbf2a1`: `transfer::attach`/`detach` public, a browser's link from a uri-list); ewe Settings
+0.29.1, ewe Sync 0.19.1 and Komble 0.29.1 moved to `ddb04cb` for it (below).
+
+## The pins (2026-12-14)
+
+Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io]` line
+(`iced_tiny_skia`, `clipboard_wayland`, and `softbuffer` where used), names **the same rev**.
+
+| app | version | libewe rev |
+|---|---|---|
+| ewe Files · ewe Viewer · ewe Player | ewe-apps 0.9.0-beta | `6fbf2a1` (#13) |
+| ewe Settings | 0.29.1-beta | `ddb04cb` (#12) |
+| ewe Sync | 0.19.1-beta | `ddb04cb` |
+| Komble | 0.29.1-beta | `ddb04cb` |
+| Safe's window | 0.6.0-beta | `ddb04cb` |
+| ewe Mobile | 0.3.0-beta | `ddb04cb` |
+| ewe Mail | 0.2.0-beta | `ddb04cb` |
 
 ## What is in it
 
@@ -77,6 +99,38 @@ the developer kit — **`cargo ewe new <app-id>`** generates a complete app
 ewe check | shot | lint` keep it honest; `ewe::test`; golden screenshot
 hashes checked in CI (34 on 2026-12-06); `examples/{hello,notes}`;
 `docs/GUIDE.md`. 342 tests at Phase 1b.
+
+## Drops and the clipboard on Hyprland (2026-12-14 — libewe#12 `ddb04cb`, #13 `6fbf2a1`)
+
+On Hyprland 0.57.2 no drag from another app reached a libewe window, and files copied
+elsewhere did not paste; in cage both worked. **Hyprland gives a drag, and the selection, to a
+client's first `wl_data_device` only** (`DataDevice.cpp` `dataDeviceForClient()`, a find-first
+over its devices; `PrimarySelection.cpp` the same). A libewe app had two: smithay-clipboard's
+(iced's text clipboard, made when the first window opened) and the transfer worker's, made
+after it. wlroots sends to every device, which is why cage hid it. Hyprland also sends an offer's
+only `action` before `enter` and has no `set_actions` handler, so a drop came with no settled
+action and was refused without an error.
+
+- **One data device per app.** libewe carries a patched `clipboard_wayland` 0.2.2
+  (`third_party/clipboard_wayland`, `README.ewe.md`) with `set_backend()`. `ewe::app::run`
+  calls `transfer::serve_text_clipboard()` before iced starts, so the transfer worker owns the
+  app's only data device and its only primary-selection device and serves text
+  (`text/plain;charset=utf-8`, `UTF8_STRING`, `text/plain`) as well as files.
+- A text paste now waits **2.5 s** at most (`TEXT_WAIT`; smithay-clipboard waited for ever); a
+  paste of the app's own selection never goes through the compositor.
+- **A drop with no settled action** is taken as the negotiation would have: the destination's
+  wish if the source allows it, else what the source allows; a source that allows neither copy
+  nor move is still refused.
+- **Every app adds** `[patch.crates-io] clipboard_wayland = { git =
+  "https://github.com/prj786/libewe", rev = "<rev>" }` beside `iced_tiny_skia` (and
+  `softbuffer`), at libewe's rev. Without it the app does not build (crates.io's crate has no
+  `set_backend`) — on purpose, so no app loses drops quietly. `cargo ewe new` writes the line.
+- **An app with its own runtime** (ewe Player: a transparent window the runtime cannot make yet)
+  calls `ewe::transfer::serve_text_clipboard()` first in `main`, then `transfer::attach(id)` when
+  a window opens and `transfer::detach(id)` when it closes (public since #13).
+- **Never create a second `wl_data_device`** on the app's connection.
+- #13 also: a `text/uri-list` with no `file:` URIs (a link dragged out of a browser) arrives as
+  `Payload.text`, one URI a line; a list with files is still a file list.
 
 ## What ewe Settings needed (2026-12-13 — app-side, libewe untouched at `0fa4886`)
 
@@ -174,7 +228,10 @@ The first port ([[ewe Files Is a libewe App — drawn in software]]) added:
 > (unpatched 0.14.1 darkens toasts and menus frame by frame) and gives
 > `tiny-skia`, `tiny-skia-path` and `iced_tiny_skia` `opt-level = 3` in
 > release (at `"s"` a frame costs about twice as much). Files between apps go through
-> `ewe::transfer`, never winit (it has no Wayland data device). CI needs a
+> `ewe::transfer`, never winit (it has no Wayland data device). **One `wl_data_device` per
+> app** (Hyprland serves only the first): patch `clipboard_wayland` from libewe at the same rev,
+> call `transfer::serve_text_clipboard()` first in an app's own runtime, and test drops in the
+> nested Hyprland, not only in cage. CI needs a
 > CJK face and a `LANG` for the goldens. tiny-skia leaves cached text unclipped when a widget's clip lies inside its layer (a select in a scroll area: draw it in a layer of its own visible part). iced's `pick_list` fires `on_selected` for the value already shown — guard every write. Measure wgpu only on a real GPU
 > (cage with `WLR_RENDERER=gles2`; pixman gives llvmpipe).
 

@@ -380,6 +380,32 @@ ewe Settings 0.29 and Shaun 0.5 read exactly these.
   `conf`, `not-applied` (saved, the system side did not follow).
   `ewe-power-helper check` (root half, read-only, anyone) adds each zone's `held`.
 
+### The libewe wave (2026-12-14) — the same contracts, and what changed
+
+Decisions 99–103 ([[Safe's Window Is a libewe App — the prompts fail closed]],
+[[ewe Mobile Is a libewe App — a look grants nothing]],
+[[ewe Viewer Is a libewe App — poppler and Blitz]],
+[[ewe Player Is a libewe App — the video under the window]],
+[[ewe Mail Is a libewe App — Blitz behind one gate]]): the toolkit changed; binaries, desktop
+entries, flags, JSON verbs, MPRIS names and files on disk did not. What a caller can see:
+
+- **Safe:** `ewe-safe-app` keeps every flag; the main window's app id is `ewe-safe` (as 0.5.x's
+  class), the prompts' `ewe-safe-unlock`; **a prompt's exit code is its answer** — 0 only for
+  an explicit yes, and `--approve`'s Allow also prints the line `allow` (the agent wants both,
+  since 0.5.4). A panic's journal tag moved from `ewe-safe-app` to `ewe-safe`.
+- **ewe Mobile:** the class `ewe-mobile-app-<package>` is gone (C3′, above); the new verbs
+  `--send`, `--send-text`, `--watch-here`, `--watch-on-phone` (C7, C8); the phone's
+  runcommand list gains `ewe-watch-on-phone` ("Watch here (ewe)"), merged, never overwriting.
+- **ewe Viewer and ewe Player:** `--version` adds `"toolkit"`; the Player's MPRIS is
+  `org.mpris.MediaPlayer2.ewe-player` only (WebKit's second player is gone); the media server
+  of `ewe-app-core` is gone.
+- **ewe Mail:** `ewe-mail-app` and its verbs unchanged; drafts in
+  `$XDG_STATE_HOME/ewe-mail-app/drafts.json`.
+- **Internal, not contracts:** each app's state under `$XDG_STATE_HOME/<app id>/`, one instance
+  over `org.ewe.<app id>` ([[Storage Map]]).
+- **For libewe apps (libewe#12):** one `wl_data_device` per app — patch `clipboard_wayland`
+  from libewe at its rev, and never create a second data device ([[libewe]]).
+
 ### ewe Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
 
 Decision 93 ([[ewe Files Is a libewe App — drawn in software]]): the
@@ -709,12 +735,21 @@ this one lags.
   `kdeconnectd`; they spawn scrcpy detached and return at once. Failures:
   `{"ok":false,"error":"<code>","message":"<words>"}` with the codes `no-device`,
   `away`, `no-adb-tools`, `adb-not-paired`, `adb-not-connected`, `unknown-app`,
-  `scrcpy-failed`.
+  `scrcpy-failed`. **Since 0.3.0 (C3′):** `--open-app <pkg> --here` opens the app **inside the
+  phone's screen window** (started over adb, the mirror focused, or the mirror opened with it);
+  the JSON gains `"window":"screen"`. **New in 0.3.0:** `--send <path|url>… [--device <id>]`
+  (C7: `{ok,device,name,sent:[…],failed:[{target,error}]}`; errors `no-device`, `away`,
+  `nothing-to-send`; ewe Files', ewe Viewer's and ewe Player's "Send to <phone>"),
+  `--send-text <text> [--device <id>]` (C7: the phone's clipboard), `--watch-here` and
+  `--watch-on-phone [--device <id>]` (C8). `--apps` and `--screen` also grant the phone's
+  clipboard permission when the adb link is up — they are not read-only verbs.
 - **C4 — the phone's windows and launcher entries.** scrcpy runs with `SDL_APP_ID`, so
   the classes are stable: **`ewe-mobile-screen`** (title = the phone's name; floats,
   centred, at a phone's aspect, ~80 % of the screen height — a rule in
-  `hyprland.lua`) and **`ewe-mobile-app-<package>`** (dots kept; title = the app's
-  name; tiles like any app). One entry per phone app:
+  `hyprland.lua`) and, until 0.2.x, **`ewe-mobile-app-<package>`** (dots kept; title = the
+  app's name; tiled like any app) — **gone since 0.3.0** (C3′: an app opens inside the screen
+  window; no rule matches the old class; ewe's `hyprland.lua` and `CLAUDE.md` still name it in
+  comments). One entry per phone app:
   `$XDG_DATA_HOME/applications/ewe-mobile-app-<package>.desktop` — `Name=<App>`,
   `GenericName=On <phone name>`, `Icon=<C2 icon path>`, `Exec=ewe-mobile --open-app
   <package>`, `StartupWMClass=ewe-mobile-app-<package>`, `Categories=X-EweMobilePhone;`,

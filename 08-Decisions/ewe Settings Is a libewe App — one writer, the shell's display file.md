@@ -44,7 +44,7 @@ plan, the contract inventory, the parts catalogue, the parity shots and every me
   own back end for parity; a follow-up once the shell lane settles it.
 - **Kept for parity, the owner's call:** `hostname_get` returns stdout + stderr, so a refused
   `hostnamectl` shows its error text as the computer's name (fix: stdout + exit status, then
-  `/etc/hostname`).
+  `/etc/hostname`). **Fixed in 0.29.0-beta** (ewe-settings#34, 2026-12-13).
 
 **Measured** (release, headless cage, 5 runs, against the installed 0.27.1): first frame
 132 ms vs 455; PSS 23 MB vs 312 at rest, 27 MB vs 347 after every page; one process instead

@@ -1745,7 +1745,9 @@ Building the app:
   reading (pointer, length) pairs off the panicking thread's stack.
 - **A panic in any ewe Tauri app is now one line in the journal** before the
   abort: `journalctl -t <binary> -p crit` (`crash.rs` in Komble, ewe Settings,
-  ewe Sync, ewe Mobile, ewe Safe's window, and ewe-apps' core).
+  ewe Sync, ewe Mobile, ewe Safe's window, and ewe-apps' core). **A libewe app logs under its
+  app id**, which is not always the binary (Safe's window: `-t ewe-safe`) — the list is in
+  "The libewe wave" below.
 - **In a small tile, hover and clicks landed beside what was drawn** (every
   ewe Tauri app). Hyprland gives a tiled window its tile's size whatever
   minimum it asks for; GTK keeps drawing at its minimum, and on a scaled
@@ -2392,6 +2394,58 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
 - **`script` logs more than the screen:** a "Script started on … [COMMAND=…]" header and
   COMMAND_EXIT_CODE even with `-q`, and type-ahead echoed before a silent prompt. Shaun drops
   both, logs typed input with `-I` and takes every typed line out of the output.
+
+## The libewe wave (2026-12-14: drops on Hyprland, Mail pictures, Safe 0.6, ewe Mobile 0.3, ewe-apps 0.9, ewe Mail 0.2)
+
+- **Drops from other apps do nothing on Hyprland, but work in cage** (every libewe app until
+  libewe#12). *Symptom:* drag a file from another app onto ewe Files (0.8.1) or any libewe
+  window on Hyprland — nothing happens, the source sees `cancelled`; files copied in another
+  app do not paste. The same drag in a headless cage works. *Why:* Hyprland 0.57.2 gives a drag
+  and the selection only to a client's **first** `wl_data_device` (`DataDevice.cpp`
+  `dataDeviceForClient()` is a find-first; `PrimarySelection.cpp` the same). A libewe app had
+  two: smithay-clipboard's (iced's text clipboard, made first) and libewe's transfer worker's.
+  wlroots sends to every device, so cage hid it. Then Hyprland sends an offer's only `action`
+  *before* `enter` and ignores `set_actions`, so a drop came with no settled action and was
+  refused silently. *Fix* (libewe#12, `ddb04cb`): the transfer worker is the app's only data
+  device and serves iced's text clipboard through a patched `clipboard_wayland`
+  (`third_party/`); a drop with no settled action takes what the source allows; a text paste
+  gives up after 2.5 s. *Rules:* every libewe app adds `[patch.crates-io] clipboard_wayland = {
+  git = libewe, rev }` beside `iced_tiny_skia` (it does not build without); an app with its own
+  runtime calls `ewe::transfer::serve_text_clipboard()` first in `main` and
+  `transfer::attach`/`detach` per window (libewe#13); **never make a second
+  `wl_data_device`**. Test drops in the nested Hyprland, not only in cage. Shipped in ewe
+  Settings 0.29.1, ewe Sync 0.19.1, Komble 0.29.1, Safe 0.6, ewe Mobile 0.3, ewe-apps 0.9 and
+  ewe Mail 0.2. [[libewe]]
+- **Mail pictures loaded on open** (ewe Mail 0.1.0, fixed in 0.1.1-beta). *Symptom:* none you
+  see — a crafted newsletter's tracking picture loaded the moment it was opened, with no
+  "Pictures are hidden" bar, even with `remote_images = "ask"`. *Why:* "pictures allowed" was
+  decided from a **text scan** (`clean.rs` `names_remote`): when it found no remote address,
+  the frame's CSP allowed `http(s)` pictures. The scan missed spellings the engine still
+  fetches: a CSS escape (`url(\68ttp://…)`), a leading space, a CSS line continuation,
+  entities (`url(&quot;http…&quot;)`), `image-set()`. *Fix:* pictures load only on Show,
+  Always for the sender or `remote_images = "always"`; the scan only decides whether the bar
+  shows (and now reads those spellings too). *Lesson:* **never decide "remote content allowed"
+  from a text scan** — a scan may offer a choice, never grant it; the engine always reads more
+  spellings than a scan. ewe Mail 0.2 (libewe) keeps the rule: its gate answers only `data:`
+  and the pictures the person allowed, and never fetches. [[ewe Mail]]
+- **Where a libewe app's panic is** — libewe logs it under the **app id**:
+  `journalctl -t <id> -p crit` with `ewe-files-app`, `ewe-viewer`, `ewe-player`,
+  `ewe-settings`, `ewe-sync`, `komble`, `ewe-mobile`, `ewe-mail-app`, and for Safe **`ewe-safe`**
+  (the window; 0.5.x used `-t ewe-safe-app`) and `ewe-safe-unlock` (a prompt).
+- **ewe Viewer: a Kindle book says "cannot show this"** (0.9, a known regression). MOBI, AZW3
+  and KF8 books opened in 0.8.1 (foliate's `mobi.js`); the Rust `mobi` crate cannot read them
+  (no KF8, broken trailing entries) and there is no port yet. Use Open with on that page. The
+  owner decides: a Rust port of `mobi.js`, verified on real books, or the gap.
+- **ewe Viewer forgot its small settings once** (0.9): the PDF sidebar, night mode, book theme
+  and font, comic spread … were in WebKit's localStorage and start at their defaults. Reading
+  places (`positions.json`) are kept. Not a bug.
+- **ewe Mobile asks which phone again** (0.3): the phone in use and the Screen options were in
+  WebKit's localStorage; pick them once, they are now in `$XDG_STATE_HOME/ewe-mobile/`.
+- **After Safe 0.6, once:** `systemctl --user daemon-reload && systemctl --user restart
+  ewe-safe.socket` (locks the safe).
+- **A flaky ewe Files test in CI:** `apps::tests::takes_archives_asks_eep_once_per_binary`
+  writes a fake `eep` script and runs it at once with a 2 s limit; under load it times out.
+  Rerun; harden it (a longer limit, or wait for the script).
 
 ## Related
 

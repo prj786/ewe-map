@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "project": "ewe",
-  "generated": "2026-12-13",
+  "generated": "2026-12-14",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
     "ewe_de": "0.57.0-beta",
     "ewe_os": "0.18.0-beta",
     "ewe_repo": "rolling-x86_64",
-    "komble": "0.29.0-beta",
-    "ewe_sync": "0.19.0-beta",
+    "komble": "0.29.1-beta",
+    "ewe_sync": "0.19.1-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.29.0-beta",
+    "ewe_settings": "0.29.1-beta",
     "ewe_browser": "0.9.0-beta",
     "ewe_web": "0.2.1-beta",
     "plugin_api": 3,
@@ -34,10 +34,10 @@
       "ewe.slack": "0.4.0",
       "ewe.switcher": "1.0.1"
     },
-    "ewe_safe": "0.5.4-beta",
+    "ewe_safe": "0.6.0-beta",
     "ewe_companion": "0.5.0-beta",
-    "ewe_apps": "0.8.1-beta",
-    "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev)",
+    "ewe_apps": "0.9.0-beta",
+    "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev: 6fbf2a1 in ewe-apps 0.9.0-beta, ddb04cb in the others)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
     "release_2026_11_20": "the 0.45 milestone wave: ewe 0.45.0-beta, ewe-settings 0.25.0-beta, ewe-apps 0.1.1-beta, komble 0.23.1-beta, ewe-sync 0.17.1-beta, ewe-safe 0.5.1-beta; plugins dock 1.5.0, clipboard 1.3.0, sysmon 2.1.0, media 1.1.0, places 1.2.0 (tags in the Version Ledger)",
     "release_2026_11_21": "the media + languages wave: ewe 0.46.0-beta, ewe-apps 0.2.0-beta, ewe-settings 0.26.0-beta, ewe-browser 0.9.0-beta, komble 0.24.0-beta; [ewe] publish run 44898072925; decisions 65-70 (tags in the Version Ledger)",
@@ -50,8 +50,8 @@
     "release_2026_11_23_install": "installing shows: eep 0.3.0-beta (eep#3, af9922c) + ewe-apps 0.4.0-beta (ewe-apps#6, 49d823f) + ewe 0.49.1-beta (ewe#94, 5bce624, the eep-install window rule); [ewe] publish run 45163595840 (tags in the Version Ledger)",
     "release_2026_11_23_cards": "every app is a card (decision 75): eep 0.2.0-beta (eep#2, b8e52a4) + ewe 0.49.0-beta (ewe#93, depends on eep) + ewe-apps 0.3.1-beta (ewe-apps#5); ewe-repo#8 (eep required); site prj786.github.io#18 (40 apps); [ewe] publish run 45065952675 (tags in the Version Ledger)",
     "release_2026_11_22_eep": "eep (RFC-010): eep 0.1.0-beta (prj786/eep v0.1.0-beta on d5c86ee, opt-in in [ewe] via ewe-repo#7) + ewe 0.48.1-beta (ewe#92, launcher skips hidden folders), komble 0.26.0-beta (komble-arch#25, eep source), ewe-apps 0.3.0-beta (ewe-apps#4, Applications + cards in ewe Files); [ewe] publish run 45031083917; site /apps/ prj786.github.io#17; decision 74 (tags in the Version Ledger)",
-    "ewe_mobile": "0.2.2-beta",
-    "ewe_mail": "0.1.0-beta",
+    "ewe_mobile": "0.3.0-beta",
+    "ewe_mail": "0.2.0-beta",
     "release_2026_11_26": "the Remote page works + the phone in ewe Files + RFC-012 accepted (decision 77): ewe Mobile 0.1.1-beta (ewe-mobile#2, c64a5b4; private, on its own release) + ewe-apps 0.5.0-beta (ewe-apps#9, c7aace4; [ewe] published, run 45773051880) + ewe#96 (docs/RFC-012-ewe-mobile-android.md, 75b8a7f, no ewe version). ewe-apps 0.4.2-beta (AppImage cards, 2026-11-23) is documented in ewe-map#51, open at the time",
     "release_2026_11_23_mobile": "ewe Mobile 0.1.0-beta (prj786/ewe-mobile, private; v0.1.0-beta on ca5f921) + ewe 0.49.2-beta (ewe#95: ewe.phone 1.1.0 from ewe-plugin-phone#1, sshfs in common.list); [ewe] published, run 45230302638",
     "ewe_mobile_android": "debug builds only (ewe-connector-android#2 merged ce3f5be1; no release key yet)",
@@ -73,7 +73,8 @@
     "release_2026_12_06_files_libewe": "ewe Files on libewe (decision 93): ewe-apps 0.8.0-beta (ewe-apps#13 merged as f5f2ed3, tag v0.8.0-beta; RFC-014 section 13 in ewe#111, de5295c; release run 47629992096, [ewe] publish run 47631469646) — ewe-files-app is a native Rust app on libewe (iced 0.14, tiny-skia software renderer by default), libewe main eeac7a1 (int/files-port merged) pinned by rev with its patched iced_tiny_skia at the same rev; ewe Player and ewe Viewer unchanged (Tauri); depends + gstreamer gst-plugins-base-libs glib2 wayland libxkbcommon poppler-glib cairo; packaged vs installed 0.7.0: painted 250 vs 872 ms, 28 vs 316 MB PSS (both measured back to back on 2026-12-06, a slower day for the box: 0.7.0 itself took 405 ms on 2026-11-23 and the port 134 ms on 2026-12-05); PDF first pages in the grid through poppler-glib, written to the freedesktop cache (tags in the Version Ledger)",
     "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO",
     "release_2026_12_13_safe": "Safe 0.5.4-beta (ewe-safe#27, 4bc9039): a --approve prompt closed by the compositor is Deny (exit 0 was Allow since 0.4.0); the agent wants stdout `allow` + exit 0; compact prompts exit 1 when closed; a failed Save keeps a card's code and PIN",
-    "release_2026_12_13_gaming": "games, quiet laptop power and Shaun 0.5 (decisions 96-98): ewe 0.57.0-beta (ewe#117 merged as 4ba1d76, tag v0.57.0-beta; branch feat/gaming-wave = feat/gaming + feat/power-limits) with ewe-settings 0.29.0-beta (ewe-settings#35, release run 49161615696), ewe-companion 0.5.0-beta (ewe-companion#12, release run 49165285019), ewe.companion 0.9.0 (ewe-plugin-companion#11) and ewe.sysmon 2.2.0 (ewe-plugin-sysmon#4) vendored; [ewe] publish run 49221399994; no ISO"
+    "release_2026_12_13_gaming": "games, quiet laptop power and Shaun 0.5 (decisions 96-98): ewe 0.57.0-beta (ewe#117 merged as 4ba1d76, tag v0.57.0-beta; branch feat/gaming-wave = feat/gaming + feat/power-limits) with ewe-settings 0.29.0-beta (ewe-settings#35, release run 49161615696), ewe-companion 0.5.0-beta (ewe-companion#12, release run 49165285019), ewe.companion 0.9.0 (ewe-plugin-companion#11) and ewe.sysmon 2.2.0 (ewe-plugin-sysmon#4) vendored; [ewe] publish run 49221399994; no ISO",
+    "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)"
   },
   "repos": [
     {
@@ -94,18 +95,18 @@
     },
     {
       "name": "komble-arch",
-      "role": "Komble software manager (0.23.0-beta, 2026-11-19: quits when its window closes unless a transaction runs, no tray; installs base-devel + git before the first AUR build) 0.24.0-beta released 2026-11-21 (komble-arch#22): app_needs/fix_app_need - Stremio Enhanced's streaming server in one click; curated Stremio = stremio-linux-shell; IntelliJ IDEA = intellij-idea-oss (decision 69). 0.27.0-beta released 2026-11-30 (komble-arch#28): apps go through eep - catalog apps installed and removed with eep install / eep remove, other AppImages with eep add, into /Applications; never its own pkexec around eep (decision 85).",
+      "role": "Komble software manager (0.23.0-beta, 2026-11-19: quits when its window closes unless a transaction runs, no tray; installs base-devel + git before the first AUR build) 0.24.0-beta released 2026-11-21 (komble-arch#22): app_needs/fix_app_need - Stremio Enhanced's streaming server in one click; curated Stremio = stremio-linux-shell; IntelliJ IDEA = intellij-idea-oss (decision 69). 0.27.0-beta released 2026-11-30 (komble-arch#28): apps go through eep - catalog apps installed and removed with eep install / eep remove, other AppImages with eep add, into /Applications; never its own pkexec around eep (decision 85). 0.29.1-beta released 2026-12-14 (komble-arch#31): libewe ddb04cb (drops and the clipboard on Hyprland).",
       "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.29.0-beta: crates/komble-core + app/; Tauri v2 + Svelte 5 + Tailwind 4 until 0.28.0-beta (tag tauri-final)",
       "license": "MIT"
     },
     {
       "name": "ewe-settings",
-      "role": "Settings app (0.29.0-beta released 2026-12-13: Power -> Gaming rows and Quiet power limits, decisions 96-97) — a native Rust app on libewe since 0.28.0-beta (2026-12-13, decision 95; Tauri v2 + Svelte 5 before, tag tauri-final): crates/settings-core (back end + the old page's logic, byte-identical to the JS by 675 parity cases) + app/ (19 pages). Settings app (0.24.0-beta, 2026-11-19: --page honoured by a running instance; Default apps rows Music player / Document viewer / Archives) 0.26.0-beta released 2026-11-21 (ewe-settings#28): the Language page (display language, Spell checking, Also for your apps), Time and place -> Formats, Keyboard and mouse -> Typing in other languages, install_packages (decisions 65-67).",
-      "stack": "Tauri v2 + Svelte 5"
+      "role": "Settings app (0.29.1-beta released 2026-12-14: libewe ddb04cb, drops and the clipboard on Hyprland; 0.29.0-beta released 2026-12-13: the hostname fix (#34), Power -> Gaming rows and Quiet power limits, decisions 96-97) — a native Rust app on libewe since 0.28.0-beta (2026-12-13, decision 95; Tauri v2 + Svelte 5 before, tag tauri-final): crates/settings-core (back end + the old page's logic, byte-identical to the JS by 675 parity cases) + app/ (19 pages). Settings app (0.24.0-beta, 2026-11-19: --page honoured by a running instance; Default apps rows Music player / Document viewer / Archives) 0.26.0-beta released 2026-11-21 (ewe-settings#28): the Language page (display language, Spell checking, Also for your apps), Time and place -> Formats, Keyboard and mouse -> Typing in other languages, install_packages (decisions 65-67).",
+      "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.28.0-beta: crates/settings-core + app/; Tauri v2 + Svelte 5 until 0.27.1-beta (tag tauri-final)"
     },
     {
       "name": "ewe-sync",
-      "role": "account & sync app (RFC-006; 0.17.0-beta, 2026-11-19: the bar glyph from Rust, the window only while shown, password sign-in)",
+      "role": "account & sync app (RFC-006; 0.17.0-beta, 2026-11-19: the bar glyph from Rust, the window only while shown, password sign-in); 0.19.1-beta released 2026-12-14: libewe ddb04cb (drops and the clipboard on Hyprland)",
       "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.19.0-beta: crates/sync-core + app/; Tauri v2 + Svelte 5 until 0.18.0-beta"
     },
     {
@@ -127,8 +128,8 @@
     },
     {
       "name": "ewe-apps",
-      "role": "ewe Files (ewe-files-app), ewe Player (ewe-player), ewe Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86). 0.8.0-beta released 2026-12-06 (ewe-apps#13): ewe Files is a native app on libewe, drawn in software (tiny-skia), same binary, flags, FileManager1 and files on disk; Player and Viewer stay Tauri (decision 93).",
-      "stack": "ewe Files: Rust on libewe (iced 0.14, tiny-skia), crates ewe-files-core + ewe-app-core (default-features = false), GStreamer, poppler-glib; ewe Player + ewe Viewer: Tauri 2 (Rust, system WebKitGTK) + Solid, TypeScript, Vite; GStreamer, pdf.js; crate ewe-app-core (feature tauri), npm @ewe/shared + @ewe/ui",
+      "role": "ewe Files (ewe-files-app), ewe Player (ewe-player), ewe Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86). 0.8.0-beta released 2026-12-06 (ewe-apps#13): ewe Files is a native app on libewe, drawn in software (tiny-skia), same binary, flags, FileManager1 and files on disk; Player and Viewer stayed Tauri (decision 93). 0.9.0-beta released 2026-12-14 (ewe-apps#15): ewe Viewer (poppler, Blitz, calamine) and ewe Player (GStreamer playbin3 -> waylandsink on a sub-surface) on libewe too (decisions 101, 102); Kindle books no longer open (a regression).",
+      "stack": "Rust on libewe (iced 0.14, tiny-skia) for all three since 0.9.0-beta (ewe Files since 0.8.0-beta): apps/files, apps/viewer-native, apps/player-native; crates core (ewe-app-core), files-core, viewer-core, player-core, poppler, html (Blitz =0.3.0-beta.7), book, office, look; GStreamer, poppler-glib, calamine, sqlite; Tauri 2 + Solid for Player and Viewer until 0.8.1-beta (tag tauri-final)",
       "license": "GPL-3.0-only"
     },
     {
@@ -139,8 +140,8 @@
     },
     {
       "name": "ewe-safe",
-      "role": "Safe, the password manager: one KDBX 4 file in a place you pick, ewe-safed daemon, ewe-safe CLI, the ewe-safe-app window, passkeys, SSH keys + an ssh-agent (RFC-008; 0.1.0-beta released 2026-10-15, 0.2.0-beta the same day; opt-in from [ewe])",
-      "stack": "Rust (keepass-rs), Tauri v2 + Svelte 5",
+      "role": "Safe, the password manager: one KDBX 4 file in a place you pick, ewe-safed daemon, ewe-safe CLI, the ewe-safe-app window, passkeys, SSH keys + an ssh-agent (RFC-008; 0.1.0-beta released 2026-10-15, 0.2.0-beta the same day; 0.6.0-beta released 2026-12-14: the window on libewe, decision 99; opt-in from [ewe])",
+      "stack": "Rust (keepass-rs); the window (window/, binary ewe-safe-app, app id ewe-safe) on libewe (iced 0.14, tiny-skia) since 0.6.0-beta; Tauri v2 + Svelte 5 until 0.5.4-beta (tag tauri-final)",
       "license": "MIT"
     },
     {
@@ -222,19 +223,19 @@
     },
     {
       "name": "ewe-mobile",
-      "role": "ewe Mobile: the phone in one window (phone, messages, contacts, notifications, media, files, screen, apps, remote, devices) over KDE Connect's daemon; 0.2.1-beta released 2026-11-27; PUBLIC repo; opt-in package in [ewe] (decision 82)",
-      "stack": "Tauri v2 + Svelte 5, zbus",
+      "role": "ewe Mobile: the phone in one window (phone, messages, contacts, notifications, media, files, screen, apps, remote, devices) over KDE Connect's daemon; 0.3.0-beta released 2026-12-14 (on libewe + the feature-rich features, decision 100); PUBLIC repo; opt-in package in [ewe] (decision 82)",
+      "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.3.0-beta: crates/mobile-core + app/, zbus; Tauri v2 + Svelte 5 until 0.2.2-beta (tag tauri-final)",
       "license": "MIT"
     },
     {
       "name": "ewe-mail",
-      "role": "ewe Mail: Gmail and any other account in one inbox, one window (binary ewe-mail-app); public; 0.1.0-beta released 2026-11-27, preinstalled since ewe 0.51.0-beta (in [ewe])",
-      "stack": "Tauri 2.12 + Svelte 5 + Tailwind 4, Rust",
+      "role": "ewe Mail: Gmail and any other account in one inbox, one window (binary ewe-mail-app); public; 0.1.0-beta released 2026-11-27, preinstalled since ewe 0.51.0-beta (in [ewe]); 0.1.1-beta 2026-12-14: pictures only when allowed; 0.2.0-beta 2026-12-14: on libewe (decision 103, ewe-mail#2)",
+      "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.2.0-beta: crates/mail-core + app/; HTML bodies through Blitz =0.3.0-beta.7 behind one network gate; Tauri 2.12 + Svelte 5 + Tailwind 4 until 0.1.1-beta (tag tauri-final)",
       "license": "MIT"
     },
     {
       "name": "libewe",
-      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme; ewe::transfer for Wayland drag and drop + the files clipboard; a patched iced_tiny_skia in third_party/); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased, taken from git by rev; the first app on it is ewe Files (ewe-apps 0.8.0-beta, decision 93); the others move one at a time (RFC-014, decision 92)",
+      "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme; ewe::transfer for Wayland drag and drop + the files clipboard; a patched iced_tiny_skia in third_party/); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased, taken from git by rev; the first app on it is ewe Files (ewe-apps 0.8.0-beta, decision 93); since 2026-12-14 all nine apps of RFC-014's list are on it (decisions 93, 95, 99-103); one Wayland data device per app since #12 (ddb04cb): apps patch clipboard_wayland from libewe at its rev (RFC-014, decision 92)",
       "stack": "Rust, iced 0.14",
       "license": "GPL-3.0-or-later"
     }
@@ -1756,7 +1757,7 @@
     "catalog": "285 apps (0.5): 139 arch, 114 appimage, 32 nix (every AppImage with GitHub's digest); 43 in 0.2"
   },
   "ewe_mobile": {
-    "status": "0.2.1-beta 2026-11-27 (e657066; ewe-mobile#4; a phone app opened here no longer shows a black window while the phone sleeps) — 0.2.0-beta 2026-11-26 (d8f33b9; ewe-mobile#3; Screen, Apps, the C3 verbs) — 0.1.1-beta 2026-11-26 (c64a5b4; the Remote page) — 0.1.0-beta 2026-11-23 (ca5f921) — PUBLIC repo since 2026-11-27; opt-in package in [ewe] (decision 82)",
+    "status": "0.3.0-beta 2026-12-14 (09e42dc; ewe-mobile#7; on libewe + the feature-rich features, decision 100) — 0.2.1-beta 2026-11-27 (e657066; ewe-mobile#4; a phone app opened here no longer shows a black window while the phone sleeps) — 0.2.0-beta 2026-11-26 (d8f33b9; ewe-mobile#3; Screen, Apps, the C3 verbs) — 0.1.1-beta 2026-11-26 (c64a5b4; the Remote page) — 0.1.0-beta 2026-11-23 (ca5f921) — PUBLIC repo since 2026-11-27; opt-in package in [ewe] (decision 82)",
     "decision": 82,
     "plan": "RFC-012 (decision 77) built in the 2026-11-26 ecosystem wave; open: the release key for the Android app, the screen inside the window",
     "remote_page": "the phone takes the pointer and keys only once KDE Connect is an accessibility service there; remoteState (false = show what to switch on) and keyPressReceived (the phone typed the key) are the only things it says back; sendKeyPress(key, specialKey, shift, ctrl, alt, super, sendAck) — seven arguments since kdeconnect 26.08; a phone's scroll is whole pages (dy summed, one page past 500)",
@@ -1789,10 +1790,10 @@
       "EWE_MOBILE_NO_DAEMON": "never start kdeconnectd (tests on a private bus)"
     },
     "shell_side": "the ewe.phone plugin (bar glyph, Quick settings page 'mobile'); its page opens the window",
-    "state": "none; the chosen device id in the webview's local storage; no ewe.conf key",
+    "state": "the phone in use and the Screen options in $XDG_STATE_HOME/ewe-mobile/ (device.json, screen.json) since 0.3.0-beta; 0.2.x kept them in WebKit's localStorage (not carried over); no ewe.conf key",
     "package_depends": [
-      "webkit2gtk-4.1",
-      "gtk3",
+      "wayland",
+      "libxkbcommon",
       "kdeconnect",
       "sshfs"
     ],
@@ -1840,17 +1841,25 @@
       80,
       81,
       82
-    ]
+    ],
+    "libewe": {
+      "since": "0.3.0-beta (2026-12-14), decision 100; doc ewe-mobile/docs/MOBILE-LIBEWE.md; tauri-final 7afb871; libewe ddb04cb",
+      "app_id": "ewe-mobile (bus org.ewe.ewe_mobile, journal tag ewe-mobile)",
+      "measured": "first frame 56 vs 315 ms; PSS 23.6 vs 264 MB (one process vs three; release, headless, stand-in daemon)",
+      "feature_rich": "the phone's apps inside the screen window (C3', --open-app --here, JSON window: screen; class ewe-mobile-app-<package> gone), smooth mirror sound (--audio-buffer=150, --video-buffer=100) and Quick response, the clipboard both ways (Allow button; a look grants nothing), --watch-here / --watch-on-phone + the runcommand entry 'Watch here (ewe)' (C8), --send / --send-text (C7)",
+      "not_verified_on_a_phone": "every feature-rich feature",
+      "stale_in_ewe": "dotfiles/hypr/hyprland.lua (~891) and CLAUDE.md (~753) still name the removed class ewe-mobile-app-<package> in comments (shell lane)"
+    }
   },
   "ewe_mail": {
-    "status": "0.1.0-beta released 2026-11-27 (public prj786/ewe-mail); preinstalled since ewe 0.51.0-beta ([ewe] publish run 45996222052, the owner's OK: 'we can publish email so i can install it')",
+    "status": "0.2.0-beta released 2026-12-14 on libewe (decision 103; ewe-mail#2, 6eaaf88, release run 49242367520; [ewe] publish run 49244378112); 0.1.1-beta 2026-12-14 (ewe-mail#1, f7c8077: pictures only when allowed; a GitHub release only, never in [ewe] on its own); 0.1.0-beta released 2026-11-27 (public prj786/ewe-mail); preinstalled since ewe 0.51.0-beta ([ewe] publish run 45996222052, the owner's OK: 'we can publish email so i can install it')",
     "decision": 83,
     "owner_picks": "any number of accounts; accounts added in ewe Sync (rule 6); plain-text compose first",
     "binary": "ewe-mail-app (the core's /usr/bin/ewe-mail is the CLI)",
     "cli": "--version | --status | --inbox [--limit N] (N 1-50, default 10): one JSON line, exit 0, no window; --inbox {ok, unread, accounts[{id,kind,email,name,state,message,can_send,unread,host?,user?}], google{client,signed_in,mail}, list[{account,folder,id,thread,from,subject,snippet,date,unread}], fetched_at} is the Mail plugin 2.0.0's one source (public API); --open <account> <folder> <id>; --compose [mailto:]",
     "preinstall": "ewe 0.51.0-beta: ewe PKGBUILD depends on ewe-mail, phase 20 installs it, ewe-setup + phase 60 seed it as the mailto: default only where no mail app was chosen (_mime io.github.prj786.ewe-mail.desktop x-scheme-handler/mailto); ewe-mail's PKGBUILD has ewe only as an OPTIONAL dependency (a cycle otherwise)",
     "mail_plugin": "ewe.mail 2.0.0 (ewe-plugin-mail #3, commit abcbb6d vendored in ewe plugins/ewe.mail): ewe Mail is the one source; no Gmail/IMAP polling, no token in the shell; requires the ewe-mail package; still opt-in; an installed copy is refreshed at the next login after the upgrade",
-    "crash_log": "journalctl -t ewe-mail-app -p crit (crash.rs, like every ewe Tauri app)",
+    "crash_log": "journalctl -t ewe-mail-app -p crit (crash.rs in 0.1.x; libewe's panic log under the app id since 0.2.0)",
     "desktop_id": "io.github.prj786.ewe-mail",
     "window_class": "ewe-mail-app",
     "dev_port": 5178,
@@ -1859,12 +1868,22 @@
     "cache": "$XDG_CACHE_HOME/ewe-mail/mail.sqlite",
     "ewe_conf": "accounts.mail (a list; a single table still reads) + [mail] remote_images|mark_read|signatures; both domains store-only",
     "gmail_scope": "personal clients ask gmail.modify; the project client keeps gmail.readonly behind --with-mail; ewe-auth status: scopes + mail none|read|full; the owner reconnects Google once",
-    "released_with": "ewe 0.51.0-beta (ewe#103), ewe Sync 0.18.0-beta (ewe-sync#19, the Mail page), Komble 0.26.2-beta (komble-arch#27, the name + Discover), ewe-repo#10 (publish carries ewe-mail)"
+    "released_with": "ewe 0.51.0-beta (ewe#103), ewe Sync 0.18.0-beta (ewe-sync#19, the Mail page), Komble 0.26.2-beta (komble-arch#27, the name + Discover), ewe-repo#10 (publish carries ewe-mail)",
+    "remote_pictures": "only on Show / Always for the sender / remote_images = always (0.1.1); never decided by a text scan (names_remote only offers the bar); since 0.2.0 one network gate: data: answered, allowed pictures only, never fetches; stylesheets, @import, fonts, other schemes refused",
+    "libewe": {
+      "since": "0.2.0-beta (2026-12-14), decision 103; ewe-mail#2 (6eaaf88), tauri-final 61c836d; doc ewe-mail/docs/MAIL-LIBEWE.md; libewe ddb04cb",
+      "app_id": "ewe-mail-app (bus org.ewe.ewe_mail_app)",
+      "html": "Blitz =0.3.0-beta.7 (Stylo + Taffy + Parley), painted on the CPU into tiles on one painter thread",
+      "drafts": "$XDG_STATE_HOME/ewe-mail-app/drafts.json (0600, <= 20); 0.1.x's WebKit localStorage drafts imported once",
+      "measured": "first frame 215 vs 828 ms; PSS 36.5 vs 273 MB (one process vs five); RSS 46 vs 508 MB; binary 35.1 MB stripped, package 15.3 MB",
+      "hardening": "nesting held to 200; > 25 000 elements, 2 MiB of text or 32 MB -> shown as text; <style> capped at 512 KiB / 4 000 rules; a layout past 5 s given up on (shown as text); a painter panic caught and the painter restarted; documents held to 384 MB; pictures over 4096x4096, unsizable formats and SVGs that load pictures (parsed with roxmltree, not searched) refused, at most two oversized per message; a plain or shown-as-text body lays out at most 256 KiB; the fetcher: a bare user agent, no cookies, no Referer, <= 5 redirects",
+      "package": "depends wayland libxkbcommon fontconfig python libsecret xdg-utils (no webkit2gtk-4.1, gtk3); makedepends rust cargo git pkgconf; cargo build --release --locked -p ewe-mail-app"
+    }
   },
   "files_libewe": {
     "status": "released 2026-12-06 as ewe-apps 0.8.0-beta (ewe-apps#13); decision 93; RFC-014 section 13",
     "map": "ewe-apps/docs/FILES-LIBEWE.md (plan, crates, module map, Message tree, how-to, shots, renderer, parity, measurements)",
-    "stack": "native Rust on libewe (iced 0.14); ewe Player and ewe Viewer stay Tauri 2 on WebKitGTK",
+    "stack": "native Rust on libewe (iced 0.14); ewe Player and ewe Viewer stayed Tauri 2 on WebKitGTK until ewe-apps 0.9.0-beta (decisions 101, 102)",
     "renderer": "ICED_BACKEND=tiny-skia set in main.rs unless the environment chose one; ICED_BACKEND=wgpu turns the GPU on",
     "crates": {
       "ewe-files-core": "crates/files-core: fs, ops, trash, archive, search, places, props, watch, apps, misc, devices, phones, dbus (+ rt.rs, a tokio runtime); events through an Emit callback, no Tauri handle",
@@ -1915,11 +1934,12 @@
   "settings_libewe": {
     "status": "released 2026-12-13 as ewe-settings 0.28.0-beta (ewe-settings#33); decision 95",
     "map": "ewe-settings/docs/SETTINGS-LIBEWE.md (plan, contract inventory, parts catalogue, how to add a page, shots, known differences, measured, switch checklist)",
-    "stack": "native Rust on libewe (iced 0.14, tiny-skia), libewe pinned at 0fa4886",
+    "stack": "native Rust on libewe (iced 0.14, tiny-skia), libewe pinned at 0fa4886 (0.28.0, 0.29.0) and ddb04cb (0.29.1, + [patch.crates-io] clipboard_wayland)",
     "conf_writes": "through the installed ewe-conf program (not libewe's in-process Writer::system)",
     "monitors_lua": "follows the shell's HyprMon.qml luaArgs (disabled = false, transform, mirror = \"\")",
     "title": "ewe Settings (hyprland.lua floats it by title)",
-    "measured": "first frame 132 vs 455 ms; PSS 23 vs 312 MB, 27 vs 347 MB after every page (release, headless, vs 0.27.1)"
+    "measured": "first frame 132 vs 455 ms; PSS 23 vs 312 MB, 27 vs 347 MB after every page (release, headless, vs 0.27.1)",
+    "hostname": "fixed in 0.29.0-beta (ewe-settings#34): stdout and the exit status of hostnamectl, then /etc/hostname; a refused hostnamectl's error is never the name"
   },
   "games": {
     "status": "released 2026-12-13 in ewe 0.57.0-beta (+ ewe Settings 0.29.0-beta, ewe.sysmon 2.2.0); decision 96 (amends 53)",
@@ -1959,5 +1979,71 @@
     "default": "on for new installs only; apply.sh --upgrade records /var/lib/ewe-power/mode = off; enabled once (/var/lib/ewe-power/enabled-once)",
     "ewe_conf": "[system.power] limits = auto | off; unset = no opinion; never synced",
     "measured_owner": "ASUS Zenbook S 14 (Core Ultra 7 258V): firmware PL1 37 W / PL2 40 W in every profile; Windows DTT 12/17/24 W; base power 17 W"
+  },
+  "libewe_wave": {
+    "status": "released 2026-12-14; every app of RFC-014's list on libewe (decisions 93, 95, 99-103; ewe Sync and Komble without a decision); left on Tauri: the ewe-os installer (not in RFC-014's list); RFC-014 Phase 5 (drop the tokens.css copies) open",
+    "toolkit_per_app": {
+      "ewe-files-app": "libewe since ewe-apps 0.8.0-beta (decision 93)",
+      "ewe-sync": "libewe since 0.19.0-beta",
+      "komble": "libewe since 0.29.0-beta",
+      "ewe-settings": "libewe since 0.28.0-beta (decision 95)",
+      "ewe-safe-app": "libewe since Safe 0.6.0-beta (decision 99)",
+      "ewe-mobile": "libewe since 0.3.0-beta (decision 100)",
+      "ewe-viewer": "libewe since ewe-apps 0.9.0-beta (decision 101)",
+      "ewe-player": "libewe since ewe-apps 0.9.0-beta (decision 102)",
+      "ewe-mail-app": "libewe since 0.2.0-beta (decision 103)",
+      "ewe-os installer": "Tauri (not in RFC-014's list)"
+    },
+    "libewe_pins": {
+      "6fbf2a1": "ewe-apps 0.9.0-beta (libewe#13)",
+      "ddb04cb": "ewe-settings 0.29.1, ewe-sync 0.19.1, komble 0.29.1, ewe-safe 0.6.0, ewe-mobile 0.3.0, ewe-mail 0.2.0 (libewe#12)"
+    },
+    "one_data_device": "Hyprland 0.57.2 gives a drag and the selection only to a client's FIRST wl_data_device (DataDevice.cpp dataDeviceForClient), sends action before enter and ignores set_actions; since libewe#12 the transfer worker is the app's only data device and serves iced's text clipboard (patched clipboard_wayland in third_party/); a drop with no settled action takes what the source allows; a text paste times out after 2.5 s",
+    "app_rule": "every libewe app adds [patch.crates-io] clipboard_wayland = { git = libewe, rev } beside iced_tiny_skia (and softbuffer) at the same rev (it does not build without); an app with its own runtime calls ewe::transfer::serve_text_clipboard() first in main and transfer::attach/detach per window (libewe#13); never a second wl_data_device",
+    "journal_tags": "journalctl -t <app id> -p crit: ewe-files-app, ewe-viewer, ewe-player, ewe-settings, ewe-sync, komble, ewe-mobile, ewe-mail-app, ewe-safe (Safe's window; 0.5.x used ewe-safe-app), ewe-safe-unlock (Safe's prompts)",
+    "safe": {
+      "binary": "ewe-safe-app (window/, its own Cargo project)",
+      "app_ids": "ewe-safe (main window, bus org.ewe.ewe_safe) and ewe-safe-unlock (the prompts, 560x200 float)",
+      "prompts": "fail closed: exit 0 only for an explicit yes; --approve's Allow also prints allow and is armed after 500 ms; outside names cleaned (one line, no control or bidi characters, <= 64 chars); the prompts read only status",
+      "edit": "secrets loaded masked (one reveal each), an eye shows them",
+      "after_update": "systemctl --user daemon-reload && systemctl --user restart ewe-safe.socket",
+      "measured": "first frame 153 vs 569 ms; PSS 19.7 vs 207 MB; --unlock typed keys land in 182 vs 619 ms"
+    },
+    "viewer": {
+      "pdf": "poppler-glib by dlopen; print = the PDF through the print portal",
+      "html": "Blitz =0.3.0-beta.7 through one ewe-html engine (EPUB/FB2, DOCX, Markdown), the web refused",
+      "sheets": "calamine for xlsx/xlsm; ods, xls, CSV our own",
+      "regressions": "Kindle books (MOBI, AZW3, KF8) -> 'cannot show this' + Open with; 0.8.1's small settings (WebKit localStorage) start at defaults once; positions.json kept",
+      "measured": "first PDF page 248 vs 814 ms; PSS 36-70 vs 303-863 MB"
+    },
+    "player": {
+      "video": "GStreamer playbin3 -> waylandsink on a wl_subsurface below a transparent libewe window (VA-API, dmabufs); softbuffer patched (ARGB8888) from libewe",
+      "state": "$XDG_STATE_HOME/ewe-player/state.json (+ imported.json): 0.8.1's prefs and positions imported once, read-only",
+      "measured": "1080p60 H.264 4.8-5.6 % of a core / 80 MB vs 20-22 % / 325 MB"
+    },
+    "ewe_apps_depends": [
+      "wayland",
+      "libxkbcommon",
+      "fontconfig",
+      "glib2",
+      "poppler-glib",
+      "cairo",
+      "gstreamer",
+      "gst-plugins-base-libs",
+      "gst-plugins-base",
+      "gst-plugins-good",
+      "gst-plugins-bad-libs",
+      "gst-plugins-bad",
+      "gst-plugins-ugly",
+      "gst-libav",
+      "gst-plugin-va",
+      "sqlite",
+      "yt-dlp",
+      "ffmpegthumbnailer",
+      "libheif",
+      "libarchive",
+      "7zip"
+    ],
+    "flaky_test": "ewe-apps apps::tests::takes_archives_asks_eep_once_per_binary (a fake eep script with a 2 s limit) fails under load"
   }
 }

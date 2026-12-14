@@ -39,6 +39,32 @@ the code is [[libewe]].
 - Layer-shell surfaces stay in the shell (house rule 3); libewe makes
   windows only.
 
+## Where the move stands (2026-12-14)
+
+RFC-014 §1 names nine windowed apps. **All nine are on libewe** since ewe Mail 0.2.0-beta
+(2026-12-14, ewe-mail#2):
+
+| app | on libewe since | released | decision |
+|---|---|---|---|
+| ewe Files | ewe-apps 0.8.0-beta | 2026-12-06 | 93, [[ewe Files Is a libewe App — drawn in software]] |
+| ewe Sync | 0.19.0-beta | 2026-12-06 | — ([[ewe-sync]]) |
+| Komble | 0.29.0-beta | 2026-12-07 | — ([[Komble]]) |
+| ewe Settings | 0.28.0-beta | 2026-12-13 | 95, [[ewe Settings Is a libewe App — one writer, the shell's display file]] |
+| Safe's window | 0.6.0-beta | 2026-12-14 | 99, [[Safe's Window Is a libewe App — the prompts fail closed]] |
+| ewe Mobile | 0.3.0-beta | 2026-12-14 | 100, [[ewe Mobile Is a libewe App — a look grants nothing]] |
+| ewe Viewer | ewe-apps 0.9.0-beta | 2026-12-14 | 101, [[ewe Viewer Is a libewe App — poppler and Blitz]] |
+| ewe Player | ewe-apps 0.9.0-beta | 2026-12-14 | 102, [[ewe Player Is a libewe App — the video under the window]] |
+| ewe Mail | 0.2.0-beta | 2026-12-14 | 103, [[ewe Mail Is a libewe App — Blitz behind one gate]] |
+
+Every app keeps its last Tauri commit as the tag `tauri-final`. The web-content spikes chose
+**Blitz** (`=0.3.0-beta.7`) for HTML (Mail's bodies, the Viewer's books and Word files),
+**poppler-glib** for PDFs and **GStreamer → `waylandsink`** on a sub-surface for video.
+
+**What is left:** RFC-014 Phase 5, the clean-up "when no Tauri app is left" — drop the
+`tokens.css` copies and `check-tokens.sh`'s app half. One Tauri app is still in the workspace,
+outside RFC-014's list: **the ewe-os installer** (`ewe-os/installer/src-tauri`). It is not
+planned for a port yet. ewe Web is Firefox (RFC-013), not part of this.
+
 ## Why
 
 One web engine per app is the floor of our memory use (Komble 340 MB PSS
@@ -58,6 +84,11 @@ one look, live theming like the shell's, and a window in 0.2 s.
   patches in at libewe's rev until iced ships the fix.
 - winit 0.30 has no Wayland drag and drop or file clipboard; libewe's
   `transfer` does both itself (2026-12-06, for ewe Files).
+- Hyprland 0.57.2 gives a drag and the selection only to a client's
+  **first** `wl_data_device`. Since libewe#12 (`ddb04cb`, 2026-12-14) the
+  transfer worker is an app's only data device and serves iced's text
+  clipboard too, through a patched `clipboard_wayland` that every app
+  patches in at libewe's rev ([[Troubleshooting Knowledge]]).
 
 ## Licence and visibility (owner, 2026-12-05)
 

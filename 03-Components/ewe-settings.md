@@ -10,7 +10,10 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-settings` · [github.com/prj786/ewe-settings](https://github.com/prj786/ewe-settings) ·
 a native Rust app on [[libewe]] since **0.28.0-beta** (2026-12-13; before that Tauri v2 + Svelte 5 — the tag `tauri-final`;
-[[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · formerly `hypr-shell-settings` (the package
+[[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · **0.29.1-beta released 2026-12-14**
+(ewe-settings#36, merge `3252774`, release run 49222070866: libewe `ddb04cb` — drops and the
+clipboard on Hyprland, [[libewe]]) · 0.29.0-beta 2026-12-13 (the Gaming rows, quiet power limits,
+the hostname fix) · formerly `hypr-shell-settings` (the package
 `provides`/`replaces` the old name and ships a `hypr-settings` symlink)
 
 ## On libewe (0.28.0-beta, 2026-12-13)
@@ -36,8 +39,17 @@ parts catalogue, "How to add a page" and every known difference: `docs/SETTINGS-
   (`scripts/scenes.md`, `scripts/shots.sh`, `scripts/side.py`).
 - **Intended differences:** the Displays countdown holds the window; busy guards on connect and
   toggles; Keyboard and mouse goes live only with its overrides read; Custom accent is an
-  in-window hex field. **Open:** `hostname_get` shows a refused hostnamectl's error as the name
-  (kept for parity — the owner's call); `ewe-system` not adopted.
+  in-window hex field. `hostname_get` showed a refused hostnamectl's error as the name (kept for
+  parity in 0.28) — **fixed in 0.29.0-beta** (ewe-settings#34: stdout and the exit status, then
+  `/etc/hostname`). **Open:** `ewe-system` not adopted.
+
+## Drops and the clipboard on Hyprland (0.29.1-beta, 2026-12-14)
+
+Only the libewe pin moved: `ddb04cb` (libewe#12) in both libewe lines and `[patch.crates-io]
+iced_tiny_skia`, plus the new `[patch.crates-io] clipboard_wayland` at the same rev. libewe's
+transfer worker now serves iced's text clipboard, so the app has one `wl_data_device` — Hyprland
+gives drags and the selection only to a client's first one. 244 tests. (0.29.1, not 0.28.1:
+the hostname fix shipped in 0.29.0, and a 0.28.1 would sort below it in pacman.)
 
 ## Power → Gaming and Quiet power limits (0.29.0-beta, 2026-12-13)
 

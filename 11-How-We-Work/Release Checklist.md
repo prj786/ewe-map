@@ -38,12 +38,15 @@ publish is the last step of every wave.**
 - [ ] their own releases (GitHub releases; phase 20 installs from prebuilt
       binaries; the PKGBUILD is Komble's packaging path). `ewe-apps`
       (ewe Files · Player · Viewer, since 0.44) releases on a `v*` tag the
-      same way — `VERSION`, the workspace `Cargo.toml`, the root
-      `package.json`, Player's and Viewer's `package.json` and their
-      `tauri.conf.json` carry the version (ewe Files, a [[libewe]] app since
-      0.8, takes the workspace's and builds with cargo; libewe is pinned by
-      rev and no `.cargo/config.toml` patch may be left in) ([[ewe-apps]]);
-      the publish gate refuses a wave without an ewe-apps release.
+      same way — `VERSION` and the workspace `Cargo.toml` carry the version
+      (since 0.9 all three are [[libewe]] apps built with cargo; until 0.8.1
+      also the root `package.json`, Player's and Viewer's `package.json` and
+      `tauri.conf.json`) ([[ewe-apps]]); the publish gate refuses a wave
+      without an ewe-apps release.
+- [ ] **every libewe app** (since 2026-12-14 all of ewe's apps): libewe and
+      every `[patch.crates-io]` line (`iced_tiny_skia`, `clipboard_wayland`,
+      `softbuffer` where used) at **one rev**; no `.cargo/config.toml` patch
+      left in; drops checked in the nested Hyprland, not only in cage.
 - [ ] remember: ewe-settings' footer shows **ewe's** version, not its own —
       don't "fix" that.
 

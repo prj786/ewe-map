@@ -9,14 +9,13 @@ up: "[[Home]]"
 # ewe-safe — Safe, the password manager
 
 `~/Projects/ewe/ewe-safe` · [github.com/prj786/ewe-safe](https://github.com/prj786/ewe-safe) ·
-Rust workspace (keepass-rs, vendored with one fix) · [[RFC-008 — ewe Safe]] ·
-**0.3.0-beta released 2026-10-18** (0.2.0-beta and 0.1.0-beta on 2026-10-15), opt-in
-from `[ewe]` (`pacman -S ewe-safe`; the desktop plugin: [[Safe Plugin]]) —
-[[Roadmap — ewe-safe]].
-
-**Building: 0.4.0-beta — Safe is the SSH gate** (`docs/GATE.md`, RFC-008
-S21–S28): the agent answers every `ssh` through two lines on top of
-`~/.ssh/config`, Connect for GitHub/Azure/…, commit signing, an SSH page.
+Rust workspace (keepass-rs, vendored with one fix) · the window native on [[libewe]] since
+**0.6.0-beta** (2026-12-14; Tauri v2 + Svelte 5 before — the tag `tauri-final`) ·
+[[RFC-008 — ewe Safe]] · **0.6.0-beta released 2026-12-14** (the window on libewe, decision 99,
+below); 0.5.4-beta 2026-12-13 (a closed approve prompt is Deny); 0.4.0-beta 2026-11-01 (Safe is
+the SSH gate, `docs/GATE.md`); 0.3.0-beta 2026-10-18; 0.2.0-beta and 0.1.0-beta 2026-10-15 ·
+opt-in from `[ewe]` (`pacman -S ewe-safe`; the desktop plugin: [[Safe Plugin]]) — every
+version in [[Version Ledger]], the plan in [[Roadmap — ewe-safe]].
 
 One KDBX 4 file in a **place** you pick, held unlocked by a small daemon,
 filled into any app with `Super+P` through the [[Passwords Plugin]]
@@ -51,11 +50,41 @@ The contract is `ewe-safe/docs/PROTOCOL.md` (verbs, shapes, error codes,
 socket, events); the format and merge rules are `docs/FORMAT.md`; the
 places and sync engine are `docs/PLACES.md`.
 
-The window is `ewe-safe-app` (Tauri v2 + Svelte 5, single instance;
-`--unlock` = the compact unlock window, class `ewe-safe-unlock`, floated by
-`hyprland.lua`; `--show <id>`, `--new`, `--import`). `ewe-safe unlock --ask`
+The window is `ewe-safe-app` (a libewe app since 0.6.0-beta — below; Tauri v2 + Svelte 5
+before; single instance, app id `ewe-safe`; `--unlock`, `--confirm --reason`, `--approve` = the
+compact prompts, app id `ewe-safe-unlock`, floated by `hyprland.lua`, the exit code the answer;
+`--show <id>`, `--new`, `--import`, `--ssh`). `ewe-safe unlock --ask`
 opens it (the kitty prompt only when the window isn't installed). Import
 from 1Password: `.1pux`, CSV, or live through `op` (`docs/IMPORT.md`).
+
+## The window on libewe (0.6.0-beta, released 2026-12-14)
+
+[[Safe's Window Is a libewe App — the prompts fail closed]] (decision 99). ewe-safe#28 (merge
+`2062ebb`, tag `v0.6.0-beta`, release run 49233132777); the plan and every number:
+`docs/SAFE-LIBEWE.md`. The last commit with the Tauri window: `tauri-final` (`e42ed22`).
+
+- **Only the window moved:** `window/` is its own Cargo project (libewe at `ddb04cb`, own lock);
+  the daemon, the CLI, the store and the protocol are unchanged. It asks the daemon for
+  everything through `safe-client`, off the UI thread.
+- **Same contracts:** `/usr/bin/ewe-safe-app`, every flag, the app ids `ewe-safe` (window; bus
+  `org.ewe.ewe_safe`) and `ewe-safe-unlock` (prompts), the `[safe]` keys. Callers changed
+  nothing (the CLI's `unlock --ask`, the agent's `--approve`, the plugins, ewe Web, ewe Sync).
+- **Safer:** the prompts fail closed — exit 0 only for an explicit yes, `--approve`'s Allow also
+  prints `allow` and is armed after 500 ms, outside names cleaned; the prompts read only
+  `status`; secrets are zeroed `Secret`s that leave only through the daemon's `copy`; **Edit
+  shows a login's password and a card's number, code and PIN masked, with an eye**.
+- **The Emergency Kit** prints as a one-page PDF through the portal's Print.
+- **Measured** (vs 0.5.3, release, headless): first frame 153 vs 569 ms; PSS 19.7 vs 207 MB;
+  `--unlock` takes typed keys in 182 vs 619 ms. One process, no WebKit or GTK.
+- **Package:** depends `wayland libxkbcommon wl-clipboard` (no `webkit2gtk-4.1`, `gtk3`);
+  makedepends `rust cargo git`; the window is always built `--release` (`panic = "abort"`: a
+  panic never unwinds past a prompt's answer).
+- **After the update, once:** `systemctl --user daemon-reload && systemctl --user restart
+  ewe-safe.socket` (this locks the safe). A window's panic is in `journalctl -t ewe-safe -p crit`
+  (0.5.x: `-t ewe-safe-app`), a prompt's in `-t ewe-safe-unlock`.
+- **Open:** a throwaway-VM pass with the real daemon (the owner tests on their laptop instead);
+  the Emergency Kit on a real printer; libewe asks (a zeroizing secure field, print to PDF, an
+  app exit code in the runtime — `docs/SAFE-LIBEWE.md` → "libewe asks").
 
 ## New in 0.2.0-beta (released 2026-10-15)
 
@@ -114,4 +143,7 @@ through the agent.
 > safe, `~/.ssh` or a live browser profile. Passkeys and SSH keys keep
 > KeePassXC's formats (checked against its source; the passkey fixture is
 > KeePassXC-made, an SSH one is still to add); Safe never trusts an origin a
-> page sent; `ssh_confirm` is not a security boundary.
+> page sent; `ssh_confirm` is not a security boundary. A prompt's exit code is
+> its answer: every path but the explicit yes exits non-zero, and the agent also wants `allow`
+> on stdout (0.5.4). The window (libewe, 0.6) never puts a secret on the clipboard itself and
+> keeps secrets in `Secret`s only.
