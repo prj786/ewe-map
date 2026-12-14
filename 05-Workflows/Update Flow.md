@@ -32,7 +32,7 @@ sequenceDiagram
 
 | piece | role |
 |---|---|
-| `[ewe]` repo | rolling x86_64; `SigLevel = Optional TrustAll` (signing planned) |
+| `[ewe]` repo | rolling x86_64; signed since 2026-08-27, `SigLevel = Required DatabaseRequired` on new installs |
 | publish workflow | Monday cron + manual + `repository_dispatch` — rebuilds everything |
 | `pacman -Syu` | the whole update path for the DE and its deps |
 | `ewe-setup` | per-user deploy of whatever payload just landed |

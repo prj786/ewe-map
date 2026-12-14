@@ -19,7 +19,7 @@ plus every package, hosted as a GitHub release:
 
 ```ini
 [ewe]
-SigLevel = Optional TrustAll
+SigLevel = Required DatabaseRequired
 Server = https://github.com/prj786/ewe-repo/releases/download/x86_64
 ```
 
@@ -70,8 +70,10 @@ Two steps, deliberately split:
 
 ## Known state
 
-- Packages are currently **unsigned** (`SigLevel = Optional TrustAll`);
-  repo signing is planned before the standalone-distro release.
+- Packages and `ewe.db` are **signed** since 2026-08-27 (key
+  `639CA544…0763C1`); new installs require it (`Required DatabaseRequired`,
+  ewe phase 10 and the ISO since 2026-08-28) — [[Unsigned Repo — for now]]
+  is the history.
 - The ISO pins nothing — it preconfigures `[ewe]` so both the live session
   and installed systems roll forward with plain `pacman -Syu`.
 - The payload carries the **14 plugins** under `/usr/share/ewe/plugins/`
@@ -84,6 +86,8 @@ Two steps, deliberately split:
 - [[ewe-repo]] · [[ewe-os ISO]] · [[Update Flow]] · [[Install Flow]] ·
   [[System Architecture]]
 
-> **Build guard:** the repo stays `Optional TrustAll` until signing ships
-> (one wave: workflow + docs + install.sh + ISO); then flip the docs here.
+> **Build guard:** every package and the db must stay signed — new
+> installs refuse anything unsigned (`Required DatabaseRequired`); the
+> publish signs with the `EWE_SIGNING_KEY` secret, and a phase that adds
+> `[ewe]` trusts the key *before* its first `pacman -Sy`.
 > See [[Unsigned Repo — for now]] and [[Release Checklist]].

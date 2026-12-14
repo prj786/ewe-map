@@ -8,19 +8,20 @@ up: "[[Home]]"
 
 # Roadmap — distro & repo
 
-Current: ewe-os **0.14.0-beta** (2026-10-23, the ISO for ewe 0.35); ewe-repo rolling unsigned.
+Current: ewe-os **0.19.0-beta** (2026-12-14, the ISO for ewe 0.57.1 — every new install has ewe's ten apps, [[ewe-os ISO]]; 0.14.0-beta 2026-10-23 was the ISO for ewe 0.35); ewe-repo rolling, **signed** (since 2026-08-27).
 
 ## The one gate before standalone
 
-**Repo signing** — planned before the standalone-distro release (see
-[[Unsigned Repo — for now]]). The `ewe.gpg` key material already exists in
-`ewe/system/`; the work is wiring:
+**Repo signing** — **done 2026-08-27/28** (recorded 2026-12-14 from the
+repos; [[Unsigned Repo — for now]] is the history). What shipped:
 
-- [ ] ewe-repo `publish` workflow signs every package + `ewe.db`
-- [ ] `SigLevel = Required DatabaseOptional` (or equivalent) in the docs,
-      `install.sh`, and the ISO preconfiguration — all in one wave
-- [ ] key distribution story (keyring package or documented `pacman-key`)
-- [ ] vault update: flip [[Unsigned Repo — for now]] to shipped
+- [x] ewe-repo `publish` workflow signs every package + `ewe.db` (ewe-repo `ff9d4e2`)
+- [x] `SigLevel = Required DatabaseRequired` in `install.sh` (phase 10, ewe
+      `0b3950a`) and the ISO + both installers (ewe-os `c89bf7a`); ewe-repo's
+      README still shows `Optional TrustAll` (stale)
+- [x] key distribution: `pacman-key --add ewe.gpg` + `--lsign-key` (phase 10,
+      the ISO's keyring, `ewe-install` hands the key to the target)
+- [x] vault update: [[Unsigned Repo — for now]] flipped (2026-12-14)
 
 ## The ISO
 

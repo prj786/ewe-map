@@ -25,7 +25,7 @@ publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
 
 | repo | release | PR · merge · release run | what |
 |---|---|---|---|
-| ewe-os | `v0.19.0-beta` | #25 · `@@OS_MERGE@@` · ISO run @@ISO_RUN@@ | ten apps on every new install; the installer in ewe's look; 28 UI bugs; `webkit2gtk-4.1` and `gnome-keyring` in the image |
+| ewe-os | `v0.19.0-beta` | #25 · `@@OS_MERGE@@` · ISO run @@ISO_RUN@@ | the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, ewe Settings 0.29.2, ewe Sync 0.19.2 and Dock 1.7.2 (built after the `[ewe]` publish); ten apps on every new install; the installer in ewe's look; 28 UI bugs; `webkit2gtk-4.1` and `gnome-keyring` in the image |
 | ewe | `v0.57.1-beta` | #118 · `@@EWE_MERGE@@` | `conflicts`/`replaces` ewe-browser; the login sweep; ewe Web only in the shell |
 | ewe-repo | — | #13 | stops carrying ewe-browser; gate `replaces = ewe-browser` |
 | ewe-plugin-dock | 1.7.2 (`@@DOCK_TAG@@`) | #8 · `ad7d421` (vendored) | Downloads reads only ewe Web's record |
@@ -75,7 +75,13 @@ publish run @@PUBRUN@@; the ISO from the tag, run @@ISO_RUN@@):
   you type* switch and language list are read by nothing (the owner's call); ewe Web importing
   ewe Browser's bookmarks (easy, an HTML file) and history (needs ewe Web code); some text shows
   behind the dock in the live session (source unknown, the desktop's side); the owner's look at
-  the new installer.
+  the new installer; **the website's launcher picture** (`static/img/launcher.{jpg,webp}` on
+  the home page) still shows ewe Browser — a real-desktop capture for the owner (the VM's shot
+  is not good enough).
+- **Vault drift fixed on the way:** `[ewe]` has been **signed** since 2026-08-27 and new installs
+  require signatures since 2026-08-28 (ewe-repo `ff9d4e2`, ewe `0b3950a`, ewe-os `c89bf7a`); the
+  vault still called it unsigned (decision 10, [[Unsigned Repo — for now]]) — corrected. ewe-repo's
+  README still says unsigned.
 
 ## 2026-12-14 — the libewe wave: Safe, ewe Mobile, ewe Viewer, ewe Player and ewe Mail on libewe; drops on Hyprland — released
 
@@ -1454,7 +1460,7 @@ flowchart LR
         WEB["website — live"]
     end
     subgraph planned["planned"]
-        SIGN["repo signing<br/>(before standalone release)"]
+        SIGN["repo signing<br/>(done 2026-08-27, recorded 2026-12-14)"]
         MIRROR["Chromecast true mirroring<br/>(Google protocol, future)"]
         REST["sync restore polish<br/>(next release)"]
     end
@@ -1469,8 +1475,8 @@ flowchart LR
   been run against a live pacman.
 - **ewe-cast Chromecast** is seconds of latency via HLS — real-time only on
   Miracast today.
-- **ewe-repo packages are unsigned** (`SigLevel = Optional TrustAll`);
-  signing is planned.
+- ~~ewe-repo packages are unsigned~~ — **signed since 2026-08-27**;
+  new installs require signatures since 2026-08-28 (recorded 2026-12-14).
 - **ewe-sync cannot create Nextcloud accounts** — Nextcloud has no public
   registration API; it links out to provider signup pages.
 - **ewe-sync folder sync** rides `nextcloudcmd` (the Nextcloud client's

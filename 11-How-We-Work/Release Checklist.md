@@ -67,8 +67,9 @@ publish is the last step of every wave.**
       `repository_dispatch` type `publish`, Monday cron).
 - [ ] It rebuilds everything from the latest releases + AUR PKGBUILDs and
       recreates the x86_64 release (`ewe.db` + packages).
-- [ ] Until signing lands, keep `SigLevel = Optional TrustAll` documented
-      honestly (see [[Unsigned Repo — for now]]).
+- [ ] The publish signs every package and the db (`EWE_SIGNING_KEY`,
+      key `639CA544…0763C1`) — new installs require signatures since
+      2026-08-28 (see [[Unsigned Repo — for now]], now the history).
 
 ## 5. The ISO (ewe-os)
 

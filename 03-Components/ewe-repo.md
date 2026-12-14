@@ -18,11 +18,13 @@ this repo *is* the repository: `ewe.db` plus every package, rebuilt by the
 
 ```ini
 [ewe]
-SigLevel = Optional TrustAll
+SigLevel = Required DatabaseRequired
 Server = https://github.com/prj786/ewe-repo/releases/download/x86_64
 ```
 
-(`ewe`'s `install.sh` appends this to `/etc/pacman.conf` for you.)
+(`ewe`'s `install.sh` — phase 10 — trusts the signing key and appends this to
+`/etc/pacman.conf` for you; the ISO and both of its installers carry the same
+stanza and key.)
 
 ```sh
 sudo pacman -Syu        # updates the DE like any other package
@@ -95,8 +97,15 @@ and the old repo stays up.
 
 ## Known state
 
-- Packages are currently **unsigned** (`SigLevel = Optional TrustAll`);
-  repo signing is planned before the standalone-distro release.
+- **Signed since 2026-08-27** (ewe-repo `ff9d4e2`): the publish signs every
+  package and `ewe.db` with the key `639CA544…0763C1` (an Actions secret;
+  the public key ships as `ewe.gpg`). New installs require signatures:
+  ewe's phase 10 since 2026-08-28 (`0b3950a`: the key first, then
+  `SigLevel = Required DatabaseRequired`), the ISO and both its installers
+  since 2026-08-28 (ewe-os `c89bf7a`). A machine whose `pacman.conf`
+  already had an `[ewe]` stanza keeps it (phase 10 never rewrites it).
+  ewe-repo's own README still says "unsigned" — stale (recorded
+  2026-12-14, [[Unsigned Repo — for now]]).
 - `pkgbuilds/` holds the package recipes; the `aur-packages.txt` list names
   the AUR packages that get prebuilt so users never build them
   (`mpv-uosc-git` left it 2026-11-19; `gnome-network-displays` stays, for

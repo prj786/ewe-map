@@ -23,7 +23,7 @@ read the note first — these were settled deliberately, most with RFCs.
 | 7 | Shell stays one process; big UIs are separate Tauri apps | shipped | [[Process Split — Shell vs Apps]] |
 | 8 | Plugins run unsandboxed in the shell; honesty over pretense | shipped | [[Plugins Unsandboxed]] |
 | 9 | Komble: no partial upgrades, PKGBUILD-first AUR, one polkit path | shipped (early) | [[Komble — Arch Forced Decisions]] |
-| 10 | ewe-repo unsigned for now, `Optional TrustAll` | temporary | [[Unsigned Repo — for now]] |
+| 10 | ewe-repo unsigned for now, `Optional TrustAll` | **ended 2026-08-27/28**: `[ewe]` signed (ewe-repo `ff9d4e2`), new installs require signatures (ewe `0b3950a`, ewe-os `c89bf7a`) — recorded 2026-12-14 | [[Unsigned Repo — for now]] |
 | 11 | Everything rejected or parked | — | [[Parked and Rejected Ideas]] |
 | 12 | The terminal shell is zsh with plugins, started by kitty; the LOGIN shell stays bash | built 2026-09-21 | [[Terminal Shell — zsh in kitty, bash at login]] |
 | 13 | One brand mark: the line-art logo everywhere, two weights; app launcher icons stay per-app | built 2026-09-21 | [[One Mark — the line-art logo]] |

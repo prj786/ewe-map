@@ -11,7 +11,8 @@ up: "[[Decision Index]]"
 **Decided 2026-12-14** (owner: "update installer, it had some UI bugs. i want ewe browser to be
 deleted and replace it ewe web. every app we ported from tauri to libewe should be preinstalled
 on newly installed hardware. a vm for demo.", then "Release everything"). **Released
-2026-12-14**: ewe-os **0.19.0-beta** (ewe-os#25, merge `@@OS_MERGE@@`, ISO run @@ISO_RUN@@),
+2026-12-14**: ewe-os **0.19.0-beta** (ewe-os#25, merge `@@OS_MERGE@@`, ISO run @@ISO_RUN@@ — built after
+the `[ewe]` publish, so the image carries ewe 0.57.1 and the apps below),
 ewe **0.57.1-beta** (ewe#118, merge `@@EWE_MERGE@@`), ewe-repo#13, ewe.dock **1.7.2**
 (ewe-plugin-dock#8, tag `@@DOCK_TAG@@`), Komble **0.29.2-beta** (komble-arch#32, run
 @@KOMBLE_RUN@@), ewe-apps **0.9.1-beta** (ewe-apps#16, run @@APPS_RUN@@), ewe Settings
