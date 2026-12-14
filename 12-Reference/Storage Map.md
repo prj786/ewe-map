@@ -170,7 +170,7 @@ flowchart TB
   (`ewe-conf` domain `companion`, applies nothing); API keys (P4) go in the
   keyring, never the file.
 
-## Games and quiet laptop power (0.57, released 2026-12-13)
+## Games and quiet laptop power (0.57, released 2026-12-14)
 
 | Path | What |
 |---|---|

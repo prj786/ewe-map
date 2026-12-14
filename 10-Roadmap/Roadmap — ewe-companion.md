@@ -21,8 +21,8 @@ found twelve problems, each fixed with a regression test. `feat/advisor-terminal
 ewe-companion (`docs/ASSISTANT.md` rules 13–14, `docs/PROTOCOL.md`; core 166, daemon 94,
 `tests/assistant.sh` 116, `tests/advisor.sh` 72, CI installs bubblewrap) and
 ewe-plugin-companion **0.9.0** (the What you can do and Commands sections, the watched
-`term`, IPC `advice`): ewe-companion#@@COMPANION_PR@@ (`v0.5.0-beta`),
-ewe-plugin-companion#@@ISLAND_PR@@ vendored in **ewe 0.57.0-beta**. `companion.db`
+`term`, IPC `advice`): ewe-companion#12 (`v0.5.0-beta`),
+ewe-plugin-companion#11 vendored in **ewe 0.57.0-beta**. `companion.db`
 migration `005_advisor`. Open: the owner's real look after `pacman -Syu` (the first
 look comes two minutes after login with 0.57), a real `sudo pacman -Syu` in a watched
 terminal.
