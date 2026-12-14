@@ -840,7 +840,8 @@
       "ewe-plugin verbs restart ewe.service unless --no-restart",
       "ewe-plugin install/enable run hyprctl reload and set/place poke plugins reload against the CURRENT HYPRLAND_INSTANCE_SIGNATURE/WAYLAND_DISPLAY even with --no-restart - unset both from a harness",
       "qs matches plugins reload by config path: in the nested harness use driver.sh ipc plugins reload",
-      "qs ipc call to a target the shell lacks prints 'Target not found.' and EXITS 0 - make every verb return a word and check the word (ewe-portal does; ewe-share-picker does not)"
+      "qs ipc call to a target the shell lacks prints 'Target not found.' and EXITS 0 - make every verb return a word and check the word (ewe-portal does; ewe-share-picker does not)",
+      "ewe.dock:minimize pairs with the compositor Lua global ewe_minimize_claim(address): hyprland.lua's Super+Z moves the window itself after 120 ms unless the dock claimed it (Dock 1.8.0 takes the picture first; Hyprland 0.57 captures nothing on a hidden special workspace)"
     ],
     "addon_targets": {
       "ewe.cast": [
@@ -881,7 +882,8 @@
       "power"
     ],
     "global_shortcuts": [
-      "ewe:overview"
+      "ewe:overview",
+      "ewe.dock:minimize"
     ]
   },
   "ewe_conf_domains": [
