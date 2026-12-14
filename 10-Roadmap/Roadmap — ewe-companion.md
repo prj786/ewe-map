@@ -8,6 +8,13 @@ up: "[[Home]]"
 
 # Roadmap — ewe-companion
 
+> **Open since ewe 0.57.1 (2026-12-14):** the Electron ewe Browser is retired
+> ([[Every New Install Has ewe's Apps — ewe Browser retired]]), but Shaun still
+> drives it — the daemon's `browser.rs`, the knowledge pack and the
+> `ewe.companion` plugin's description and `browser {bin, args}` (`Service.qml`
+> refuses anything but `ewe-browser`). Its browser powers need ewe Web (which has
+> no verb CLI) or go.
+
 **0.5.0-beta released 2026-12-13: Shaun's setup ideas and terminal** (decision 98,
 [[Shaun's Setup Ideas and Terminal — reads in a sandbox, the rest a card]]):
 **What you can do** — 14 local rules, no AI needed, after an install, after every ewe

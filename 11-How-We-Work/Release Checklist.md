@@ -62,7 +62,8 @@ publish is the last step of every wave.**
 ## 4. ewe-repo publish
 
 - [ ] Run the `publish` workflow after any ewe / komble-arch /
-      ewe-settings / ewe-sync / ewe-browser / ewe-apps release (triggers: manual `workflow_dispatch`,
+      ewe-settings / ewe-sync / ewe-web / ewe-apps / ewe-mail / ewe-safe / ewe-mobile release
+      (ewe-browser until it was retired in 0.57.1) (triggers: manual `workflow_dispatch`,
       `repository_dispatch` type `publish`, Monday cron).
 - [ ] It rebuilds everything from the latest releases + AUR PKGBUILDs and
       recreates the x86_64 release (`ewe.db` + packages).

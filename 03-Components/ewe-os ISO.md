@@ -9,7 +9,7 @@ up: "[[Home]]"
 # ewe-os — the Distro / ISO
 
 `~/Projects/ewe/ewe-os` · [github.com/prj786/ewe-os](https://github.com/prj786/ewe-os) ·
-**0.17.0-beta** released 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
+**0.19.0-beta** released 2026-12-14 (the ISO for ewe 0.57: every new install has ewe's ten apps, ewe Web is the only browser, the installer wears ewe's design system and 28 UI bugs are fixed — ewe-os#25, merge `@@OS_MERGE@@`, ISO run @@ISO_RUN@@, [[Every New Install Has ewe's Apps — ewe Browser retired]]); before it **0.18.0-beta** 2026-11-27 (the ISO for ewe 0.50.2: the live overlay cannot fill, ewe's own login screen, ewe Mobile on the Apps screen, `vm.sh up --video` — ewe-os#24) and **0.17.0-beta** 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
 
 The distro layer: the **archiso profile** that builds the live/install ISO.
 The DE, apps and packaging live in their own repos — this one turns them
@@ -61,6 +61,16 @@ flowchart TB
   `archinstall`, the VM guest tools, `brltty` and `espeakup` stay. Measured
   package sum **7.5 → 5.4 GB installed, 2.48 → 1.90 GB compressed, the ISO
   3.2 → 2.6 GB (measured: 2,591,948,800 bytes)**.
+- **Every ewe app on every new install** (0.19.0-beta, decision 104):
+  `ewe-install`'s layer installs **`EWE_PACKAGES=(ewe ewe-safe ewe-mobile)`**
+  in one pacman run, with `pipewire-jack noto-fonts gnome-keyring fuse2`
+  named beside them (an unnamed virtual goes to pacman's first offer: `jack`
+  → jack2, `ttf-font` → gnu-free-fonts, `org.freedesktop.secrets` →
+  chipass). The other eight apps are `ewe`'s dependencies; `ewe` does not
+  depend on ewe-safe or ewe-mobile, so only new installs get them. ewe
+  Browser is in no image. `packages.x86_64` names **`webkit2gtk-4.1`** (the
+  installer is the last Tauri app; nothing in ewe's tree pulls WebKitGTK
+  since the libewe wave) and **`gnome-keyring`**.
 - **Password sign-in in the installer** (0.16.0-beta): the *Your ewe
   account* step asks *Your Nextcloud · Username or email · Password* and
   runs `ewe-cloud login <server> --user <name> --password-stdin` (the
@@ -139,17 +149,84 @@ run release-iso.yml --ref <branch> -f test=true` keeps the ISO as the
 `ewe-test-iso` artifact and touches no release (a dispatch without it still
 attaches to the newest release).
 
+**The installer looks like ewe** (0.19.0-beta, ewe-os#25). It wore the
+retired blue accent, Tailwind's cold greys, Ubuntu and no logo; it now
+carries `ewe/design`'s `tokens.css` and `components.css` verbatim
+(`installer/scripts/sync-design.sh [--check]`) — Ewe Dark, the ewellow
+accent, Geist, the ewe mark in the rail — in ewe Settings' shape. 28 bugs
+from walking every screen (the 0.18 ISO in QEMU at 1920×1080 and 1280×800,
+the dev mock at 900×640 and others) and the QEMU pass:
+- the install button is the **footer's** (*Erase /dev/… and install ewe*,
+  always in sight; it sat below the fold at 900×640); Next stays in one
+  place and every step opens at its top;
+- the rail keeps its checks after Back and **jumps** to any step reached
+  before (not past one that no longer holds); a **Quit** button (the
+  window has no title bar);
+- *Your login* refuses what the helper refuses (a username starting with a
+  digit, "2pac"; a computer name with capitals or spaces, "My PC"; names the
+  system uses) **before the disk is erased**, asks the **password twice**,
+  and keeps a typed username across Back (and when the optional name is
+  empty);
+- the Install screen shows a **progress bar** with the step in words and
+  "n of N" instead of raw verbs and JSON lines; a network lost before
+  anything was written says *No internet connection* / *Nothing was
+  erased*, not "Install failed";
+- each time zone once (no tzdata aliases); the disk the live system booted
+  from is never offered (`findmnt /run/archiso/bootmnt`); disks read
+  "Virtual disk … 40 GB"; the installer's window has its own icon in the
+  dock; plugin descriptions and app names are whole; the language list fills
+  the window;
+- the Apps screen names ewe's ten apps in one line (no *From ewe* tiles);
+  the Summary's *ewe's apps* row repeats it.
+Checks: `installer/tests/ui-test.mjs` (Your login's checks, a disk's words,
+the step names, new), `firstparty-test.mjs` (all ten apps, none twice, no
+ewe Browser; against the `ewe` `.PKGINFO`), `helper-test.sh` (guards
+`webkit2gtk-4.1` in the list); the dev mock answers every screen
+(`npm run dev`, `?mock&step=<key>`).
+
 **The live session** is the one non-opt-in place: a fresh 0.25 account has
 no dock, and the stick pins *Install ewe* in the dock — so
 `ewe-live-deploy` installs `ewe.dock` for the live user only (the installer
 also autostarts and is first in the launcher). Installed systems get
 nothing they did not pick.
 
+## Testing and recording
+
+- **`scripts/vm.sh`** — the throwaway QEMU/KVM VM: its work folder off
+  tmpfs, fresh UEFI variables per ISO boot, `save` / `restore`, `ga` (the
+  guest agent), `shot`. `docs/TESTING.md` has the per-release checklists
+  (0.19: every screen, then `pacman -Q` of the ten apps on the installed
+  disk, no `ewe-browser`, no `chipass`, no `gnu-free-fonts`,
+  `xdg-settings get default-web-browser` = `ewe-web.desktop`); a test ISO
+  comes from `gh workflow run release-iso.yml --ref <branch> -f test=true`
+  (the `ewe-test-iso` artifact).
+- **`vm.sh up --video`** (0.18) — QEMU's GTK window with guest GL
+  (`virtio-vga-gl`), for recording; `docs/RECORDING.md`. First run
+  2026-12-14 (`reboot-disk --video` of a disk installed headless under
+  `virtio-vga`): virgl on, 1920×1080 once a window rule holds QEMU's window
+  at that size. **`vm.sh shot` answers "no surface" under `--video`** (QMP
+  cannot read a GL scanout) — check the guest with `vm.sh ga`; install
+  headless, then `--video` only for the take.
+- **The owner's demo VM** (2026-12-14, the owner's own, outside the repo):
+  `~/vm/ewe-demo/start.sh` — a disk installed from a 0.19 test ISO with seven
+  plugins, saved as `demo` after the first sign-in.
+
 ## Docs in-repo
 
 - `docs/INSTALL.md` — the install guide
+- `docs/TESTING.md` — how to test a build, per-release checklists
+- `docs/RECORDING.md` — the capture VM
 - `docs/TROUBLESHOOTING.md` — problems
 
 ## Related
 
-- [[Install Flow]] · [[ewe-repo]] · [[ewe Desktop]] · [[Website]]
+- [[Install Flow]] · [[ewe-repo]] · [[ewe Desktop]] · [[Website]] ·
+  [[Every New Install Has ewe's Apps — ewe Browser retired]]
+
+> **Build guard:** name every virtual a package of the image or the layer
+> needs (`jack`, `ttf-font`, `org.freedesktop.secrets`) by its provider —
+> pipewire-jack, noto-fonts, gnome-keyring — or pacman takes its first offer
+> (jack2, gnu-free-fonts, chipass); keep `webkit2gtk-4.1` in
+> `packages.x86_64` while the installer is a Tauri app; the ten-app list
+> lives in `ewe-install`'s `EWE_PACKAGES` and the Apps screen's line must
+> match it (`firstparty-test.mjs`).

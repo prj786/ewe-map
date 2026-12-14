@@ -75,9 +75,11 @@ in `ewe/bin` either: one JSON object, exit 0, 43 tools since 0.4.0-beta
 `commands`, …; 0.4.0-beta added `site`, `search --site`, `workspaces`,
 `workspace activate|next|prev|create|rename|remove`, `back`, `forward`,
 `download open|show`, `open --workspace`), replies with outside text marked
-`untrusted`. 0.1.0-beta has none — a verb opens as a page. Shaun calls it,
-and ewe's 4-finger swipe runs `workspace next|prev`
-([[Contracts and Public API]]).
+`untrusted`. 0.1.0-beta has none — a verb opens as a page. **Retired with
+ewe Browser in ewe 0.57.1** (decision 104): ewe's 4-finger swipe ran
+`workspace next|prev` until 0.54; Shaun and ewe Mobile's *Watch on phone*
+(`ewe-browser tabs`) still call it and are broken (open)
+([[Contracts and Public API]]). ewe Web has no verb CLI ([[ewe-web]]).
 
 Not in `ewe/bin` but equally a contract: **`komble --updates | --settings |
 --search[=q] | --addons | --plugins`** (the shell's `Shell.openStore(page)`

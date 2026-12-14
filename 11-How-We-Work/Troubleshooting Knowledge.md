@@ -2447,6 +2447,54 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   writes a fake `eep` script and runs it at once with a 2 s limit; under load it times out.
   Rerun; harden it (a longer limit, or wait for the script).
 
+## ewe's apps on every install, ewe Browser retired (2026-12-14, ewe-os 0.19, ewe 0.57.1)
+
+- **The live ISO shows an empty desktop: no installer window** (the first 0.19 test ISO, CI run
+  49262592863). *Why:* `ewe-installer` is a Tauri app and links WebKitGTK 4.1; it used to arrive
+  as a dependency of ewe's own Tauri apps, and since the libewe wave none of them pulls it —
+  the installer died at start ("cannot open libwebkit2gtk-4.1.so.0", on tty3). *Fix:*
+  `webkit2gtk-4.1` named in `iso/packages.x86_64`; `installer/tests/helper-test.sh` guards it.
+  The terminal installer (`ewe-install` on tty3) works on such an image. *Lesson:* when an app
+  leaves a toolkit, check what else silently relied on its dependencies. [[ewe-os ISO]]
+- **chipass on a new install** — "There are 5 providers available for org.freedesktop.secrets"
+  in the install log and an app called chipass (a whole second password manager) beside the
+  gnome-keyring ewe uses (ISO ≤ 0.18 and their live sessions). *Why:* qtkeychain (Nextcloud's
+  client) wants any `org.freedesktop.secrets`; unclaimed, pacman took its first offer. *Fix:*
+  `gnome-keyring` named in the layer's pacman run (`ewe-install`) and in `packages.x86_64`. On an
+  old install: `sudo pacman -Rs chipass` (gnome-keyring stays; ewe depends on it).
+- **gnu-free-fonts on a new install** — "There are 11 providers available for ttf-font" (ISO ≤
+  0.18): ewe Web asks for any `ttf-font`. `noto-fonts` (an ewe dependency anyway) is named in the
+  same run now; `sudo pacman -Rs gnu-free-fonts` cleans an old one. *Rule for both:* **name every
+  virtual's provider** in an install's pacman run (`jack` → pipewire-jack too).
+- **ewe Safe or ewe Mobile is missing** — a computer installed from ISO 0.18 or older got them
+  only when picked (ewe Mobile on the Apps screen, ewe Safe with its plugin), and an upgrade
+  never adds them (`ewe` does not depend on them, on purpose — decision 104). `sudo pacman -S
+  ewe-safe ewe-mobile`.
+- **"Replace ewe-browser with ewe/ewe?"** on `pacman -Syu` (ewe 0.57.1) — expected, answer yes
+  (the default): ewe Browser is retired. Its bookmarks, history and settings stay in
+  `~/.config/ewe-browser/` and on the account under `ewe/browser/`; ewe Web imports none of it
+  yet. **Folders opened nothing** on a machine where ewe Browser's *Use ewe browser for folders*
+  was on (`ewe-browser-folders.desktop` the folder default, its program gone) — the next login's
+  `start-hyprland.sh` removes the entry and gives folders back to ewe Files, links to ewe Web.
+- **ewe Mobile's *Watch on phone* does nothing for a browser video** (since ewe 0.57.1, open):
+  `watch.rs` asks `ewe-browser tabs` for the page's address; ewe Web has no such verb.
+- **`vm.sh shot` says "no surface" under `--video`** (ewe-os `scripts/vm.sh`): QMP's screendump
+  cannot read a GL scanout (virgl). Check the guest with `vm.sh ga`; install headless, then boot
+  the disk with `--video` only for the take. Without a window rule QEMU's window tiled to 784×872
+  and the guest took that mode — hold the window at 1920×1080 (`docs/RECORDING.md`).
+- **A local `file://` pacman repo rewritten within the same second gives "there is nothing to
+  do"** (the *Replace ewe-browser?* test in a podman container). *Why:* `pacman -Sy` fetches a
+  repo's db only if it is newer than the copy it has, and the comparison is by modification time
+  to the second; a db rebuilt in the same second as the last sync counts as unchanged, so the
+  new package is never seen. *Fix:* `pacman -Syy` (force the refresh), or let a second pass (or
+  `touch` the db a second later) before syncing. A test that "proves nothing changes" may be
+  proving only this. [[ewe-repo]]
+- **An installer from ISO ≤ 0.18 stopped after the disk was erased** with "invalid username" /
+  "invalid hostname": "2pac" or "My PC" passed *Your login* and failed the helper's own check.
+  0.19 refuses them on the screen; on an old stick use lowercase letters and digits, a letter
+  first, then *Retry*. The same old images list alias time zones twice (Asia/Ulan_Bator beside
+  Asia/Ulaanbaatar) — either works.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

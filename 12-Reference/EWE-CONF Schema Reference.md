@@ -46,7 +46,7 @@ schema = 1
                                  #   ([[Game Mode — one, owned by the desktop]], [[Games Behave Like Games]]); ewe-game reads ewe.conf on every call
   level = "auto"                 # auto (0.57 default: balanced on a laptop, ultra otherwise) | balanced | ultra
   auto = true                    # game mode while a Steam game / gamescope / a GameMode client runs
-  close_apps = true              # Ultra closes ewe Sync's service + ewe Browser's background process, reopens them
+  close_apps = true              # Ultra closes ewe Sync's service, reopens it (0.57.1; ewe Browser's background process too until then)
   display = "auto"               # 0.57: where games open — auto (the largest lit external, else the built-in panel) | a connector (DP-1);
                                  #   LOCAL_ONLY: a connector name never syncs
   fullscreen = true              # 0.57: a game opens fullscreen, once; one you take out of fullscreen stays windowed
@@ -58,7 +58,7 @@ schema = 1
   engines = ["pinyin", "mozc"]   # fcitx5 input method names, in order (`ewe-ime catalog`); written as one table by ewe-ime
                                  #   its own table: [desktop.input] is written whole; a machine without fcitx5 ignores it
 
-[desktop.language]               # 0.46 (built), domain `language` — applies nothing; ewe Browser watches the file
+[desktop.language]               # 0.46 (built), domain `language` — applies nothing; the retired ewe Browser watched the file — nothing reads spellcheck/check_spelling since 0.57.1 (open)
   spellcheck = ["en_US", "ka_GE"] # hunspell names (≤ 16; ^[a-z]{2,3}(_[A-Z]{2})?(-[A-Za-z0-9]{2,12})?$); unset = the display language's + en_US
   check_spelling = true          # bool; `ewe-conf get` answers true when unset (GET_DEFAULTS)
                                  # NEVER here: LANG and LC_* (display language, Formats) — the machine's locale, localectl

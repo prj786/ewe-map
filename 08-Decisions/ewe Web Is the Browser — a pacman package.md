@@ -8,6 +8,14 @@ up: "[[Decision Index]]"
 
 # ewe Web Is the Browser — a pacman package
 
+> **Since ewe 0.57.1-beta (2026-12-14) ewe Web is the only browser**
+> ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision 104):
+> `ewe` `conflicts` with and `replaces` the Electron `ewe-browser`, so
+> `pacman -Syu` removes it, and `[ewe]` no longer carries it. "ewe-browser stays
+> in `[ewe]`" below no longer holds. The person's ewe Browser data stays
+> (`~/.config/ewe-browser`, `ewe/browser/` on the account); ewe Web imports none
+> of it yet.
+
 **Decided 2026-12-04** (owner: "now i want you to update ewe web. so
 basically ewe web becomes main default browser for ewe, so we need sharing
 feature in here too … also it needs a bit refactor. i want split view with

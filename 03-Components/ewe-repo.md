@@ -41,10 +41,18 @@ flowchart LR
     DEPS --> K["Komble"]
     DEPS --> S["ewe-settings"]
     DEPS --> SY["ewe-sync"]
-    DEPS --> BR["ewe-browser"]
+    DEPS --> BR["ewe-web (0.54)<br/>ewe Web, the browser"]
+    DEPS --> MAIL["ewe-mail (0.51)"]
     DEPS --> APPS["ewe-apps (0.44)<br/>ewe Files · Player · Viewer"]
     DEPS --> AUR["prebuilt AUR packages<br/>(aur-packages.txt)"]
 ```
+
+`ewe-safe` and `ewe-mobile` are **not** dependencies: they are separate
+packages in `[ewe]` that the ISO's installers add in the same pacman run
+(ISO 0.19, decision 104), so only new installs get them. Since 0.57.1 the
+`ewe` package also `conflicts` with and `replaces` **`ewe-browser`** (and
+`strongswan`), so `pacman -Syu` removes the retired Electron browser
+([[Every New Install Has ewe's Apps — ewe Browser retired]]).
 
 Since 0.44 ([[The Package Diet]]) `ewe-cast`, `gnome-network-displays`,
 `kdeconnect`, `qt5-wayland`, `base-devel`, the old GTK apps and `mpv-uosc-git`
@@ -60,8 +68,9 @@ PKGBUILDs and recreates the x86_64 release. Triggers:
 - a `repository_dispatch` of type `publish`
 - the **Monday cron**
 
-Run it after any ewe / komble-arch / ewe-settings / ewe-sync / ewe-browser /
-ewe-apps release. Since 2026-11-19 (ewe-repo#6) it downloads the newest
+Run it after any ewe / komble-arch / ewe-settings / ewe-sync / ewe-web /
+ewe-apps / ewe-mail / ewe-safe / ewe-mobile release (ewe-browser until
+0.57.1: ewe-repo#13 stopped carrying it). Since 2026-11-19 (ewe-repo#6) it downloads the newest
 `prj786/ewe-apps` release too (`gh release download … --pattern
 '*.pkg.tar.zst'`; a missing release is a warning the gate then turns into a
 refusal).
@@ -70,6 +79,19 @@ refusal).
 freshly built database and refuses the publish when the tree contains
 `jack2`, `tesseract-data-afr`, `papirus-icon-theme`, `iwd` or — since
 2026-11-19 — **`nvidia-utils`** (the `vulkan-driver` pull, [[The Package Diet]]).
+
+**The ewe-browser gate** (ewe-repo#13, 2026-12-14): the ewe contents gate
+also wants **`replaces = ewe-browser`** in the `ewe` package's `.PKGINFO`.
+A db without ewe-browser beside an `ewe` that does not replace it would
+leave every machine that has it with an orphan that never updates; until
+ewe's newest release replaces it, the publish refuses (the Monday cron too)
+and the old repo stays up.
+
+> **Build guard:** a db without ewe-browser needs an `ewe` that `replaces`
+> it (the publish gate); testing an upgrade against a local `file://` repo,
+> rebuild the db at least a second after the last `pacman -Sy` or use
+> `pacman -Syy` — pacman compares the db's time to the second and otherwise
+> answers "there is nothing to do" ([[Troubleshooting Knowledge]]).
 
 ## Known state
 

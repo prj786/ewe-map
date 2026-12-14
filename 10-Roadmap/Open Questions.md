@@ -27,7 +27,8 @@ decision note (or [[Parked and Rejected Ideas]]) and delete it here.
   (ewe-browser's `docs/PLAN.md`): a **Browser** row in ewe-sync that reads
   `~/.config/ewe-browser/sync/status.json`, plus an `ewe-browser sync` verb
   (answers the status JSON); then the browser's *Sync now* goes and its
-  Sync section says "Managed in ewe Sync". Wanted?
+  Sync section says "Managed in ewe Sync". Wanted? — **moot since ewe 0.57.1**: ewe Browser
+  is retired; the question is now ewe Web's account sync (below).
 - **"find" now means files in the companion** (P2.9): "find my resume"
   searches `$HOME` by name; "search", "google" and "look up" mean the web.
   Is that the split the owner expects?
@@ -122,7 +123,28 @@ What is still open:
 - **ewe Browser's dictionaries from Google** (2026-11-21) — Chromium fetches a
   `.bdic` from Google's dictionary server the first time a spelling language is
   used. Keep (as Chrome does), ship `.bdic` files in `[ewe]`, or point
-  `setSpellCheckerDictionaryDownloadURL` elsewhere? ([[Spell Checking — hunspell and Chromium]])
+  `setSpellCheckerDictionaryDownloadURL` elsewhere? ([[Spell Checking — hunspell and Chromium]]) —
+  **moot since ewe 0.57.1** (ewe Browser retired; ewe Web uses `/usr/share/hunspell`).
+
+## After ewe Browser (2026-12-14, decision 104)
+
+- **ewe Settings' spelling switch** — *Check spelling as you type* and the
+  language list write `[desktop.language] check_spelling` / `spellcheck`,
+  which nothing reads since the Electron browser left; ewe Web checks with
+  every installed hunspell dictionary. (a) ewe Web follows the keys (the
+  sidecar maps them to `layout.spellcheckDefault` / `spellchecker.dictionary`)
+  and the row says "In ewe Web, …"; or (b) the switch goes and the group
+  becomes "the dictionaries on this computer". The owner's call
+  (ewe-settings#37).
+- **ewe Browser's data in ewe Web** — bookmarks, history, settings and tabs
+  stay in `~/.config/ewe-browser/` and on the account (`ewe/browser/`).
+  Import bookmarks (easy, an HTML file) and history (needs ewe Web code)? And
+  does ewe Web get account sync of its own (rule 6: following the account,
+  no button)?
+- **The callers left** — ewe Mobile's *Watch on phone* (`ewe-browser tabs`)
+  needs an ewe Web source for the page's address; Shaun's `browser.rs`, its
+  knowledge pack and the `ewe.companion` description; `sync.browser` in
+  libewe's ewe-conf schema (drop, or keep for ewe Web's sync).
 
 ## Distro
 

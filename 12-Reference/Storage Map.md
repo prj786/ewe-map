@@ -127,7 +127,8 @@ flowchart TB
   carrier is one item in gnome-keyring's `login` keyring ("Safe — unlock key
   for this computer", `application=ewe-safe`). Cards and addresses live in
   the KDBX file like every item.
-- **ewe browser** keeps its profile in `~/.config/ewe-browser/` (not
+- **ewe browser** (retired in ewe 0.57.1 — the profile stays, nothing reads it but a
+  future import; the dock stopped reading its `downloads.json` in 1.7.2) keeps its profile in `~/.config/ewe-browser/` (not
   `ewe.conf`). Its `downloads.json` (`{version: 1, entries: [{id, url,
   filename, path, mime, received, total, speed, status, started, ended}]}`,
   newest first, ms, ≤ 200, atomic writes ≤ 1/s) is **read by the dock**

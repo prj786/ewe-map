@@ -42,8 +42,12 @@ it.
 
 ## Getting it
 
-An **opt-in package in `[ewe]`**, like [[ewe-safe]] (decision 82, 2026-11-27):
-nothing installs it until you ask.
+**On every new install since ISO 0.19.0-beta** (2026-12-14, decision 104 —
+[[Every New Install Has ewe's Apps — ewe Browser retired]]): both installers
+put `ewe-mobile` (and `ewe-safe`) in the same pacman run as `ewe`. It is still
+its own package in `[ewe]` and **not** a dependency of `ewe` (decision 82,
+2026-11-27, made it public and opt-in), so a machine installed before 0.19
+gets it only when asked:
 
 ```
 sudo pacman -S ewe-mobile       # brings kdeconnect and sshfs
@@ -55,9 +59,9 @@ there is none). It `conflicts=('eep<0.4.1beta')`, so update eep first
 (`sudo pacman -Syu`). `android-tools` and `scrcpy` are optional (Screen and
 Apps; Komble offers them). The Phone plugin (bar glyph, Quick settings page,
 dock button) is a separate install: Komble → Plugins → Phone. How a phone is
-paired: [[Pairing a Phone]]. The next ISO (0.18.0-beta) offers ewe Mobile,
-unchecked, in a "From ewe" group on its Apps screen (ewe Safe is not offered
-there: the Plugins screen's ewe Safe plugin already brings the app).
+paired: [[Pairing a Phone]]. ISO 0.18.0-beta offered ewe Mobile, unchecked,
+in a "From ewe" group on its Apps screen; 0.19.0-beta installs it and the Apps
+screen only names it. The Phone plugin stays opt-in.
 
 ## The pages
 
@@ -192,8 +196,11 @@ that's missing, I will test it on my laptop". **No real phone has tried the new 
 - **After the update:** pick the phone in use again (if several) and the Screen options — 0.2.x
   kept them in WebKit's storage. A panic is in `journalctl -t ewe-mobile -p crit`.
 - **Package:** depends `wayland libxkbcommon kdeconnect sshfs` (no `webkit2gtk-4.1`, `gtk3`),
-  makedepends `rust cargo git`; still opt-in in `[ewe]` (decision 82), carried by the publish
-  49244378112.
+  makedepends `rust cargo git`; its own package in `[ewe]` (decision 82), carried by the publish
+  49244378112 — on every new install since ISO 0.19 (decision 104).
+- **Broken since ewe 0.57.1:** *Watch on phone* for a video in the browser asks
+  `ewe-browser tabs` (`crates/mobile-core/src/watch.rs`) — the Electron browser is retired
+  and ewe Web has no such verb; needs an ewe Web source (open).
 - **Follow-up for the shell lane:** ewe's `dotfiles/hypr/hyprland.lua` (around line 891) and
   `CLAUDE.md` (around line 753) still name the removed class `ewe-mobile-app-<package>` in
   comments.

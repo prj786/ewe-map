@@ -17,7 +17,10 @@ Applications is `/Applications`; **0.7.0-beta** released 2026-12-03 — Make
 an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below;
 **0.8.1-beta** released 2026-12-06 — menus centred, a tidy Properties;
 **0.9.0-beta** released 2026-12-14 — **ewe Viewer and ewe Player on libewe** too, decisions
-101 and 102 — below)
+101 and 102 — below; **0.9.1-beta** released 2026-12-14 (ewe-apps#16, release run
+@@APPS_RUN@@) — ewe Player's failure card says **Open in ewe Web** and `browser_command` runs
+`ewe-web`, else `xdg-open` (the retired `ewe-browser` step is gone; test
+`the_browser_is_ewe_web_then_xdg_open`) — [[Every New Install Has ewe's Apps — ewe Browser retired]])
 
 The desktop's own file manager, media player and document/picture viewer.
 They replace **Nemo, Engrampa, imv, Zathura and mpv** as the defaults
@@ -125,8 +128,8 @@ Map: the repo's `AGENTS.md` "Links", "Errors", "Languages", "Text in any
 encoding", "Phone pictures", "User text direction".
 
 - **ewe Player plays web page links** — `ewe-player <url>`, Ctrl+L
-  (*Open URL…*), a dropped/pasted link, an M3U of page links, ewe Browser's
-  *Play in ewe Player*. `links.rs` `resolve_link`: direct media as is,
+  (*Open URL…*), a dropped/pasted link, an M3U of page links, (until ewe 0.57.1)
+  the retired ewe Browser's *Play in ewe Player*. `links.rs` `resolve_link`: direct media as is,
   else `yt-dlp -J` → HLS master / progressive / muxed HLS / DASH; split-only
   → *Open in mpv*; DRM → *locked*. Verified: YouTube, Twitch VOD + clip,
   BBC News, a CORS-less CDN `.mp4`, an M3U of two pages. Vimeo: DRM/login.

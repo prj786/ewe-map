@@ -10,7 +10,12 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-settings` · [github.com/prj786/ewe-settings](https://github.com/prj786/ewe-settings) ·
 a native Rust app on [[libewe]] since **0.28.0-beta** (2026-12-13; before that Tauri v2 + Svelte 5 — the tag `tauri-final`;
-[[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · **0.29.1-beta released 2026-12-14**
+[[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · **0.29.2-beta released 2026-12-14**
+(ewe-settings#37, release run @@SETTINGS_RUN@@: Language → Spell checking no longer says "Not in
+ewe Browser yet" — ewe Web checks with `/usr/share/hunspell`, the `BROWSER` list and `in_browser()`
+are gone; Power → Gaming's Ultra text names only ewe Sync; [[Every New Install Has ewe's Apps — ewe Browser retired]].
+**Open, the owner's call:** *Check spelling as you type* and its language list are read by nothing
+since ewe Browser left — ewe Web follows the keys, or the switch goes) · **0.29.1-beta released 2026-12-14**
 (ewe-settings#36, merge `3252774`, release run 49222070866: libewe `ddb04cb` — drops and the
 clipboard on Hyprland, [[libewe]]) · 0.29.0-beta 2026-12-13 (the Gaming rows, quiet power limits,
 the hostname fix) · formerly `hypr-shell-settings` (the package
@@ -189,8 +194,8 @@ Branch `feat/media-languages`; decisions 65–67. **Language** is its own
 page (id `language`): *Display language* (LANG, `set_locale`), **Spell
 checking** (`[desktop.language] spellcheck` / `check_spelling` through
 `ewe-conf set`; a name with no dictionary here shows "not on this computer"
-with Download / Open Komble; languages Chromium lacks are marked "Not in
-ewe Browser yet"), **Also for your apps** (Firefox / Thunderbird /
+with Download / Open Komble; languages Chromium lacks were marked "Not in
+ewe Browser yet" until 0.29.2), **Also for your apps** (Firefox / Thunderbird /
 LibreOffice packs for the display language, only for installed apps).
 Time and place → **Formats** (LC_TIME/NUMERIC/MONETARY/MEASUREMENT/PAPER
 from one region; "Applies after you sign out"). Keyboard and mouse →

@@ -26,7 +26,7 @@ and the owner is out of the loop entirely.
 |---|---|
 | **ewe-sync** | the account app (RFC-006): sign-in, the **Overview** of everything the account keeps (2026-10-31), the one file, machines, folders. *Nothing else has a sync button.* |
 | **`ewe-files`** | the whole account as `~/Nextcloud` (an rclone mount, files on demand) — never over a folder that holds files (a synced folder is already the account) |
-| **ewe browser** | syncs its bookmarks, history, open tabs and settings itself, **following the account** (`sync.browser`); its file manager shows the connected folders from `sync-folders.json` |
+| **ewe browser** (retired in ewe 0.57.1) | synced its bookmarks, history, open tabs and settings itself, **following the account** (`sync.browser`); that data stays on the account under `ewe/browser/`. ewe Web, the browser now, has no account sync yet ([[Every New Install Has ewe's Apps — ewe Browser retired]]) |
 | **`ewe-cloud`** | the account tool shipped in the `ewe` package: `login <server> --user X --password-stdin` (OCS `getapppassword`, 0.44) or Login Flow v2 (`login <server>`), account facts, the app password |
 | **`ewe-conf`** | `push` / `pull` / `sync-status` of the one file, WebDAV with the server's own `If-Match` conflict guard |
 | **`nextcloudcmd`** / **`rclone`** | the folder-sync engines (two-way via Nextcloud's engine; one-way copies via rclone) |

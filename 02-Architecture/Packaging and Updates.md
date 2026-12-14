@@ -25,7 +25,9 @@ Server = https://github.com/prj786/ewe-repo/releases/download/x86_64
 
 `pacman -S ewe` installs the payload to `/usr/share/ewe` plus **every
 dependency**: the full package lists from the ewe repo, plus Komble,
-ewe-settings, ewe-sync, ewe browser ([[ewe-browser]]) and, since 0.44,
+ewe-settings, ewe-sync, ewe Web ([[ewe-web]], since 0.54; the Electron
+[[ewe-browser]] before it — retired in 0.57.1, which `replaces` it), ewe Mail
+(0.51) and, since 0.44,
 `ewe-apps` ([[ewe-apps]]: ewe Files, ewe Player, ewe Viewer), plus prebuilt
 copies of the AUR packages listed in `aur-packages.txt`. **`vulkan-swrast`
 comes first** in the depends so that `zed`'s `vulkan-driver` is claimed by
@@ -39,7 +41,7 @@ client**.
 
 ```mermaid
 flowchart TB
-    TRIG1["new ewe / komble-arch /<br/>ewe-settings / ewe-sync /<br/>ewe-browser / ewe-apps release"]
+    TRIG1["new ewe / komble-arch /<br/>ewe-settings / ewe-sync /<br/>ewe-web / ewe-apps release"]
     TRIG2["manual workflow_dispatch"]
     TRIG3["repository_dispatch 'publish'"]
     TRIG4["Monday cron"]
