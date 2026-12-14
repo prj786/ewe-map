@@ -10,7 +10,10 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-sync` · [github.com/prj786/ewe-sync](https://github.com/prj786/ewe-sync) ·
 native on [[libewe]] since **0.19.0-beta** (a Tauri v2 + Svelte 5 app until 0.18;
-`docs/SYNC-LIBEWE.md` in the repo tells the port) · RFC-006 (drafted under the
+`docs/SYNC-LIBEWE.md` in the repo tells the port) · **0.19.1-beta released 2026-12-14**
+(ewe-sync#22, merge `75b50f2`, release run 49223405653: libewe `ddb04cb` + the
+`clipboard_wayland` patch — one Wayland data device, so drops and the clipboard work on
+Hyprland; nothing else changed) · RFC-006 (drafted under the
 working name **Flock**)
 
 **Your ewe account, in one place** — sign in once and everything follows:

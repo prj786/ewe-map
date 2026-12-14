@@ -8,6 +8,16 @@ up: "[[Home]]"
 
 # Roadmap — ewe-safe
 
+**Released (2026-12-14): Safe 0.6.0-beta — the window is a libewe app** (decision 99,
+[[Safe's Window Is a libewe App — the prompts fail closed]]; ewe-safe#28, merge `2062ebb`,
+release run 49233132777; `[ewe]` publish run @@PUBRUN@@). Only the window moved (`window/`,
+binary `ewe-safe-app`, app id `ewe-safe`, prompts `ewe-safe-unlock`); the daemon, the CLI and
+the protocol are 0.5.4's. The prompts fail closed and read only what they show; Edit shows
+secrets masked with an eye; the Emergency Kit prints as a PDF. First frame 153 vs 569 ms, 19.7
+vs 207 MB. After the update: `systemctl --user daemon-reload && systemctl --user restart
+ewe-safe.socket`; a panic is in `journalctl -t ewe-safe -p crit`. **Open:** the VM pass with
+the real daemon (the owner tests on their laptop), a real printer.
+
 **Released (2026-12-13): Safe 0.5.4-beta — a security fix.** Since the SSH gate (0.4.0) a
 `--approve` prompt closed by the compositor (Super+Q, Alt+F4 — someone saying no) ended Tauri's
 process with exit 0, which the agent read as **Allow**: the key signed. Now the agent allows only
@@ -16,8 +26,8 @@ thread, 500 ms after the prompt exits at most), and every compact prompt exits 1
 without an answer. Also: a failed Save no longer empties a card's security code and PIN (the next
 Save used to erase them from the card). ewe-safe#27 (merge `4bc9039`, release run 49143933005,
 `[ewe]` publish run 49145719112). Both found while documenting the window for its libewe port
-(`ewe-safe/docs/SAFE-LIBEWE.md`, the fifth libewe app — in progress, not released; its prompts
-follow the same contract).
+(`ewe-safe/docs/SAFE-LIBEWE.md`, the fifth libewe app — released the next day as 0.6.0-beta;
+its prompts follow the same contract).
 
 **Building (2026-11-01): Safe 0.4.0-beta — Safe is the SSH gate.** The
 owner: Safe must replace 1Password as the gate for every `ssh` and `git`,

@@ -10,11 +10,14 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-mail` · `github.com/prj786/ewe-mail`
 (**public**) ·
-Tauri 2.12 + Svelte 5 +
-Tailwind 4 and the ewe design system (the [[ewe-sync]] stack) · package and
-repo `ewe-mail`, binary **`ewe-mail-app`** (the core's `/usr/bin/ewe-mail` is
-the CLI) · **0.1.0-beta, released 2026-11-27** (tag `v0.1.0-beta`, a GitHub pre-release with the Arch package; in `[ewe]`) ·
-decision: [[ewe Mail — a window over your mail]]
+native Rust on [[libewe]] since **0.2.0-beta** (decision 103; HTML bodies through Blitz);
+Tauri 2.12 + Svelte 5 + Tailwind 4 until 0.1.1 (the tag `tauri-final`) · package and
+repo `ewe-mail`, binary and app id **`ewe-mail-app`** (the core's `/usr/bin/ewe-mail` is
+the CLI) · **0.2.0-beta released 2026-12-14** (@@MAIL020@@ — on libewe, find in a message,
+below) · **0.1.1-beta released 2026-12-14** (ewe-mail#1: pictures load only when you allow them,
+below) · **0.1.0-beta, released 2026-11-27** (tag `v0.1.0-beta`, a GitHub pre-release with the
+Arch package; in `[ewe]`) ·
+decisions: [[ewe Mail — a window over your mail]], [[ewe Mail Is a libewe App — Blitz behind one gate]]
 
 **Gmail and any other mailbox, one inbox.** Read, reply, reply all, forward,
 write, archive, delete, star, mark unread, move and search. Gmail works
@@ -68,7 +71,7 @@ flowchart LR
 
 ## How it is built
 
-- Backend modules (`src-tauri/src`): accounts, imap, smtp, gmail, mime
+- Backend modules (`crates/mail-core/src` since 0.2.0, `src-tauri/src` before): accounts, imap, smtp, gmail, mime
   (parse and build), clean (HTML), threads, cache, sync, commands, settings,
   tools, launch. Crates: async-imap with rustls (IDLE), lettre (SMTP and the
   one message builder, also for Gmail's `raw`), mail-parser, ammonia, reqwest,
@@ -92,7 +95,9 @@ flowchart LR
   its rows deleted at the next start.
 - **Settings** `[mail]` in `ewe.conf`, through `ewe-conf` (store-only):
   `remote_images` ask | always, `mark_read` open | manual, `signatures.<email>`
-  ([[EWE-CONF Schema Reference]]). Unsent drafts: the webview's localStorage.
+  ([[EWE-CONF Schema Reference]]). Unsent drafts: since 0.2.0
+  `$XDG_STATE_HOME/ewe-mail-app/drafts.json` (0600, at most 20; 0.1.x's in the webview's
+  localStorage are imported once).
 - **Command line (rule 5):** `--version`, `--status` and `--inbox` print one
   JSON line and exit 0 (`--inbox [--limit N]`, N 1–50, default 10, is the
   plugin's source: every account's inbox looked at now, then read from the
@@ -101,8 +106,9 @@ flowchart LR
   from the tools alone, no network, no window). Launch arguments: `--open
   <account> <folder> <id>`, `--compose`, a `mailto:` address; a second launch
   tells the running window. See [[CLI Tools]].
-- Dev: `npm run dev`, then `http://localhost:5178/?mock=1` (made-up accounts;
-  `scene=empty|scope|offline|one`, `still`, `trace=1`, `slow=<command>`).
+- Dev (0.1.x, the tag `tauri-final`): `npm run dev`, then `http://localhost:5178/?mock=1`
+  (made-up accounts; `scene=empty|scope|offline|one`, `still`, `trace=1`, `slow=<command>`).
+  Since 0.2.0: `ewe-mail-app --shot=<scene>` on a demo back end (`scripts/scenes.md`).
 
 ## What it takes on trust
 
@@ -111,16 +117,64 @@ flowchart LR
 - Ids from the window are checked: the account must be in the list, the folder
   one of its folders, an IMAP id digits only, a Gmail id `[0-9a-f]{1,32}`.
 - HTML mail: ammonia (no script, iframe, object, form, link, meta, base, `on*`,
-  `javascript:`), then `iframe sandbox="allow-same-origin"` — never
+  `javascript:`), then (0.1.x) `iframe sandbox="allow-same-origin"` — never
   `allow-scripts` — with a CSP of its own (`default-src 'none'`, images
   `data:` until pictures are allowed). Clicks inside the frame are caught by the
-  parent: http(s) opens in the browser, `mailto:` opens compose.
+  parent: http(s) opens in the browser, `mailto:` opens compose. Since 0.2.0 the body is
+  painted by Blitz behind **one network gate** the app writes (below).
+- **Pictures load only when the person allows them** — Show for this message, Always for this
+  sender, or `remote_images = "always"` (0.1.1-beta). Never from a text scan: the scan
+  (`clean.rs` `names_remote`) only decides whether the "Pictures are hidden" bar shows. 0.1.0
+  let a mail the scan called local load its pictures ([[Troubleshooting Knowledge]] → "Mail
+  pictures loaded on open").
 - Attachments go out by token only; opening one writes it under
   `$XDG_CACHE_HOME/ewe-mail/open/<random>/` (mode 0600, cleaned name) and runs
   `xdg-open`, **except** anything that runs by name, type or content
   (`.desktop`, `.sh`, `.exe`, `.AppImage`, `.jar`, `.py`, executables) — those
   are Save-only.
 - Every network operation has a time limit; nothing goes through a shell.
+
+## Pictures only when you allow them (0.1.1-beta, released 2026-12-14)
+
+ewe-mail#1 (merge `f7c8077`, tag `v0.1.1-beta`, release run 49216940467; `[ewe]` publish
+@@PUBRUN@@). A privacy fix in the Tauri app. In 0.1.0, `picturesAllowed()` said yes when the
+back end's text scan found no remote content, and the frame's CSP then allowed `http(s)`
+pictures. The scan missed spellings the engine still fetches — a CSS escape
+(`url(\68ttp://…)`), a leading space, a CSS line continuation, entities, `image-set()` — so a
+crafted newsletter loaded its tracking picture on open, with no bar and no Show button. Now:
+
+- the permission is only Show / Always for the sender / `remote_images = "always"`; a mail the
+  scan calls local gets `img-src data:` like any other (`frameCsp()`, one function);
+- `names_remote()` reads the HTML as the engine does (entities, CSS escapes and continuations,
+  the spaces a URL parser drops, `image-set()`), so the bar is offered for those mails too —
+  18 spellings tested (0.1.0 missed 15);
+- checked in WebKitGTK with a probe: all six spellings fetched under 0.1.0's CSP, none under the
+  new one.
+
+## On libewe (0.2.0-beta, released 2026-12-14)
+
+[[ewe Mail Is a libewe App — Blitz behind one gate]] (decision 103). @@MAIL020@@ (the PR, the
+merge, tag `v0.2.0-beta`, the release run, `tauri-final`). The plan and every number:
+`docs/MAIL-LIBEWE.md`.
+
+- **Native on libewe** (`ddb04cb`): `crates/mail-core` (the back end, no Tauri types) and `app/`.
+  Same binary and app id `ewe-mail-app` (bus `org.ewe.ewe_mail_app`), desktop entry, `--inbox`,
+  `--status`, `--version`, `--open`, `--compose`, `mailto:`. First frame 215 vs 828 ms, PSS 37
+  vs 273 MB, one process instead of five.
+- **HTML bodies through Blitz `=0.3.0-beta.7`**, painted on the CPU into tiles on one painter
+  thread. **One network gate:** `data:` answered; stylesheets, `@import`, web fonts and other
+  schemes refused; web pictures only from the set the person allowed; it never fetches. The
+  tracking pixel is never fetched; a picture keeps its box while pictures are off; the white
+  paper stays in both themes.
+- **Crafted mail shows as text, never a crash** (two Fable reviews, all findings fixed): depth
+  capped, > 25 000 elements / 32 MB / 2 MiB of text → text, pictures over 4096² refused, a
+  painter that panics or stalls replaced. Links: the real address at the bottom left; a link
+  whose words name another site asks "Open this link?".
+- **New:** find in a message (Ctrl+F, n of m); selection and copy in a body.
+- **Fixed on the way:** the ⋯ menus float under their button; the list fits one pane at narrow
+  widths; a failed setting write puts back only its own setting.
+- **Package:** no `webkit2gtk-4.1`, `gtk3`, Node; the binary ~35 MB (Blitz, Stylo, ICU data).
+  A panic is in `journalctl -t ewe-mail-app -p crit`.
 
 ## Where it landed (the 0.51 wave, released 2026-11-27)
 
@@ -155,10 +209,13 @@ run on real mail is the owner's call.
 Merging (waits for the release session) and the `[ewe]` publish (needs the owner's explicit OK); the website pages; rich
 text; server drafts; a run against the owner's real accounts.
 
-> **Build guard:** keep `@tauri-apps/api` and the `tauri` crate on the same
-> major.minor — the skeleton copied ewe Mobile's `~2.11` pin while cargo
-> resolved 2.12, and `tauri build` refused. The binary is `ewe-mail-app`, never
-> `ewe-mail`. The window must never get `allow-scripts` on the mail frame.
+> **Build guard:** **never decide "remote content allowed" from a text scan** — a scan may
+> offer the bar, only the person's Show / Always / `always` allows pictures (0.1.1). Since 0.2.0
+> (libewe): the body's gate is the only way out — it answers `data:` and allowed pictures and
+> never fetches; Blitz stays pinned `=0.3.0-beta.7`; libewe and its `[patch.crates-io]` lines at
+> one rev. The binary is `ewe-mail-app`, never `ewe-mail`. (0.1.x, Tauri: keep
+> `@tauri-apps/api` and the `tauri` crate on the same major.minor; never `allow-scripts` on the
+> mail frame.)
 > A live run in a headless cage needs `GIO_USE_VFS=local GVFS_DISABLE_FUSE=1`
 > ([[Troubleshooting Knowledge]]).
 

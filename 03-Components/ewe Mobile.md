@@ -9,15 +9,18 @@ up: "[[Home]]"
 # ewe Mobile — your phone on your desktop
 
 `~/Projects/ewe/ewe-mobile` · `github.com/prj786/ewe-mobile` (**public**
-since 2026-11-27, decision 82) · Tauri v2 + Svelte 5 (the ewe Sync stack) ·
-binary `ewe-mobile` · **0.2.1-beta released 2026-11-27** (ewe-mobile#4,
+since 2026-11-27, decision 82) · native Rust on [[libewe]] since **0.3.0-beta** (Tauri v2 +
+Svelte 5 until 0.2.2, the tag `tauri-final`) · binary and app id `ewe-mobile` ·
+**0.3.0-beta released 2026-12-14** (ewe-mobile#7, merge `09e42dc`: the window on libewe and the
+feature-rich features — below, decision 100) · **0.2.2-beta 2026-11-27** (`2789734`) ·
+**0.2.1-beta released 2026-11-27** (ewe-mobile#4,
 `v0.2.1-beta` on the merge `e657066`: a phone app opened here no longer shows
 a black window while the phone sleeps) · **0.2.0-beta 2026-11-26** (`d8f33b9`:
 Screen, Apps, the C3 verbs — "one ecosystem") · **0.1.1-beta 2026-11-26**
 (`c64a5b4`: the Remote page) · **0.1.0-beta 2026-11-23** (`ca5f921`) ·
 decisions: [[ewe Mobile — a window over KDE Connect]],
 [[RFC-012 — ewe Mobile, both halves]], [[ewe Mobile — one ecosystem]],
-[[ewe Mobile — public and opt-in]]
+[[ewe Mobile — public and opt-in]], [[ewe Mobile Is a libewe App — a look grants nothing]]
 
 **One ewe window instead of KDE Connect's five.** `kdeconnectd` keeps the
 link to the phone, the pairing keys and the caches; ewe Mobile is everything
@@ -79,18 +82,20 @@ The ids are `ewe-mobile --page <id>` — public, never renamed with a label.
 flowchart LR
     PH["phone<br/>KDE Connect app"] -- "KDE Connect protocol" --> D["kdeconnectd"]
     D -- "session D-Bus<br/>org.kde.kdeconnect" --> R["ewe-mobile (Rust, zbus)"]
-    R -- "invoke · the kdc event" --> W["the window (Svelte)"]
+    R -- "messages · the kdc event" --> W["the window (libewe)"]
     D -- "same bus" --> P["ewe.phone plugin<br/>bar glyph · Quick settings page"]
     P -- "ewe-mobile --page …" --> R
 ```
 
-- `src-tauri/src/bus.rs` — the bus; a reply becomes JSON once, nothing models
+- Since 0.3.0 the back end is `crates/mobile-core/src/` (it was `src-tauri/src/`) and the
+  window `app/` (libewe: a module per page, `store/`, `parts/`). `bus.rs` — the bus; a reply becomes JSON once, nothing models
   Qt's types. `kdc.rs` — every command. `events.rs` — ONE match rule for the
   `/modules/kdeconnect` tree, each signal one `kdc` event. `contacts.rs` —
   the vCards the daemon caches in `~/.local/share/kpeoplevcard/kdeconnect-<id>/`.
 - **Keeps nothing**: no database, no copy of the messages; the window closes
-  and the process ends ([[Apps Are Not Resident]]). The one thing remembered
-  is which phone was in use (the webview's local storage).
+  and the process ends ([[Apps Are Not Resident]]). Remembered: which phone was in use and
+  the Screen options, in `$XDG_STATE_HOME/ewe-mobile/` (`device.json`, `screen.json`; until 0.2.x
+  the webview's local storage — not carried over).
 - **Not in `ewe.conf`**: no key, no setting. Pairing keys are kdeconnectd's.
 - Command line (rule 5 — JSON, exit 0): `--version`, `--status` (the daemon
   and its devices, **never starts the daemon**), `--page <id>` (a second
@@ -141,7 +146,8 @@ everything silently — the page "kinda not working at all" (the owner,
   offered through Komble). Each window has a stable class
   (`ewe-mobile-screen`, `ewe-mobile-app-<package>`) through `SDL_APP_ID`; the
   mirrored screen floats at a phone's aspect (a rule in `hyprland.lua`), an
-  app tiles like any app.
+  app tiles like any app. **Since 0.3.0 (C3′) an app opens inside the screen window** and the
+  class `ewe-mobile-app-<package>` is gone; the launcher entries keep their file names.
 - **Every phone app is a launcher entry** `ewe-mobile-app-<package>.desktop`,
   marked `X-Eep-Skip=true` so eep makes no card of it. `NoDisplay` follows the
   setting "Show the phone's apps in the launcher". Entries of packages that left
@@ -156,6 +162,41 @@ everything silently — the page "kinda not working at all" (the owner,
 - **The dock button** (ewe.phone, dock 1.5.1 on 2026-11-27) is on every display's dock.
 - **Deploy order matters** — eep 0.4.1-beta first ([[Troubleshooting Knowledge]]).
   The package says so: `conflicts=('eep<0.4.1beta')`.
+
+## On libewe, and the feature-rich features (0.3.0-beta, released 2026-12-14)
+
+[[ewe Mobile Is a libewe App — a look grants nothing]] (decision 100). ewe-mobile#7 (merge
+`09e42dc`, tag `v0.3.0-beta`, release run 49236858044; the last Tauri commit `tauri-final` =
+`7afb871`); the plan and every number: `docs/MOBILE-LIBEWE.md`. The owner: "release everything
+that's missing, I will test it on my laptop". **No real phone has tried the new features yet.**
+
+- **Native on libewe** (libewe `ddb04cb`): one cargo workspace, `crates/mobile-core` (the back
+  end, no Tauri types) and `app/`. Same binary, app id `ewe-mobile` (bus `org.ewe.ewe_mobile`),
+  desktop entry, the ten `--page` ids, the JSON verbs, the cache and the launcher entries. First
+  frame 56 vs 315 ms, PSS 23.6 vs 264 MB, one process.
+- **The phone's apps in the screen window** (C3′): `--open-app <pkg> --here` starts the app over
+  adb in the mirror (or opens the mirror with it); the JSON says `"window":"screen"`.
+- **Smooth mirror sound** (C11): scrcpy holds 150 ms of sound and 100 ms of picture, so the
+  sound plays smoothly over Wi-Fi. **Quick response** (a switch on the Screen page, for games)
+  drops the picture buffer and shortens the sound's.
+- **The clipboard both ways**: here → phone through KDE Connect's clipboard plugin (a switch on
+  the Phone page); phone → here needs a permission on the phone — **"Not allowed yet." with an
+  Allow button**; looking never grants it (decision 100).
+- **Watch here / Watch on phone** (C8): `--watch-here` brings the phone's video to this computer
+  (the web page, or the mirror); `--watch-on-phone` sends this computer's playing video to the
+  phone at its place and pauses it here. The phone gets a "Watch here (ewe)" command (KDE
+  Connect's runcommand list, merged, never overwritten).
+- **Send to <phone>** (C7): `--send <path|url>… [--device <id>]` and `--send-text <text>`; ewe
+  Files, ewe Viewer and ewe Player have a "Send to <phone>" item (ewe-apps 0.9).
+- Files dropped on the rail go to the phone too; the ⋯ menus float under their button.
+- **After the update:** pick the phone in use again (if several) and the Screen options — 0.2.x
+  kept them in WebKit's storage. A panic is in `journalctl -t ewe-mobile -p crit`.
+- **Package:** depends `wayland libxkbcommon kdeconnect sshfs` (no `webkit2gtk-4.1`, `gtk3`),
+  makedepends `rust cargo git`; still opt-in in `[ewe]` (decision 82), carried by the publish
+  @@PUBRUN@@.
+- **Follow-up for the shell lane:** ewe's `dotfiles/hypr/hyprland.lua` (around line 891) and
+  `CLAUDE.md` (around line 753) still name the removed class `ewe-mobile-app-<package>` in
+  comments.
 
 ## ewe Mobile for Android
 
@@ -255,13 +296,17 @@ first.
 
 ## Tests
 
+Since 0.3.0: `cargo test --workspace` with `tests/fakebin` first on PATH (mobile-core 90; the
+app's unit, flow, page, screen, talk and media tests — the old `npm test` cases are Rust tests
+now), the token lint, `tests/{smoke,apps,send}.sh` on the binary. Before (0.2.x):
 `npm test` (numbers, times, SMS parts, links) · `cargo test` (vCards, the
 message decoder, events, ids) · `tests/smoke.sh` (the CLI contract on a
 private bus) · `tests/origin.sh` (only the daemon's signals pass) ·
 `tests/remote.sh` (the Remote page's calls arrive with the signatures the
 daemon declares, and a key's acknowledgement comes back) · two `#[ignore]`d live tests that read the real phone and print
 counts (`cargo test live_reads -- --ignored --nocapture`, `live_signals`).
-The UI alone: `npm run dev` → `http://localhost:5177/?mock=1` (made-up
+The UI alone (0.2.x, the tag `tauri-final`; since 0.3.0 `ewe-mobile --shot=<scene>` on a
+demo back end): `npm run dev` → `http://localhost:5177/?mock=1` (made-up
 people; `scene=`, `scheme=`, `thread=`, `still`; for Remote `keyboard=1`,
 `deaf=1`, and `trace=1` — every command the page sends, on the console).
 

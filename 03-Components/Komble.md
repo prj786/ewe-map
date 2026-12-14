@@ -14,7 +14,10 @@ A compact app store for **Arch Linux** — your repositories, the **AUR**, and
 **AppImages**, in one window. Native Rust on [[libewe]] since 0.29.0-beta
 (`crates/komble-core` the back end, `app/` the window); a Tauri v2 + Svelte 5
 app until 0.28.0-beta (the tag `tauri-final`). The ewe desktop's app store,
-served from `[ewe]` as `komble-arch`; `ewe` depends on it.
+served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.29.1-beta released 2026-12-14**
+(komble-arch#31, merge `68dfdd2`, release run 49223974386): libewe `ddb04cb` + the
+`clipboard_wayland` patch — one Wayland data device, so drops and the clipboard work on Hyprland
+([[libewe]]); nothing else changed.
 
 ## What it does
 
