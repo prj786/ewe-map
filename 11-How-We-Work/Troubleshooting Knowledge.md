@@ -880,11 +880,21 @@ Details and the rerun recipe: `ewe-safe/docs/SPIKE-0.md`.
   the file through a trailing debounce (fixed: throttled). A download
   stuck "running" after a browser crash clears on the browser's next start
   (it rewrites `progressing` as `interrupted`).
-- **Minimized tiles are app icons, not pictures** — the toplevel has no
-  Wayland handle yet (`modelData.wayland`), or no frame came within
-  `durDim` (the tile gives up and keeps the icon). Hyprland 0.56 does
-  render a window on a hidden special workspace for a toplevel capture
-  (verified in the nested harness).
+- **Minimized tiles are app icons, not pictures** (the icon on black) —
+  Hyprland 0.57 refuses a toplevel capture of a window on a hidden special
+  workspace: `qs log` says `Ending recording due to screencopy failure`
+  (0.56 still rendered it). Since Dock 1.8.0 / ewe 0.57.2 the picture is
+  taken BEFORE the move (Super+Z → `ewe.dock:minimize` → the dock claims,
+  grabs, moves — [[Dock Plugin]]). Still icons: the window went to
+  `special:minimized` some other way (a script's own move; a hyprland.lua
+  from before 0.57.2 — `hyprctl binds` shows Z as `HL.Dispatcher(move)`,
+  not a function), the dock is not on screen, the toplevel has no Wayland
+  handle, or no frame came within `shotWait` (250 ms). Reproduce in the
+  nest: `hc eval` the Super+Z block with `hl.bind(...)` turned into a
+  global function, then `hc dispatch 'function() <it>() end'`.
+- **Window tiles crowd their workspace box at Text size 130 %** — the
+  tiles were sized from `control-*`, which Text size grows, while the dock
+  cell does not; since Dock 1.8.0 they come from the cell (`tileInset`).
 - **A minimized tile changed shape** — Hyprland tiles `special:minimized`
   like any workspace, so a minimized window is resized as others join it;
   the tile keeps the aspect captured with its picture (`thumbs[addr].aspect`),

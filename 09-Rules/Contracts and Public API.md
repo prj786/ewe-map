@@ -110,7 +110,12 @@ status|setNotify` (the Mail plugin; ewe-settings stopped calling it in
 D10 — `setNotify` now writes the plugin's `notify` setting), `google
 status|syncSoon` (core), `cloud status` (ewe-settings → User), `ewe.cast legacy` (gnd
 escape hatch). The Hyprland **global shortcut `ewe:overview`** is public
-too (users bind it in `user.lua`).
+too (users bind it in `user.lua`). **`ewe.dock:minimize`** (Dock 1.8.0,
+ewe 0.57.2) is a pair with the compositor Lua global
+**`ewe_minimize_claim(<address>)`**: hyprland.lua's Super+Z dispatches the
+global and moves the window itself 120 ms later unless the dock claimed it
+(the dock takes the window's picture first — Hyprland captures nothing on
+a hidden special workspace). Rename neither.
 
 > **Gotcha:** `qs ipc call <t> show` collides with the `qs ipc show`
 > subcommand and no-ops — bind to **`toggle`**.
