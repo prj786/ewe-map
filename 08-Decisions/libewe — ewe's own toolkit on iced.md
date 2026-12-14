@@ -41,8 +41,8 @@ the code is [[libewe]].
 
 ## Where the move stands (2026-12-14)
 
-RFC-014 §1 names nine windowed apps. **All nine are on libewe** once ewe Mail 0.2.0-beta ships
-(@@MAIL020@@):
+RFC-014 §1 names nine windowed apps. **All nine are on libewe** since ewe Mail 0.2.0-beta
+(2026-12-14, ewe-mail#2):
 
 | app | on libewe since | released | decision |
 |---|---|---|---|
@@ -54,7 +54,7 @@ RFC-014 §1 names nine windowed apps. **All nine are on libewe** once ewe Mail 0
 | ewe Mobile | 0.3.0-beta | 2026-12-14 | 100, [[ewe Mobile Is a libewe App — a look grants nothing]] |
 | ewe Viewer | ewe-apps 0.9.0-beta | 2026-12-14 | 101, [[ewe Viewer Is a libewe App — poppler and Blitz]] |
 | ewe Player | ewe-apps 0.9.0-beta | 2026-12-14 | 102, [[ewe Player Is a libewe App — the video under the window]] |
-| ewe Mail | 0.2.0-beta | 2026-12-14 (@@MAIL020@@) | 103, [[ewe Mail Is a libewe App — Blitz behind one gate]] |
+| ewe Mail | 0.2.0-beta | 2026-12-14 | 103, [[ewe Mail Is a libewe App — Blitz behind one gate]] |
 
 Every app keeps its last Tauri commit as the tag `tauri-final`. The web-content spikes chose
 **Blitz** (`=0.3.0-beta.7`) for HTML (Mail's bodies, the Viewer's books and Word files),

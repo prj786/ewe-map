@@ -13,8 +13,8 @@ up: "[[Home]]"
 native Rust on [[libewe]] since **0.2.0-beta** (decision 103; HTML bodies through Blitz);
 Tauri 2.12 + Svelte 5 + Tailwind 4 until 0.1.1 (the tag `tauri-final`) · package and
 repo `ewe-mail`, binary and app id **`ewe-mail-app`** (the core's `/usr/bin/ewe-mail` is
-the CLI) · **0.2.0-beta released 2026-12-14** (@@MAIL020@@ — on libewe, find in a message,
-below) · **0.1.1-beta released 2026-12-14** (ewe-mail#1: pictures load only when you allow them,
+the CLI) · **0.2.0-beta released 2026-12-14** (ewe-mail#2, merge `6eaaf88` — on libewe, find in a
+message, below) · **0.1.1-beta released 2026-12-14** (ewe-mail#1: pictures load only when you allow them,
 below) · **0.1.0-beta, released 2026-11-27** (tag `v0.1.0-beta`, a GitHub pre-release with the
 Arch package; in `[ewe]`) ·
 decisions: [[ewe Mail — a window over your mail]], [[ewe Mail Is a libewe App — Blitz behind one gate]]
@@ -136,8 +136,9 @@ flowchart LR
 
 ## Pictures only when you allow them (0.1.1-beta, released 2026-12-14)
 
-ewe-mail#1 (merge `f7c8077`, tag `v0.1.1-beta`, release run 49216940467; `[ewe]` publish
-@@PUBRUN@@). A privacy fix in the Tauri app. In 0.1.0, `picturesAllowed()` said yes when the
+ewe-mail#1 (merge `f7c8077`, tag `v0.1.1-beta`, release run 49216940467). A GitHub release
+only: it never reached `[ewe]` on its own — the next publish (49244378112) carried 0.2.0-beta,
+which replaced it. A privacy fix in the Tauri app. In 0.1.0, `picturesAllowed()` said yes when the
 back end's text scan found no remote content, and the frame's CSP then allowed `http(s)`
 pictures. The scan missed spellings the engine still fetches — a CSS escape
 (`url(\68ttp://…)`), a leading space, a CSS line continuation, entities, `image-set()` — so a
@@ -153,28 +154,42 @@ crafted newsletter loaded its tracking picture on open, with no bar and no Show 
 
 ## On libewe (0.2.0-beta, released 2026-12-14)
 
-[[ewe Mail Is a libewe App — Blitz behind one gate]] (decision 103). @@MAIL020@@ (the PR, the
-merge, tag `v0.2.0-beta`, the release run, `tauri-final`). The plan and every number:
+[[ewe Mail Is a libewe App — Blitz behind one gate]] (decision 103). ewe-mail#2 (merge
+`6eaaf88`, tag `v0.2.0-beta`, release run 49242367520, `[ewe]` publish run 49244378112); the
+last Tauri commit is `tauri-final` (`61c836d`). The plan and every number:
 `docs/MAIL-LIBEWE.md`.
 
-- **Native on libewe** (`ddb04cb`): `crates/mail-core` (the back end, no Tauri types) and `app/`.
-  Same binary and app id `ewe-mail-app` (bus `org.ewe.ewe_mail_app`), desktop entry, `--inbox`,
-  `--status`, `--version`, `--open`, `--compose`, `mailto:`. First frame 215 vs 828 ms, PSS 37
-  vs 273 MB, one process instead of five.
-- **HTML bodies through Blitz `=0.3.0-beta.7`**, painted on the CPU into tiles on one painter
+- **Native on libewe** (`ddb04cb`): `crates/mail-core` (the engine, moved unchanged, no Tauri
+  types) and `app/`. Same `/usr/bin/ewe-mail-app`, desktop entry, icon, app id and
+  `StartupWMClass` (bus `org.ewe.ewe_mail_app`), `mailto:` handler, every flag, cache file and
+  `ewe.conf` keys; the Mail plugin's `--inbox` JSON unchanged. First frame 215 vs 828 ms, PSS
+  36.5 vs 273 MB, one process instead of five.
+- **HTML bodies through Blitz `=0.3.0-beta.7`**, painted on the CPU into tiles on a painter
   thread. **One network gate:** `data:` answered; stylesheets, `@import`, web fonts and other
   schemes refused; web pictures only from the set the person allowed; it never fetches. The
   tracking pixel is never fetched; a picture keeps its box while pictures are off; the white
-  paper stays in both themes.
-- **Crafted mail shows as text, never a crash** (two Fable reviews, all findings fixed): depth
-  capped, > 25 000 elements / 32 MB / 2 MiB of text → text, pictures over 4096² refused, a
-  painter that panics or stalls replaced. Links: the real address at the bottom left; a link
-  whose words name another site asks "Open this link?".
-- **New:** find in a message (Ctrl+F, n of m); selection and copy in a body.
-- **Fixed on the way:** the ⋯ menus float under their button; the list fits one pane at narrow
-  widths; a failed setting write puts back only its own setting.
-- **Package:** no `webkit2gtk-4.1`, `gtk3`, Node; the binary ~35 MB (Blitz, Stylo, ICU data).
-  A panic is in `journalctl -t ewe-mail-app -p crit`.
+  paper stays in both themes. The picture fetcher: a bare user agent, no cookies, no Referer,
+  at most 5 redirects.
+- **Crafted mail shows as text, never a crash** (two Fable reviews, every finding fixed with a
+  test): nesting held to 200; > 25 000 elements, 2 MiB of text or 32 MB → text; `<style>` capped
+  at 512 KiB / 4 000 rules; a layout past 5 s given up on → text; a painter panic caught and the
+  painter restarted; documents held to 384 MB; pictures over 4096², unsizable formats and SVGs
+  that load pictures (parsed with roxmltree, not searched) refused; a plain body or one shown as
+  text lays out at most 256 KiB. Links: the real address at the bottom left; a link whose words
+  name another site asks "Open this link?".
+- **New:** find in a message (Ctrl+F); select and copy in HTML mail; closing the window does not
+  wait for a held send (up to 130 s in the background; one that cannot go stays a draft); a file
+  dragged from another app onto a message being written. Drafts in
+  `$XDG_STATE_HOME/ewe-mail-app/drafts.json`; 0.1.x's imported once.
+- **Known differences:** text ~2 % wider (cosmic-text), iced's scrollbars, focus rings at once,
+  From is libewe's select, the paper's top corners square, highlighted search words without
+  "…"; 0.1.0's floating-menu, narrow-list and settings-revert bugs fixed.
+- **Package:** depends `wayland libxkbcommon fontconfig python libsecret xdg-utils` (no
+  `webkit2gtk-4.1`, `gtk3`, Node); makedepends `rust cargo git pkgconf`; the binary 35.1 MB, the
+  package 15.3 MB; a cold build ~17 min in the clean Arch container at 2 jobs. A panic is in
+  `journalctl -t ewe-mail-app -p crit`.
+- **Open:** a real-machine pass (the owner tests on their laptop); drops onto compose on a real
+  Hyprland desktop.
 
 ## Where it landed (the 0.51 wave, released 2026-11-27)
 

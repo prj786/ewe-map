@@ -193,7 +193,7 @@ that's missing, I will test it on my laptop". **No real phone has tried the new 
   kept them in WebKit's storage. A panic is in `journalctl -t ewe-mobile -p crit`.
 - **Package:** depends `wayland libxkbcommon kdeconnect sshfs` (no `webkit2gtk-4.1`, `gtk3`),
   makedepends `rust cargo git`; still opt-in in `[ewe]` (decision 82), carried by the publish
-  @@PUBRUN@@.
+  49244378112.
 - **Follow-up for the shell lane:** ewe's `dotfiles/hypr/hyprland.lua` (around line 891) and
   `CLAUDE.md` (around line 753) still name the removed class `ewe-mobile-app-<package>` in
   comments.

@@ -23,7 +23,7 @@ second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
 below) — [[ewe-settings]], decision 95. **2026-12-14, the libewe wave:** Safe's window
 (Safe 0.6.0-beta, decision 99), ewe Mobile (0.3.0-beta, decision 100), ewe Viewer and ewe Player
 (ewe-apps 0.9.0-beta, decisions 101, 102) and ewe Mail (0.2.0-beta, decision 103,
-@@MAIL020@@) — **every app of RFC-014's list is on libewe** (the table:
+ewe-mail#2) — **every app of RFC-014's list is on libewe** (the table:
 [[libewe — ewe's own toolkit on iced]] → "Where the move stands"). With them libewe#12
 (`ddb04cb`: one Wayland data device per app — drops and the clipboard on Hyprland) and libewe#13
 (`6fbf2a1`: `transfer::attach`/`detach` public, a browser's link from a uri-list); ewe Settings
@@ -42,7 +42,7 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 | Komble | 0.29.1-beta | `ddb04cb` |
 | Safe's window | 0.6.0-beta | `ddb04cb` |
 | ewe Mobile | 0.3.0-beta | `ddb04cb` |
-| ewe Mail | 0.2.0-beta | `ddb04cb` (@@MAIL020@@) |
+| ewe Mail | 0.2.0-beta | `ddb04cb` |
 
 ## What is in it
 

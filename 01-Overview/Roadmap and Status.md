@@ -21,7 +21,7 @@ The owner (2026-12-13): "start on Safe", "yes start mobile and the three spikes"
 mail and player ports too" (engines: "use poppler + Blitz"); then (2026-12-14) "release everything
 that's missing, I will test it on my laptop". One agent per port, each with a plan doc, phases,
 reference shots beside the old app, a read-only Fable review and a switch checklist. **Released
-2026-12-14** (`[ewe]` publish run @@PUBRUN@@; no ISO):
+2026-12-14** (`[ewe]` publish run 49244378112 carries all seven packages; `ewe` itself stays 0.57.0-beta; no ISO):
 
 | repo | release | PR · merge · release run | what |
 |---|---|---|---|
@@ -29,11 +29,11 @@ reference shots beside the old app, a read-only Fable review and a switch checkl
 | ewe-settings | `v0.29.1-beta` | #36 · `3252774` · 49222070866 | libewe `ddb04cb` (0.29.0-beta of 2026-12-13 also carried the hostname fix, #34) |
 | ewe-sync | `v0.19.1-beta` | #22 · `75b50f2` · 49223405653 | libewe `ddb04cb` |
 | komble-arch | `v0.29.1-beta` | #31 · `68dfdd2` · 49223974386 | libewe `ddb04cb` |
-| ewe-mail | `v0.1.1-beta` | #1 · `f7c8077` · 49216940467 | pictures load only when you allow them (Tauri) |
+| ewe-mail | `v0.1.1-beta` | #1 · `f7c8077` · 49216940467 | pictures load only when you allow them (Tauri); never in `[ewe]` on its own — the one publish carried 0.2.0, which replaced it |
 | ewe-safe | `v0.6.0-beta` | #28 · `2062ebb` · 49233132777 | the window on libewe (`tauri-final` = `e42ed22`) |
 | ewe-mobile | `v0.3.0-beta` | #7 · `09e42dc` · 49236858044 | on libewe + the feature-rich features (`tauri-final` = `7afb871`) |
 | ewe-apps | `v0.9.0-beta` | #15 · `315fb07` · 49228322854 | ewe Viewer and ewe Player on libewe (`tauri-final` = `7532976`) |
-| ewe-mail | `v0.2.0-beta` | @@MAIL020@@ | on libewe, find in a message |
+| ewe-mail | `v0.2.0-beta` | #2 · `6eaaf88` · 49242367520 | on libewe, find in a message, select and copy (`tauri-final` = `61c836d`) |
 
 - **Drops and the clipboard on Hyprland** (libewe#12): Hyprland 0.57.2 gives a drag and the
   selection only to a client's first `wl_data_device`, and a libewe app had two (iced's text
@@ -60,7 +60,8 @@ reference shots beside the old app, a read-only Fable review and a switch checkl
 - **ewe Mail 0.1.1-beta**: a mail the text scan called local could load its pictures on open
   (CSS escapes and other spellings); now only Show / Always / `always` allows them. **ewe Mail
   0.2.0-beta** ([[ewe Mail Is a libewe App — Blitz behind one gate]], decision 103): bodies
-  through Blitz behind one network gate; find in a message; 215 vs 828 ms, 37 vs 273 MB.
+  through Blitz behind one network gate (crafted mail is shown as text, never a crash); find in
+  a message, select and copy; 215 vs 828 ms, 36.5 vs 273 MB.
 - **Where RFC-014 stands:** all nine apps of its list are on libewe
   ([[libewe — ewe's own toolkit on iced]] → "Where the move stands"). Left on Tauri: the ewe-os
   installer (not in the list). Phase 5 (drop the `tokens.css` copies) is open.

@@ -74,7 +74,7 @@
     "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO",
     "release_2026_12_13_safe": "Safe 0.5.4-beta (ewe-safe#27, 4bc9039): a --approve prompt closed by the compositor is Deny (exit 0 was Allow since 0.4.0); the agent wants stdout `allow` + exit 0; compact prompts exit 1 when closed; a failed Save keeps a card's code and PIN",
     "release_2026_12_13_gaming": "games, quiet laptop power and Shaun 0.5 (decisions 96-98): ewe 0.57.0-beta (ewe#117 merged as 4ba1d76, tag v0.57.0-beta; branch feat/gaming-wave = feat/gaming + feat/power-limits) with ewe-settings 0.29.0-beta (ewe-settings#35, release run 49161615696), ewe-companion 0.5.0-beta (ewe-companion#12, release run 49165285019), ewe.companion 0.9.0 (ewe-plugin-companion#11) and ewe.sysmon 2.2.0 (ewe-plugin-sysmon#4) vendored; [ewe] publish run 49221399994; no ISO",
-    "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run @@PUBRUN@@; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (@@MAIL020@@): decision 103"
+    "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)"
   },
   "repos": [
     {
@@ -229,7 +229,7 @@
     },
     {
       "name": "ewe-mail",
-      "role": "ewe Mail: Gmail and any other account in one inbox, one window (binary ewe-mail-app); public; 0.1.0-beta released 2026-11-27, preinstalled since ewe 0.51.0-beta (in [ewe]); 0.1.1-beta 2026-12-14: pictures only when allowed; 0.2.0-beta 2026-12-14: on libewe (decision 103, @@MAIL020@@)",
+      "role": "ewe Mail: Gmail and any other account in one inbox, one window (binary ewe-mail-app); public; 0.1.0-beta released 2026-11-27, preinstalled since ewe 0.51.0-beta (in [ewe]); 0.1.1-beta 2026-12-14: pictures only when allowed; 0.2.0-beta 2026-12-14: on libewe (decision 103, ewe-mail#2)",
       "stack": "Rust on libewe (iced 0.14, tiny-skia) since 0.2.0-beta: crates/mail-core + app/; HTML bodies through Blitz =0.3.0-beta.7 behind one network gate; Tauri 2.12 + Svelte 5 + Tailwind 4 until 0.1.1-beta (tag tauri-final)",
       "license": "MIT"
     },
@@ -1852,7 +1852,7 @@
     }
   },
   "ewe_mail": {
-    "status": "0.2.0-beta released 2026-12-14 on libewe (decision 103, @@MAIL020@@); 0.1.1-beta 2026-12-14 (ewe-mail#1, f7c8077: pictures only when allowed); 0.1.0-beta released 2026-11-27 (public prj786/ewe-mail); preinstalled since ewe 0.51.0-beta ([ewe] publish run 45996222052, the owner's OK: 'we can publish email so i can install it')",
+    "status": "0.2.0-beta released 2026-12-14 on libewe (decision 103; ewe-mail#2, 6eaaf88, release run 49242367520; [ewe] publish run 49244378112); 0.1.1-beta 2026-12-14 (ewe-mail#1, f7c8077: pictures only when allowed; a GitHub release only, never in [ewe] on its own); 0.1.0-beta released 2026-11-27 (public prj786/ewe-mail); preinstalled since ewe 0.51.0-beta ([ewe] publish run 45996222052, the owner's OK: 'we can publish email so i can install it')",
     "decision": 83,
     "owner_picks": "any number of accounts; accounts added in ewe Sync (rule 6); plain-text compose first",
     "binary": "ewe-mail-app (the core's /usr/bin/ewe-mail is the CLI)",
@@ -1871,11 +1871,13 @@
     "released_with": "ewe 0.51.0-beta (ewe#103), ewe Sync 0.18.0-beta (ewe-sync#19, the Mail page), Komble 0.26.2-beta (komble-arch#27, the name + Discover), ewe-repo#10 (publish carries ewe-mail)",
     "remote_pictures": "only on Show / Always for the sender / remote_images = always (0.1.1); never decided by a text scan (names_remote only offers the bar); since 0.2.0 one network gate: data: answered, allowed pictures only, never fetches; stylesheets, @import, fonts, other schemes refused",
     "libewe": {
-      "since": "0.2.0-beta (2026-12-14), decision 103; doc ewe-mail/docs/MAIL-LIBEWE.md; libewe ddb04cb; @@MAIL020@@",
+      "since": "0.2.0-beta (2026-12-14), decision 103; ewe-mail#2 (6eaaf88), tauri-final 61c836d; doc ewe-mail/docs/MAIL-LIBEWE.md; libewe ddb04cb",
       "app_id": "ewe-mail-app (bus org.ewe.ewe_mail_app)",
       "html": "Blitz =0.3.0-beta.7 (Stylo + Taffy + Parley), painted on the CPU into tiles on one painter thread",
       "drafts": "$XDG_STATE_HOME/ewe-mail-app/drafts.json (0600, <= 20); 0.1.x's WebKit localStorage drafts imported once",
-      "measured": "first frame 215 vs 828 ms; PSS 37 vs 273 MB (one process vs five)"
+      "measured": "first frame 215 vs 828 ms; PSS 36.5 vs 273 MB (one process vs five); RSS 46 vs 508 MB; binary 35.1 MB stripped, package 15.3 MB",
+      "hardening": "nesting held to 200; > 25 000 elements, 2 MiB of text or 32 MB -> shown as text; <style> capped at 512 KiB / 4 000 rules; a layout past 5 s given up on (shown as text); a painter panic caught and the painter restarted; documents held to 384 MB; pictures over 4096x4096, unsizable formats and SVGs that load pictures (parsed with roxmltree, not searched) refused, at most two oversized per message; a plain or shown-as-text body lays out at most 256 KiB; the fetcher: a bare user agent, no cookies, no Referer, <= 5 redirects",
+      "package": "depends wayland libxkbcommon fontconfig python libsecret xdg-utils (no webkit2gtk-4.1, gtk3); makedepends rust cargo git pkgconf; cargo build --release --locked -p ewe-mail-app"
     }
   },
   "files_libewe": {

@@ -401,7 +401,7 @@ and every measurement — is **`docs/FILES-LIBEWE.md`** in the repo.
 ## ewe Viewer and ewe Player on libewe (0.9.0-beta, released 2026-12-14)
 
 ewe-apps#15 (merge `315fb07`, tag `v0.9.0-beta`, release run 49228322854; `[ewe]` publish
-@@PUBRUN@@). Decisions 101 ([[ewe Viewer Is a libewe App — poppler and Blitz]]) and 102
+49244378112). Decisions 101 ([[ewe Viewer Is a libewe App — poppler and Blitz]]) and 102
 ([[ewe Player Is a libewe App — the video under the window]]). The owner, 2026-12-13: "start
 viewer, mail and player ports too" — for the engines "use poppler + Blitz"; 2026-12-14: "release
 everything that's missing". The maps: `docs/VIEWER-LIBEWE.md`, `docs/PLAYER-LIBEWE.md`. The

@@ -10,7 +10,7 @@ up: "[[Home]]"
 
 **Released (2026-12-14): Safe 0.6.0-beta — the window is a libewe app** (decision 99,
 [[Safe's Window Is a libewe App — the prompts fail closed]]; ewe-safe#28, merge `2062ebb`,
-release run 49233132777; `[ewe]` publish run @@PUBRUN@@). Only the window moved (`window/`,
+release run 49233132777; `[ewe]` publish run 49244378112). Only the window moved (`window/`,
 binary `ewe-safe-app`, app id `ewe-safe`, prompts `ewe-safe-unlock`); the daemon, the CLI and
 the protocol are 0.5.4's. The prompts fail closed and read only what they show; Edit shows
 secrets masked with an eye; the Emergency Kit prints as a PDF. First frame 153 vs 569 ms, 19.7
