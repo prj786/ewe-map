@@ -15,7 +15,9 @@ First-party plugin (API 3, 1.0.1 since ewe 0.31.0-beta: Quick Access lists
 logins and notes only — cards, addresses and SSH keys stay in the Safe
 window), vendored in the payload since **ewe
 0.27.0-beta**, opt-in like every plugin (`default: false`, `migrate:
-false`), `requires` the `ewe-safe` package ([[ewe-safe]], RFC-008). It is
+false`), `requires` the `ewe-safe` package ([[ewe-safe]], RFC-008) — until ISO 0.18 picking
+the plugin was how the app arrived; since ISO 0.19 the app is on every new install and only
+the plugin is picked (decision 104). It is
 Safe's presence on the desktop; the fill picker stays the
 [[Passwords Plugin]] (`Super+P`, provider `ewe`).
 

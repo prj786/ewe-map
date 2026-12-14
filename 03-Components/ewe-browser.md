@@ -6,19 +6,32 @@ title: ewe-browser
 up: "[[Home]]"
 ---
 
-# ewe-browser — the browser, files and music app
+# ewe-browser — the browser, files and music app (retired)
 
-> **Since ewe 0.54 (2026-12-04) not ewe's browser any more**: ewe Web is
-> ([[ewe Web Is the Browser — a pacman package]], decision 88). This one stays
-> in `[ewe]` as an opt-in package; machines that have it keep its updates.
+> **Retired in ewe 0.57.1-beta (2026-12-14)** — owner: "i want ewe browser to
+> be deleted and replace it ewe web"
+> ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision 104).
+> The `ewe` package `conflicts` with and `replaces` `ewe-browser`, so
+> `pacman -Syu` removes it (phase 20 does on the get.sh path); `[ewe]` no
+> longer carries it (ewe-repo#13, a publish gate wants `replaces =
+> ewe-browser`); at login `start-hyprland.sh` drops its folder handler and
+> defaults. The shell, the dock, Komble, ewe Player, ewe Settings and ewe Sync
+> no longer name it. **Kept:** the repo (public, not archived), the person's
+> profile `~/.config/ewe-browser/` and the account's
+> `ewe/browser/{bookmarks,history,settings,tabs-<machine>}.json` — ewe Web
+> imports none of it yet. **Still calling it** (open): ewe Mobile's *Watch on
+> phone* (`ewe-browser tabs`, `watch.rs`) and Shaun (`browser.rs`, its
+> knowledge pack, the `ewe.companion` plugin). From ewe 0.54 to 0.57.0
+> (decision 88) it was an opt-in package nothing pulled in. **The browser is
+> [[ewe-web]].** The rest of this note is the record of what it was.
 
 `~/Projects/ewe/ewe-browser` · [github.com/prj786/ewe-browser](https://github.com/prj786/ewe-browser) ·
 Electron 44 (castlabs ECS build, Chromium 152) + Solid · GPL-3.0-only ·
-**0.4.0-beta** released 2026-10-18 (0.3.0-beta on 2026-10-17, 0.2.2-beta and 0.2.1-beta on 2026-10-16, 0.2.0-beta on 2026-10-15, 0.1.0-beta on 2026-10-14)
+**0.9.0-beta** (2026-11-21) is its **last release** (0.8.4-beta 2026-11-19, … 0.4.0-beta 2026-10-18, 0.3.0-beta 2026-10-17, 0.2.2-beta and 0.2.1-beta 2026-10-16, 0.2.0-beta 2026-10-15, 0.1.0-beta 2026-10-14)
 
-**Its successor, [[ewe-web]] (ewe Web, Firefox's engine), is released as an eep app beside it (0.1.0-beta, 2026-12-03, decision 87); until RFC-013's cut-over this Electron app stays what `ewe` depends on.**
+**Its successor, [[ewe-web]] (ewe Web, Firefox's engine), was released as an eep app beside it (0.1.0-beta, 2026-12-03, decision 87) and became the browser `ewe` depends on in 0.54 (decision 88).**
 
-**The desktop's browser** since it replaced Helium
+**The desktop's browser** (2026-10-14 → 2026-12-04) since it replaced Helium
 ([[ewe browser replaces Helium]]): a Chromium-engine browser with a left tab
 rail, a thin bottom bar for workspaces and tools, a command palette, bookmarks, downloads and history, plus
 `app://` pages for a home screen, a file manager, viewers (images, video,
@@ -204,8 +217,10 @@ Exactly the Komble pattern ([[Packaging and Updates]]): a root `PKGBUILD`,
 `packaging/` (desktop entry, the globe icon per [[App Icons — one line glyph per app]]),
 `scripts/gen-icons.sh`, and `release.yml` (tag `vX.Y.Z-beta` → makepkg in an
 Arch container → `ewe-browser-X.Y.Zbeta-1-x86_64.pkg.tar.zst` on the GitHub
-release). ewe-repo's `publish` collects it; the `ewe` package depends on it;
-phase 20 installs it on the tarball path; Komble lists it in `first_party.rs`.
+release). ewe-repo's `publish` collected it until 0.57.1 (ewe-repo#13); the
+`ewe` package depended on it until 0.54 and replaces it since 0.57.1; phase
+20 installed it on the tarball path until 0.54 and removes it since 0.57.1;
+Komble listed it in `first_party.rs` until 0.29.2.
 
 - The package carries its **own Electron runtime** under `/usr/lib/ewe-browser`
   (`/usr/bin/ewe-browser` is a symlink): Widevine needs castlabs' build, which

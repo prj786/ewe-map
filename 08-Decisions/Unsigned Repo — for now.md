@@ -8,6 +8,16 @@ up: "[[Home]]"
 
 # The unsigned repo — a temporary, scheduled state
 
+> **Done: `[ewe]` is signed since 2026-08-27** (recorded 2026-12-14; the
+> vault had lagged — the repos win). ewe-repo's publish signs every package
+> and `ewe.db` with the key `639CA544B61509B3FC2621ABADBCD432FC0763C1`
+> (ewe-repo `ff9d4e2`, the private key an Actions secret, the public one
+> shipped as `ewe.gpg`). New installs **require** signatures: ewe's phase 10
+> trusts the key and writes `SigLevel = Required DatabaseRequired` (ewe
+> `0b3950a`, 2026-08-28), and so do the ISO and both of its installers
+> (ewe-os `c89bf7a`, 2026-08-28). A machine that already had an `[ewe]`
+> stanza keeps its own line. Below is the record of the temporary state.
+
 ## The state
 
 `[ewe]` packages are currently **unsigned**:

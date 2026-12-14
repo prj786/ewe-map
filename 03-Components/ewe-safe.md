@@ -14,7 +14,9 @@ Rust workspace (keepass-rs, vendored with one fix) · the window native on [[lib
 [[RFC-008 — ewe Safe]] · **0.6.0-beta released 2026-12-14** (the window on libewe, decision 99,
 below); 0.5.4-beta 2026-12-13 (a closed approve prompt is Deny); 0.4.0-beta 2026-11-01 (Safe is
 the SSH gate, `docs/GATE.md`); 0.3.0-beta 2026-10-18; 0.2.0-beta and 0.1.0-beta 2026-10-15 ·
-opt-in from `[ewe]` (`pacman -S ewe-safe`; the desktop plugin: [[Safe Plugin]]) — every
+**on every new install since ISO 0.19.0-beta** (decision 104 — the installer's pacman run, not
+an `ewe` dependency; before it the app came only with the ewe Safe plugin; an older machine:
+`sudo pacman -S ewe-safe`; the desktop plugin stays opt-in: [[Safe Plugin]]) — every
 version in [[Version Ledger]], the plan in [[Roadmap — ewe-safe]].
 
 One KDBX 4 file in a **place** you pick, held unlocked by a small daemon,

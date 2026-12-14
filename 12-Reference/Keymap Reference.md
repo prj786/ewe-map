@@ -21,7 +21,7 @@ hyprland.lua — and exist only while their plugin is enabled.
 | `Super+Return` | terminal (kitty) |
 | `Super+D` | launcher — fuzzy app/file search |
 | `Super+E` | file manager — ewe Files (`ewe-files-app`, 0.44; Nemo before) |
-| `Super+B` | browser — the default from Settings → Default Apps, else ewe browser |
+| `Super+B` | browser — the one you have open comes forward, else the default from Settings → Default Apps, else ewe Web (ewe 0.57.1: ewe Web only; the Electron ewe Browser is retired) |
 | `Super+C` | calendar: GNOME Calendar when installed, else this month as a notification (`scripts/calendar.sh`) |
 | `Super+,` | Settings |
 | `Super+N` | toggle Quick Settings |
@@ -76,10 +76,13 @@ Drag to move · drag edge/resize (see SHORTCUTS.md for the full set).
 | 3, left / right | switch the workspaces of the display you are on |
 | 3, up | Overview (`qs ipc call overview toggle`) |
 | 3, down | a new empty workspace on the display you are on (never piles up empty ones; `workspaces.lua`) |
-| 4, left / right | **only while ewe browser is focused:** its next / previous workspace (`ewe-browser workspace next\|prev`; fingers left → next); nothing elsewhere — ewe 0.30.0-beta, [[Four Fingers — ewe browser's workspaces]] |
-| 2, sideways | inside ewe browser's pages: back / forward — the browser's own gesture, not Hyprland's (with natural scrolling, fingers right = back) |
+| 4, left / right | **only while ewe Web is focused:** its next / previous workspace (Ctrl+Alt+→/← sent to it, `hl.dsp.send_shortcut`; ewe 0.54); nothing elsewhere — ewe 0.30.0-beta did this for the Electron ewe browser (`ewe-browser workspace next\|prev`), gone in 0.57.1, [[Four Fingers — ewe browser's workspaces]] |
+| 2, sideways | inside the browser's pages (the retired ewe browser's own gesture; ewe Web: Firefox's): back / forward — the browser's own gesture, not Hyprland's (with natural scrolling, fingers right = back) |
 
 ## Inside ewe browser (the app's own keys, not Hyprland)
+
+> **Retired in ewe 0.57.1** (decision 104) — kept as the record. ewe Web's keys are in
+> [[ewe-web]].
 
 All rebindable in the browser's Settings → Keyboard shortcuts (they sync
 with the browser's settings). The defaults since 0.4.0-beta:

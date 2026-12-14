@@ -19,9 +19,22 @@ browser ([[ewe Web — Firefox's engine, an eep app]], decision 87). The plan is
 accepted 2026-12-02): fork Firefox's release tarball thinly, ewe's look in
 chrome JS/CSS, ewe's logic in a Rust sidecar.
 
-It shares nothing with the Electron [[ewe-browser]] (opt-in since ewe
-0.54): binary, Wayland app id, launcher entry and icon `ewe-web`, sidecar
-`ewe-web-core`, profile `~/.mozilla/ewe-web`.
+**Since ewe 0.57.1 it is the only browser**: the Electron [[ewe-browser]]
+(opt-in from 0.54) is retired — `ewe` replaces it, `[ewe]` dropped it, the
+shell, dock 1.7.2, Komble, ewe Player, ewe Settings and ewe Sync know only
+ewe Web ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision
+104). ewe Web **imports nothing of ewe Browser's yet**: bookmarks, history,
+settings and tabs stay in `~/.config/ewe-browser/` and on the account at
+`ewe/browser/` (bookmarks would be easy through an HTML file; history needs
+ewe Web code). It has **no account sync of its own** yet — ewe Sync's *Sync
+now* still writes `~/.local/state/ewe/sync-now` for it to read one day.
+
+It shares nothing with the Electron browser: binary, Wayland app id,
+launcher entry and icon `ewe-web`, sidecar `ewe-web-core`, profile
+`~/.mozilla/ewe-web`. Spelling: every hunspell dictionary in
+`/usr/share/hunspell` (`spellchecker.dictionary_path`); it does not read
+`[desktop.language] check_spelling` / `spellcheck` (an open question for ewe
+Settings).
 
 ## Install and update
 
@@ -63,7 +76,7 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
   [{id, url, filename, path, mime, received, total, speed, status,
   started, ended}]}`, newest first, ms, `progressing | paused | completed
   | cancelled | interrupted`; atomic, at most once a second; private
-  windows never. Read by [[Dock Plugin]] 1.7.0 (with ewe-browser's).
+  windows never. Read by [[Dock Plugin]] 1.7.0 (with ewe-browser's until 1.7.2; ewe Web's only since).
 - The sidecar reads ewe Sync's `~/.config/ewe/cloud.json` (the account) —
   rule 6: nothing in ewe Web signs in or syncs.
 - `--ewe-remote-workspace <computer>` and Ctrl+Alt+→/← — ewe's shell calls

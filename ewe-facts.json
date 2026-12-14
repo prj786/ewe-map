@@ -4,15 +4,17 @@
   "generated": "2026-12-14",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.57.0-beta",
-    "ewe_os": "0.18.0-beta",
+    "ewe_de": "0.57.1-beta",
+    "ewe_de_next": "0.57.2-beta",
+    "ewe_de_next_note": "ewe main's VERSION moved to 0.57.2-beta (another session's wave: Dock 1.8.0) right after this wave; that session's vault branch records it — accepted here only so the honesty check passes",
+    "ewe_os": "0.19.0-beta",
     "ewe_repo": "rolling-x86_64",
-    "komble": "0.29.1-beta",
-    "ewe_sync": "0.19.1-beta",
+    "komble": "0.29.2-beta",
+    "ewe_sync": "0.19.2-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.29.1-beta",
-    "ewe_browser": "0.9.0-beta",
+    "ewe_settings": "0.29.2-beta",
+    "ewe_browser": "0.9.0-beta (the last release; retired in ewe 0.57.1-beta, 2026-12-14 — decision 104)",
     "ewe_web": "0.2.1-beta",
     "plugin_api": 3,
     "addons": {
@@ -28,7 +30,7 @@
       "ewe.phone": "1.2.1",
       "ewe.mail": "1.2.0",
       "ewe.cast": "1.0.2",
-      "ewe.dock": "1.7.0",
+      "ewe.dock": "1.7.2",
       "ewe.safe": "1.2.0",
       "ewe.companion": "0.9.0",
       "ewe.slack": "0.4.0",
@@ -36,7 +38,7 @@
     },
     "ewe_safe": "0.6.0-beta",
     "ewe_companion": "0.5.0-beta",
-    "ewe_apps": "0.9.0-beta",
+    "ewe_apps": "0.9.1-beta",
     "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev: 6fbf2a1 in ewe-apps 0.9.0-beta, ddb04cb in the others)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
     "release_2026_11_20": "the 0.45 milestone wave: ewe 0.45.0-beta, ewe-settings 0.25.0-beta, ewe-apps 0.1.1-beta, komble 0.23.1-beta, ewe-sync 0.17.1-beta, ewe-safe 0.5.1-beta; plugins dock 1.5.0, clipboard 1.3.0, sysmon 2.1.0, media 1.1.0, places 1.2.0 (tags in the Version Ledger)",
@@ -74,7 +76,8 @@
     "release_2026_12_12_assistant": "Shaun's Assistant (decision 94): ewe-companion 0.4.0-beta (ewe-companion#11 merged as c13e451, tag v0.4.0-beta, release run 49009309359) and ewe.companion 0.8.0 (ewe-plugin-companion#10, aa15ecc) vendored in ewe 0.56.0-beta (ewe#116 merged as 92ffdeb, tag v0.56.0-beta); [ewe] publish run 49009866022; no ISO",
     "release_2026_12_13_safe": "Safe 0.5.4-beta (ewe-safe#27, 4bc9039): a --approve prompt closed by the compositor is Deny (exit 0 was Allow since 0.4.0); the agent wants stdout `allow` + exit 0; compact prompts exit 1 when closed; a failed Save keeps a card's code and PIN",
     "release_2026_12_13_gaming": "games, quiet laptop power and Shaun 0.5 (decisions 96-98): ewe 0.57.0-beta (ewe#117 merged as 4ba1d76, tag v0.57.0-beta; branch feat/gaming-wave = feat/gaming + feat/power-limits) with ewe-settings 0.29.0-beta (ewe-settings#35, release run 49161615696), ewe-companion 0.5.0-beta (ewe-companion#12, release run 49165285019), ewe.companion 0.9.0 (ewe-plugin-companion#11) and ewe.sysmon 2.2.0 (ewe-plugin-sysmon#4) vendored; [ewe] publish run 49221399994; no ISO",
-    "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)"
+    "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)",
+    "release_2026_12_14_new_installs": "every new install has ewe's apps, ewe Browser retired (decision 104), released 2026-12-14: ewe-os 0.19.0-beta (ewe-os#25, merge 4af3034; ISO run 49307521638, 2685173760 bytes, sha256 fe6ab61974b23be228b164d53a47325450bfc60b3982664ea60e1dd50dfb40eb, two .part files + SHA256SUMS on a non-pre-release, the Archive upload skipped (no IA keys); test ISO run 49281183777, 2685173760 bytes; built after the [ewe] publish, it carries ewe 0.57.1, komble 0.29.2, ewe-apps 0.9.1, ewe-settings 0.29.2, ewe-sync 0.19.2, ewe.dock 1.7.2) — ten ewe apps on every new install, the installer in ewe's design system, 28 UI bugs; ewe 0.57.1-beta (ewe#118, merge 0f17081, tag by release.sh --publish, main CI 49299747618) — conflicts/replaces ewe-browser; ewe.dock 1.7.2 (ewe-plugin-dock#8, ad7d421, merged in 8b05c55, no tag, vendored); komble-arch 0.29.2-beta (#32, run 49296741029), ewe-apps 0.9.1-beta (#16, run 49296745958), ewe-settings 0.29.2-beta (#37, run 49296753261), ewe-sync 0.19.2-beta (#23, run 49296759369); ewe-repo#13 (merge 8c7db58; no ewe-browser; gate replaces = ewe-browser); [ewe] publish run 49300078159 (the gate passed; ewe.db: ewe 0.57.1beta-1, komble-arch 0.29.2beta-1, ewe-apps 0.9.1beta-1, ewe-settings 0.29.2beta-1, ewe-sync 0.19.2beta-1, ewe-safe 0.6.0beta-1, ewe-mobile 0.3.0beta-1, ewe-mail 0.2.0beta-1, ewe-web 0.2.1beta-1, eep 0.6.0beta-1, ewe-cast 0.13.0beta-1, ewe-companion 0.5.0beta-1, no ewe-browser)"
   },
   "repos": [
     {
@@ -85,7 +88,7 @@
     },
     {
       "name": "ewe-os",
-      "role": "distro: archiso profile -> live/install ISO",
+      "role": "distro: archiso profile -> live/install ISO; the graphical installer is the last Tauri app (0.19.0-beta: ewe's design system, ten ewe apps on every new install)",
       "stack": "archiso, bash, Tauri (installer)"
     },
     {
@@ -116,13 +119,13 @@
     },
     {
       "name": "ewe-browser",
-      "role": "ewe browser: the desktop's browser, files and music app (replaced Helium); 0.4.0-beta (2026-10-18): fills logins with Safe only (decision 40), site permissions ask per site (decision 42), Privacy and security, site search; 0.8.4-beta (2026-11-19): the apps permission kind, Play in ewe Player (EWE_PLAYER_BIN), folder give-back ewe-files-app.desktop 0.9.0-beta released 2026-11-21 (ewe-browser#24): spell checking follows ewe.conf [desktop.language] with Chromium's own dictionaries; Play in ewe Player on video links/pages (isPlayableUrl) (decisions 67, 68).",
+      "role": "RETIRED in ewe 0.57.1-beta (2026-12-14, decision 104): the Electron ewe Browser, the desktop's browser from 2026-10-14 (replaced Helium) to ewe 0.54 (2026-12-04, decision 88), opt-in until 0.57.0; ewe now conflicts/replaces it and [ewe] no longer carries it (ewe-repo#13). The repo is kept, public, not archived; last release 0.9.0-beta (2026-11-21). Was: ewe browser: the desktop's browser, files and music app (replaced Helium); 0.4.0-beta (2026-10-18): fills logins with Safe only (decision 40), site permissions ask per site (decision 42), Privacy and security, site search; 0.8.4-beta (2026-11-19): the apps permission kind, Play in ewe Player (EWE_PLAYER_BIN), folder give-back ewe-files-app.desktop 0.9.0-beta released 2026-11-21 (ewe-browser#24): spell checking follows ewe.conf [desktop.language] with Chromium's own dictionaries; Play in ewe Player on video links/pages (isPlayableUrl) (decisions 67, 68).",
       "stack": "Electron 44 (castlabs ECS) + Solid, TypeScript",
       "license": "GPL-3.0-only"
     },
     {
       "name": "ewe-web",
-      "role": "ewe Web: ewe's browser on Firefox's engine (RFC-013): the release tarball + a short patch queue, ewe's chrome in JS/CSS (sidebar, workspaces incl. ewe Share remote ones, command bar, Peek, split view by dragging, the home page, downloads, Safe), the ewe-web-core Rust sidecar; THE browser since ewe 0.54 — pacman package ewe-web in [ewe] that ewe depends on (decision 88), also an AppImage + ewe-web.eep for other systems; 0.2.0-beta released 2026-12-04. Local checkout ewe-browser-next/ (ewe-web/ links to it).",
+      "role": "ewe Web: ewe's browser on Firefox's engine (RFC-013): the release tarball + a short patch queue, ewe's chrome in JS/CSS (sidebar, workspaces incl. ewe Share remote ones, command bar, Peek, split view by dragging, the home page, downloads, Safe), the ewe-web-core Rust sidecar; THE browser since ewe 0.54 and the only one since 0.57.1 (decision 104) — pacman package ewe-web in [ewe] that ewe depends on (decision 88), also an AppImage + ewe-web.eep for other systems; 0.2.0-beta released 2026-12-04. Local checkout ewe-browser-next/ (ewe-web/ links to it).",
       "stack": "Firefox 161 (Gecko) + chrome JS/CSS, Rust sidecar",
       "license": "MPL-2.0"
     },
@@ -1036,7 +1039,7 @@
   "known_limits": [
     "Komble: not yet run against a live pacman",
     "ewe-cast Chromecast: seconds of latency (HLS); true mirroring is a future milestone",
-    "ewe-repo: packages unsigned (SigLevel = Optional TrustAll) until signing ships",
+    "ewe-repo: SIGNED since 2026-08-27 (every package + ewe.db, key 639CA544B61509B3FC2621ABADBCD432FC0763C1, ewe-repo ff9d4e2); new installs require it (SigLevel = Required DatabaseRequired: ewe phase 10 0b3950a, ewe-os c89bf7a, both 2026-08-28); ewe-repo's README still says unsigned (stale)",
     "ewe-sync: cannot create Nextcloud accounts; no selective sync inside a pair; no bandwidth limits (nextcloudcmd 35 has --unsyncedfolders/--uplimit; not wired)",
     "Google Gmail: restricted scope - <=100 test users without a CASA audit",
     "0.25.0-beta unreleased: Welcome Add-ons step, Shell.toggleOverview/primaryScreenName/dockItems/closePopups, VERSION bump and 90-postcheck 1.4.1-2.1 were still being integrated on 2026-10-04",
@@ -1069,7 +1072,7 @@
     "install": "ewe-plugin install <id> | Komble --addons (page 'Plugins') | Welcome Plugins step",
     "migrate_marker": "~/.local/state/ewe/addons-migrated (JSON list of considered ids; local, never synced)",
     "state_dir": "~/.local/state/ewe/plugins/<id>/",
-    "preinstalled": "shell core (bar, launcher, Overview, Quick settings basics, notifications, lock, OSD, polkit, Welcome), ewe-settings, Komble, ewe-sync, ewe browser",
+    "preinstalled": "shell core (bar, launcher, Overview, Quick settings basics, notifications, lock, OSD, polkit, Welcome) and ewe's apps: as ewe's dependencies ewe Web, ewe Files, ewe Player, ewe Viewer, ewe Mail, ewe Sync, ewe Settings, Komble; on a new install from ISO 0.19 also ewe Safe and ewe Mobile (new_installs). No plugin.",
     "ids": [
       "ewe.clipboard",
       "ewe.screenshot",
@@ -1757,7 +1760,7 @@
     "catalog": "285 apps (0.5): 139 arch, 114 appimage, 32 nix (every AppImage with GitHub's digest); 43 in 0.2"
   },
   "ewe_mobile": {
-    "status": "0.3.0-beta 2026-12-14 (09e42dc; ewe-mobile#7; on libewe + the feature-rich features, decision 100) — 0.2.1-beta 2026-11-27 (e657066; ewe-mobile#4; a phone app opened here no longer shows a black window while the phone sleeps) — 0.2.0-beta 2026-11-26 (d8f33b9; ewe-mobile#3; Screen, Apps, the C3 verbs) — 0.1.1-beta 2026-11-26 (c64a5b4; the Remote page) — 0.1.0-beta 2026-11-23 (ca5f921) — PUBLIC repo since 2026-11-27; opt-in package in [ewe] (decision 82)",
+    "status": "0.3.0-beta 2026-12-14 (09e42dc; ewe-mobile#7; on libewe + the feature-rich features, decision 100) — 0.2.1-beta 2026-11-27 (e657066; ewe-mobile#4; a phone app opened here no longer shows a black window while the phone sleeps) — 0.2.0-beta 2026-11-26 (d8f33b9; ewe-mobile#3; Screen, Apps, the C3 verbs) — 0.1.1-beta 2026-11-26 (c64a5b4; the Remote page) — 0.1.0-beta 2026-11-23 (ca5f921) — PUBLIC repo since 2026-11-27; its own package in [ewe] (decision 82), on every new install since ewe-os 0.19.0-beta and still not an ewe dependency (decision 104)",
     "decision": 82,
     "plan": "RFC-012 (decision 77) built in the 2026-11-26 ecosystem wave; open: the release key for the Android app, the screen inside the window",
     "remote_page": "the phone takes the pointer and keys only once KDE Connect is an accessibility service there; remoteState (false = show what to switch on) and keyPressReceived (the phone typed the key) are the only things it says back; sendKeyPress(key, specialKey, shift, ctrl, alt, super, sendAck) — seven arguments since kdeconnect 26.08; a phone's scroll is whole pages (dy summed, one page past 500)",
@@ -2045,5 +2048,93 @@
       "7zip"
     ],
     "flaky_test": "ewe-apps apps::tests::takes_archives_asks_eep_once_per_binary (a fake eep script with a 2 s limit) fails under load"
+  },
+  "new_installs": {
+    "decision": 104,
+    "since": "ewe-os 0.19.0-beta (2026-12-14, ewe-os#25)",
+    "apps": [
+      "ewe Web",
+      "ewe Files",
+      "ewe Player",
+      "ewe Viewer",
+      "ewe Mail",
+      "ewe Safe",
+      "ewe Mobile",
+      "ewe Sync",
+      "ewe Settings",
+      "Komble"
+    ],
+    "installer_base_set": "ewe-install EWE_PACKAGES=(ewe ewe-safe ewe-mobile), one pacman run in the target: pacman -Sy --noconfirm --needed <no-stall> pipewire-jack noto-fonts gnome-keyring fuse2 ewe ewe-safe ewe-mobile; the graphical installer's layer verb runs ewe-install --layer-only, so the list is shared",
+    "via_ewe_depends": [
+      "ewe-web",
+      "ewe-apps (Files, Player, Viewer)",
+      "ewe-mail",
+      "ewe-sync",
+      "ewe-settings",
+      "komble-arch"
+    ],
+    "via_installer_only": [
+      "ewe-safe",
+      "ewe-mobile"
+    ],
+    "ewe_depends_on_them": false,
+    "upgrade": "pacman -Syu never adds ewe-safe or ewe-mobile; an older machine: sudo pacman -S ewe-safe ewe-mobile",
+    "named_providers": {
+      "jack": "pipewire-jack",
+      "ttf-font": "noto-fonts (was gnu-free-fonts, pulled by ewe Web)",
+      "org.freedesktop.secrets": "gnome-keyring (was chipass, pulled by qtkeychain)"
+    },
+    "iso_packages_added": [
+      "webkit2gtk-4.1 (the installer is Tauri; nothing else pulls WebKitGTK since the libewe wave)",
+      "gnome-keyring"
+    ],
+    "apps_screen": "no From ewe picks; one line names the ten apps; the Summary's ewe's apps row repeats it (installer/src/lib/firstparty.js; tests/firstparty-test.mjs checks EWE_PACKAGES and the ewe .PKGINFO, no ewe Browser)",
+    "plugins_stay_opt_in": [
+      "ewe.safe",
+      "ewe.phone"
+    ],
+    "tests": [
+      "installer/tests/ui-test.mjs (new: Your login, disk words, step names)",
+      "installer/tests/firstparty-test.mjs",
+      "installer/tests/helper-test.sh (webkit2gtk-4.1 guarded)"
+    ],
+    "not_tested": [
+      "bare metal",
+      "the boot-stick exclusion on a real stick"
+    ],
+    "vm_notes": [
+      "ewe-os#26 (1a2e174): EWE_VM_GRAB_HOVER=1 adds grab-on-hover=on in vm.sh's windowed modes",
+      "QEMU: Restart now boots the ISO again (-boot d, OVMF rebuilds BootOrder from fw_cfg); vm.sh down + reboot-disk; on metal bootctl install writes the NVRAM entry + BOOTX64.EFI",
+      "a real install takes about 8-13 min, almost all downloading ~2 GB"
+    ],
+    "open": [
+      "Ctrl+A outside a text field selects the whole installer page (one-line CSS fix)",
+      "the website's launcher picture still shows ewe Browser (a real-desktop capture)"
+    ]
+  },
+  "ewe_browser_retired": {
+    "decision": 104,
+    "since": "ewe 0.57.1-beta (2026-12-14, ewe#118)",
+    "package": "ewe conflicts=('strongswan' 'ewe-browser') replaces=('strongswan' 'ewe-browser'): pacman -Syu asks 'Replace ewe-browser with ewe/ewe? [Y/n]' (default yes; --noconfirm removes it); proven in an archlinux container, with and without ewe-browser in the db",
+    "get_sh_path": "phase 20: pacman -R --noconfirm ewe-browser once ewe-web is installed",
+    "login_sweep": "start-hyprland.sh, when ewe-browser is not on PATH: removes ~/.local/share/applications/ewe-browser-folders.desktop and ewe-browser.desktop (only if Exec runs ewe-browser), defaults naming them (folders -> ewe-files-app.desktop, http/https/html -> ewe-web.desktop)",
+    "marker": "~/.local/state/ewe/startup-ewe-browser-gone.done (re-runs the 0.55 startup-entry sweep; the 0.55 one was startup-ewe-browser.done)",
+    "shell": "Super+B, the four-finger swipe, browser_classes, open-url.sh, RemoteState.qml browse (ewe-web --ewe-remote-workspace only), Globals dead-pin repair: ewe Web only; ewe-game Ultra closes only ewe Sync",
+    "publish_gate": "ewe-repo#13: the publish no longer carries ewe-browser; the ewe contents gate wants 'replaces = ewe-browser' in the ewe .PKGINFO (refuses, cron too, until it does)",
+    "apps": {
+      "ewe.dock": "1.7.2: Downloads reads only ~/.config/ewe-web/downloads.json",
+      "komble-arch": "0.29.2-beta: ewe-browser out of first_party::DISCOVER; ewe-web shows as 'ewe Web'",
+      "ewe-apps": "0.9.1-beta: ewe Player 'Open in ewe Web' (ewe-web, else xdg-open)",
+      "ewe-settings": "0.29.2-beta: no 'Not in ewe Browser yet'; Ultra text names only ewe Sync",
+      "ewe-sync": "0.19.2-beta: no ewe Browser row, Need::Browser, browser_status, Welcome back ewe/browser/ look; sync.browser not settable from the window; folder_open = xdg-open"
+    },
+    "kept": "the repo prj786/ewe-browser (public, not archived); ~/.config/ewe-browser/; <dav>/ewe/browser/{bookmarks,history,settings,tabs-<machine>}.json; a sync.browser value in ewe.conf",
+    "ewe_web_imports": "none yet (bookmarks: easy via an HTML file; history needs ewe Web code)",
+    "still_naming_it": [
+      "ewe-mobile crates/mobile-core/src/watch.rs: Watch on phone asks `ewe-browser tabs` (broken)",
+      "ewe-companion browser.rs, the knowledge pack, ewe.companion Service.qml",
+      "libewe crates/ewe-conf/src/schema.rs: sync.browser",
+      "ewe-settings: Check spelling as you type + its list, read by nothing (owner's call)"
+    ]
   }
 }

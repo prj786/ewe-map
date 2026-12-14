@@ -10,14 +10,21 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-sync` · [github.com/prj786/ewe-sync](https://github.com/prj786/ewe-sync) ·
 native on [[libewe]] since **0.19.0-beta** (a Tauri v2 + Svelte 5 app until 0.18;
-`docs/SYNC-LIBEWE.md` in the repo tells the port) · **0.19.1-beta released 2026-12-14**
+`docs/SYNC-LIBEWE.md` in the repo tells the port) · **0.19.2-beta released 2026-12-14**
+(ewe-sync#23, release run 49296759369: ewe Browser retired from the Overview — its row and
+switch, `Need::Browser` and its alert, `browser_status`, the Welcome back look at `ewe/browser/`
+and "browser" in the Account pane's words are gone; `sync.browser` is no longer a key the window
+may set; `folder_open` always uses `xdg-open`. Nothing of the person's is touched: `ewe/browser/`
+on the server, `~/.config/ewe-browser/` and a `sync.browser` value stay. ewe Web has no account
+sync yet; *Sync now* still writes `~/.local/state/ewe/sync-now` —
+[[Every New Install Has ewe's Apps — ewe Browser retired]]) · **0.19.1-beta released 2026-12-14**
 (ewe-sync#22, merge `75b50f2`, release run 49223405653: libewe `ddb04cb` + the
 `clipboard_wayland` patch — one Wayland data device, so drops and the clipboard work on
 Hyprland; nothing else changed) · RFC-006 (drafted under the
 working name **Flock**)
 
 **Your ewe account, in one place** — sign in once and everything follows:
-settings and apps (the one file, `ewe.conf`), the browser, passwords (Safe)
+settings and apps (the one file, `ewe.conf`), passwords (Safe)
 and folders, on every computer you sign in to. The bar shows the state; the
 window opens on the Overview ([[Sync — sign in once, everything follows]]).
 
@@ -81,7 +88,7 @@ flowchart LR
     SY -->|"folder engines"| NCC["nextcloudcmd (two-way)<br/>rclone copy (one-way)"]
     SY -->|"keyring playbook"| AUTH["ewe-auth keyring-reset"]
     SY -->|"keep the shell card in step"| QS["qs ipc call cloud refresh"]
-    SY -->|"sync-folders.json · sync-now"| BR["ewe browser"]
+    SY -->|"sync-folders.json · sync-now"| BR["apps that sync by themselves<br/>(ewe Browser until 0.19.2)"]
     SY -->|"ewe-safe status / sync"| SF["Safe"]
 ```
 

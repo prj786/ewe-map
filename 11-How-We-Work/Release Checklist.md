@@ -62,12 +62,14 @@ publish is the last step of every wave.**
 ## 4. ewe-repo publish
 
 - [ ] Run the `publish` workflow after any ewe / komble-arch /
-      ewe-settings / ewe-sync / ewe-browser / ewe-apps release (triggers: manual `workflow_dispatch`,
+      ewe-settings / ewe-sync / ewe-web / ewe-apps / ewe-mail / ewe-safe / ewe-mobile release
+      (ewe-browser until it was retired in 0.57.1) (triggers: manual `workflow_dispatch`,
       `repository_dispatch` type `publish`, Monday cron).
 - [ ] It rebuilds everything from the latest releases + AUR PKGBUILDs and
       recreates the x86_64 release (`ewe.db` + packages).
-- [ ] Until signing lands, keep `SigLevel = Optional TrustAll` documented
-      honestly (see [[Unsigned Repo — for now]]).
+- [ ] The publish signs every package and the db (`EWE_SIGNING_KEY`,
+      key `639CA544…0763C1`) — new installs require signatures since
+      2026-08-28 (see [[Unsigned Repo — for now]], now the history).
 
 ## 5. The ISO (ewe-os)
 

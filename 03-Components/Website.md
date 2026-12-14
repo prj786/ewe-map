@@ -65,7 +65,7 @@ mindmap
       install
       the desktop
       apps
-        ewe Browser
+        ewe Web (/docs/apps/browser/)
         Files, Player, Viewer
         ewe Mobile
         Safe
@@ -100,8 +100,23 @@ links and the sitemap all read `src/lib/docs/nav.js`; the plugin list
 (`/features/#plugins`, `/docs/plugins/built-in/`, `/docs/repositories/`) reads
 `src/lib/docs/addons.js`; the apps list on `/apps/` is generated from an eep
 release (`npm run apps`); the ISO version and download links are
-`src/lib/release.js`. ewe Mobile has a docs page, `/docs/apps/mobile/`
-([[ewe Mobile]], decision 82).
+`src/lib/release.js` (`VERSION`, the rounded `ISO_SIZE`, `WHOLE_ISO_LIVE`
+— still false: the Internet Archive upload has never run, so the button
+leads to the GitHub release's parts). ewe Mobile has a docs page,
+`/docs/apps/mobile/` ([[ewe Mobile]], decision 82).
+
+**ISO 0.19 / ewe 0.57.1** (prj786.github.io#24, merge `9fb2f51`, deployed 2026-12-14; `ISO_SIZE` '2.7 GB', `WHOLE_ISO_LIVE` still false — the button opens the release's two parts): `/docs/apps/browser/`
+keeps its URL and is ewe Web's page (a box says ewe Browser is gone and its
+data stays; the old `ewe-browser` command section went — ewe Web has none);
+nothing presents ewe Browser as the browser any more; the install docs,
+download page and `ewe-install` page describe the 0.19 installer (ten apps,
+nothing to tick, the password twice, Quit, the progress bar, the footer's
+install button); the Safe and Mobile pages say every new install has them
+(`sudo pacman -S ewe-safe ewe-mobile` on older ones); Shaun's page lost its
+ewe Browser row. **Open:** the home page's launcher picture
+(`static/img/launcher.{jpg,webp}`) still shows ewe Browser — a new capture on
+the real desktop; the site has no installer screenshots (the Summary is a
+drawing).
 
 ## The theme connection
 

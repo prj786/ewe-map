@@ -57,8 +57,8 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `eep install <id>` · `eep remove <id>` · `eep available` · `eep updates` · `eep doctor` (eep 0.5) | eep's CLI | Komble 0.27 (installs and removes catalog apps), ewe Files 0.6 (Delete on an app = `eep remove <id>…`) | yes — `available` has `source`, `installed` (+ `"by": "pacman"`), `update`; `list` marks folders `"bundle": true`; `updates` lists `moved` (installed one way, now offered another); `doctor` has `pacman.ready`, `pacman.behind`; **eep asks for the password itself — a store never wraps it in `pkexec`**; a closed dialog is not asked again by the watcher |
 | `eep add <archive> [--program <path>]` (eep 0.6) | eep's CLI | ewe Files 0.7 (Make an app) | yes — one JSON line: `{ok:true,id,name,version,card,bundle,archive,trashed,how}` · `{ok:false,error,name,choose:[…]}` (ask, then `--program`) · `{ok:false,error,name,missing:[…],packages:[…]}` · `{ok:false,error}`; Files shows Make an app only when `eep --version` ≥ 0.6.0 — [[An Archive Becomes an App — Toolbox stays yours]] |
 | `/usr/lib/eep/eep-helper` (polkit `io.github.prj786.eep.install` / `.adopt` / `.remove`) and the twin package **`eep-<id>`** (eep 0.5) | eep's package; the helper builds the twins | pacman (the twin's links in `/usr` and its dependencies), Komble (an installed `eep-<id>` = the app is installed) | yes — install, adopt and remove ask for an administrator's password (`auth_admin_keep`); the helper takes package NAMES, never `pacman -Sy`, never `pacman -U` on a user's file (only its own twins); `pacman -Rns eep-<id>` + the folder = removed |
-| `~/.local/state/ewe/sync-folders.json` (2026-10-31) | ewe-sync (atomic, every state change) | ewe browser's file manager, `ewe-files status`, `ewe-sync --status` | no — the connected-folders contract: `version` 1, `signed_in`, `account`, `auto`, `state` (idle\|syncing\|attention\|paused\|offline\|signed-out), `folders[]` {`key`, `name`, `local` (absolute, this machine), `remote`, `mode`, `engine` (ewe\|nextcloud-app), `state` (synced\|syncing\|pending\|paused\|error\|conflict\|offline), `last_sync` (epoch s), `conflicts`, `error`}, `account_folder` {`path`, `state` mounted\|synced\|off}; readers tolerate it missing and unknown fields |
-| `~/.local/state/ewe/sync-now` (2026-10-31) | ewe-sync's Sync now (epoch ms) | ewe browser (runs a sync cycle) | no — rule 6's nudge: no other app gets a sync button |
+| `~/.local/state/ewe/sync-folders.json` (2026-10-31) | ewe-sync (atomic, every state change) | `ewe-files status`, `ewe-sync --status` (ewe browser's file manager until it was retired, ewe 0.57.1) | no — the connected-folders contract: `version` 1, `signed_in`, `account`, `auto`, `state` (idle\|syncing\|attention\|paused\|offline\|signed-out), `folders[]` {`key`, `name`, `local` (absolute, this machine), `remote`, `mode`, `engine` (ewe\|nextcloud-app), `state` (synced\|syncing\|pending\|paused\|error\|conflict\|offline), `last_sync` (epoch s), `conflicts`, `error`}, `account_folder` {`path`, `state` mounted\|synced\|off}; readers tolerate it missing and unknown fields |
+| `~/.local/state/ewe/sync-now` (2026-10-31) | ewe-sync's Sync now (epoch ms) | nothing since ewe 0.57.1 (the retired ewe browser ran a sync cycle; ewe Web is the obvious next reader) | no — rule 6's nudge: no other app gets a sync button |
 | `~/.config/xdg-desktop-portal/hyprland-portals.conf` (0.48) | the repo (`dotfiles/xdg-desktop-portal`, linked by `deploy_portal`) | xdg-desktop-portal (read before `/usr/share`) | yes — FileChooser + AppChooser → `ewe;gtk`, the rest `hyprland;gtk` ([[RFC-011 — One File Picker]]) |
 | D-Bus `org.freedesktop.impl.portal.desktop.ewe` + private `org.ewe.Portal1` at `/org/ewe/Portal` (0.48) | `ewe-portal` (user unit, D-Bus activated) | xdg-desktop-portal; the shell answers through `Answer(id, json)` → `b` | the impl name is a portal contract; `Answer` is internal to ewe |
 | D-Bus `org.ewe.<app id, '-'→'_'>` at `/org/ewe/App`, `org.ewe.App1.Activate(as argv, s cwd)` (libewe, 2026-12-05) | every libewe app's first instance (`ewe::app`) | a second launch of the same app | the name rule and the method are libewe's contract; owners never allow replacement ([[libewe]]); first user: ewe Files 0.8 (`org.ewe.ewe_files_app`) |
@@ -69,7 +69,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.local/state/ewe/safe/` (`sync.json`, `cache/`, `backups/`, `machine.json`) | `ewe-safed` | `ewe-safed` | yes — Safe's per-machine state; the contract with callers is the socket/CLI (`ewe-safe/docs/PROTOCOL.md` v1, public API) |
 | `~/.local/state/ewe/safe/ssh-public.json` (Safe 0.2.0-beta) | `ewe-safed`, only while the SSH agent is on | the agent, to list keys while locked | yes — public keys and titles only, `0600`, never synced |
 | `~/.config/environment.d/90-ewe-safe-ssh.conf` (Safe 0.2.0-beta) | `ewe-safe ssh enable` / `disable` | systemd: `SSH_AUTH_SOCK` for new sessions | yes — written only after `[safe] ssh_agent = true` is recorded; `~/.ssh/config` is never edited |
-| `~/.config/ewe-browser/` (`history.db`, `sync/status.json`, `sync/machine-id`, `sync/tabs-remote.json`; since ewe browser 0.2.0-beta) · `permissions.json` (site decisions) and `site-search.json` (learned OpenSearch templates; since 0.4.0-beta) | ewe browser | ewe browser; `sync/status.json` is for ewe-sync to read | yes — the browser's profile; `Settings.privacy` is not synced (DNS is per machine) |
+| `~/.config/ewe-browser/` (`history.db`, `sync/status.json`, `sync/machine-id`, `sync/tabs-remote.json`; since ewe browser 0.2.0-beta) · `permissions.json` (site decisions) and `site-search.json` (learned OpenSearch templates; since 0.4.0-beta) — **left in place since ewe Browser was retired (ewe 0.57.1): the person's data, never deleted** | ewe browser | ewe browser; `sync/status.json` is for ewe-sync to read | yes — the browser's profile; `Settings.privacy` is not synced (DNS is per machine) |
 | `~/.config/ewe/plugins/<id>/` | `ewe-plugin` (`add`, `install`, `migrate`, `seed`) | shell PluginHost | code — never synced, never touched by upgrades |
 | `~/.local/state/ewe/addons-migrated` (0.25) | `ewe-plugin migrate` | `migrate` itself | JSON list of first-party plugin ids already considered — local, **never synced** (name kept — [[One Name — Plugins]]) |
 | `~/.local/state/ewe/plugins/<id>/` (0.25) | the plugin (`stateDir`, created on demand) | the plugin | never synced |
@@ -406,6 +406,28 @@ entries, flags, JSON verbs, MPRIS names and files on disk did not. What a caller
 - **For libewe apps (libewe#12):** one `wl_data_device` per app — patch `clipboard_wayland`
   from libewe at its rev, and never create a second data device ([[libewe]]).
 
+### ewe Browser retired, ewe's apps on every new install (2026-12-14, ewe 0.57.1, ewe-os 0.19 — decision 104)
+
+[[Every New Install Has ewe's Apps — ewe Browser retired]]. What changed for a caller:
+
+- **The `ewe` package** `conflicts` with and `replaces` `ewe-browser` (and `strongswan`). Never
+  drop it: ewe-repo's publish **gate** wants `replaces = ewe-browser` in the `.PKGINFO`, and `[ewe]`
+  no longer carries ewe-browser.
+- **`ewe-install`'s `EWE_PACKAGES=(ewe ewe-safe ewe-mobile)`** is the installers' one app list
+  (the graphical installer's `layer` verb runs `ewe-install --layer-only`); the Apps screen's
+  line (`installer/src/lib/firstparty.js`) must match it. `ewe` must **not** depend on ewe-safe or
+  ewe-mobile.
+- **Marker** `~/.local/state/ewe/startup-ewe-browser-gone.done` (local, never synced): the 0.55
+  startup-entry sweep, once more. The login sweep in `start-hyprland.sh` removes only entries whose
+  `Exec` runs ewe-browser.
+- **The dock** (1.7.2) reads only `~/.config/ewe-web/downloads.json`; `~/.config/ewe-browser/downloads.json`
+  has no reader.
+- **ewe Sync 0.19.2:** `sync.browser` is no longer a key its window may set; the key stays in
+  libewe's ewe-conf schema (open) and in a person's file. `~/.local/state/ewe/sync-now` is still
+  written.
+- **ewe Player 0.9.1:** `browser_command` = `ewe-web`, else `xdg-open`.
+- **Komble 0.29.2:** `first_party::DISCOVER` has no `ewe-browser`; `ewe-web` displays as "ewe Web".
+
 ### ewe Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
 
 Decision 93 ([[ewe Files Is a libewe App — drawn in software]]): the
@@ -502,6 +524,11 @@ decision: [[RFC-008 — ewe Safe]] → Amendment 2026-10-15.
   `IdentityAgent` line for `~/.ssh/config`.
 
 ### ewe browser's command line (`ewe-browser/docs/CLI.md` — since ewe browser 0.2.0-beta, wave 2 in 0.4.0-beta)
+
+> **Retired with ewe Browser in ewe 0.57.1 (decision 104).** ewe no longer calls it (the four-finger
+> swipe, Remote's *Browse from* and Super+B know only ewe Web). **Callers left, broken:** ewe
+> Mobile's *Watch on phone* (`ewe-browser tabs`, `watch.rs`) and Shaun (`browser.rs`, the
+> `ewe.companion` plugin's `browser {bin, args}`) — open follow-ups.
 
 `ewe-browser <verb>` prints **one JSON object and exits 0**; errors are
 `{"ok": false, "error": "<kebab-code>", "message", "hint"}`. 31 tools, each
@@ -789,7 +816,7 @@ ewe/ewe.conf                 the one file
 ewe/ewe.conf.meta.json       {machine, machine_id, saved_at, schema}   machine_id = sha256("ewe-conf:"+/etc/machine-id)[:16]
 ewe/machines/<name>.json     per-machine ewe version + app count
 ewe/safe/passwords.kdbx      Safe (RFC-008): the encrypted KDBX 4 file, written only by ewe-safed (If-Match)
-ewe/browser/                 ewe browser: bookmarks.json, history.json (+ clear records since 0.2.0-beta), settings.json
+ewe/browser/                 ewe browser: bookmarks.json, history.json (+ clear records since 0.2.0-beta), settings.json — left as they are since ewe 0.57.1; nothing writes them
 ewe/browser/tabs-<id>.json   ewe browser (since 0.2.0-beta): this machine's open tabs; <id> = 16 hex, salted sha256 of machine-id + profile
 ```
 

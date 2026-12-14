@@ -8,6 +8,14 @@ up: "[[Decision Index]]"
 
 # ewe Mobile — public and opt-in (decision 82)
 
+> **Since ISO 0.19.0-beta (2026-12-14) ewe Mobile is on every new install**
+> ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision 104):
+> both installers put `ewe-mobile` (and `ewe-safe`) in the same pacman run as
+> `ewe`, and the Apps screen no longer offers it. It is still public, still its
+> own package in `[ewe]`, and still **not** a dependency of `ewe` — a machine
+> installed before 0.19 gets it only with `sudo pacman -S ewe-mobile`. The
+> Phone plugin stays opt-in.
+
 **Decided 2026-11-27** (owner). The desktop app, `prj786/ewe-mobile`, is
 **public**, and its package is an **opt-in package in `[ewe]`**, the pattern of
 [[ewe-safe]]: `sudo pacman -S ewe-mobile`, not installed until asked for.
