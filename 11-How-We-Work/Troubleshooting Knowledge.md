@@ -2533,6 +2533,31 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   changed it — untouched `origin/main` gave the same two hashes. Run the check on a detached
   main worktree before blaming the change; CI is the reference (`b56fd2e`, as `411dac7`).
 
+## Settings sync stopped for good, and nothing said so (2026-12-18, ewe 0.57.3)
+
+- **Symptom.** Changes on one computer never reach the others, with no message anywhere.
+  `ewe-conf sync-status` → `"conflict": "remote-exists"` **with**
+  `"remote_is_this_machine": true`; the `id` in `~/.local/state/ewe/sync.json` is empty; every
+  line of `sync.log` is `remote-exists` (298 in a row on the owner's desktop, 2026-12-15 → 18).
+- **Why.** `ewe-conf` read the reply's `ETag` header in that exact spelling
+  (`dict(resp.headers)` keeps the case the server sent). A Nextcloud behind Cloudflare answers
+  `etag`, so every save asked for the ETag in a second request; the one time that request
+  failed, the record got an empty `id`. "Has this machine synced?" was `bool(rec["id"])`, and a
+  machine that never synced is refused while the account holds a file — for good.
+- **Fix.** ewe 0.57.3: `_hdr` reads a header in any case; `_synced_here` counts a record with
+  a `sha256` as a machine that synced, so the next `sync`, `push` or `sync-status` adopts the
+  ETag by the bytes (a stuck machine heals itself); an ETag is recorded only when it came with
+  this machine's bytes, else the push is ok with `"warning": "etag-unknown"`. On 0.57.2 and
+  earlier, once: `ewe-conf push --force` — safe while `remote_is_this_machine` is true.
+- **Is a server behind such a proxy?** `curl -s --http1.1 -D - -o /dev/null
+  https://<server>/status.php`: header names in lower case (`content-security-policy`,
+  `x-frame-options`) and `Server: cloudflare`.
+- **In the tests:** `tests/mock-nextcloud.py` switches `lower_headers`, `no_etag`,
+  `refuse_get`, `foreign_after_put`, and the `asked` counter (how often a client had to ask
+  about `ewe.conf`); `tests/ewe-conf-sync-test.sh` 15–19, `tests/ewe-conf-merge-test.sh` 8e.
+- *Still open:* nothing on screen says that sync has stopped — RFC-017 §5.7
+  ([[ewe.conf v2 — one file, every setting, synced like a Mac]]).
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

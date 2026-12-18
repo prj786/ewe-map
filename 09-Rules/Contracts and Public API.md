@@ -460,6 +460,13 @@ push that stored the file but whose meta stamp was refused answers `ok`
 with `"warning": "stamp-missing"`. ewe-sync, the shell and ewe-settings read
 `conflict`.
 
+Since ewe 0.57.3-beta a push may also answer `ok` with **`"warning":
+"etag-unknown"`** and an empty `id`: the file was stored, but the server's
+ETag for it could not be learned (no `ETag` in the reply, and the question
+after it got no answer). Nothing needs doing — the next `sync`, `push` or
+`sync-status` adopts the ETag by the bytes. A reader must not treat an empty
+`id` on an `ok` push as a failure.
+
 ### Safe's protocol additions (Safe 0.3.0-beta, released 2026-10-18)
 
 Still **v1**, everything added (rule 4). Contract: `ewe-safe/docs/SYSTEM.md`;

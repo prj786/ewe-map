@@ -4,7 +4,7 @@
   "generated": "2026-12-18",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.57.2-beta",
+    "ewe_de": "0.57.3-beta",
     "ewe_os": "0.19.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.29.3-beta",
@@ -77,7 +77,8 @@
     "release_2026_12_14_libewe_wave": "the libewe wave, released 2026-12-14 ([ewe] publish run 49244378112, ewe stays 0.57.0beta; no ISO): libewe#12 (ddb04cb, one Wayland data device per app) + #13 (6fbf2a1); ewe-settings 0.29.1-beta (#36, 3252774, run 49222070866), ewe-sync 0.19.1-beta (#22, 75b50f2, run 49223405653), komble-arch 0.29.1-beta (#31, 68dfdd2, run 49223974386): libewe ddb04cb; ewe-mail 0.1.1-beta (#1, f7c8077, run 49216940467): pictures only when allowed; ewe-safe 0.6.0-beta (#28, 2062ebb, run 49233132777, tauri-final e42ed22): decision 99; ewe-mobile 0.3.0-beta (#7, 09e42dc, run 49236858044, tauri-final 7afb871): decision 100; ewe-apps 0.9.0-beta (#15, 315fb07, run 49228322854, tauri-final 7532976): decisions 101, 102; ewe-mail 0.2.0-beta (#2, 6eaaf88, run 49242367520, tauri-final 61c836d): decision 103; ewe-mail 0.1.1-beta never reached [ewe] on its own (the same publish carried 0.2.0-beta)",
     "release_2026_12_14_dock_180": "a minimized window keeps its picture, released 2026-12-14: ewe 0.57.2-beta (ewe#119, merge 3bc85af, v0.57.2-beta by release.sh --publish; [ewe] publish run 49315357130) + ewe.dock 1.8.0 (ewe-plugin-dock#9, 90807ba, merged in e8ca507, no tag, vendored) — Hyprland 0.57 captures no window on the hidden special:minimized, so Super+Z dispatches the global ewe.dock:minimize and moves the window itself after 120 ms unless the dock claims it (ewe_minimize_claim); the dock takes the picture first; window tiles come from the dock cell (tileInset), not the control tokens Text size grows",
     "release_2026_12_14_new_installs": "every new install has ewe's apps, ewe Browser retired (decision 104), released 2026-12-14: ewe-os 0.19.0-beta (ewe-os#25, merge 4af3034; ISO run 49307521638, 2685173760 bytes, sha256 fe6ab61974b23be228b164d53a47325450bfc60b3982664ea60e1dd50dfb40eb, two .part files + SHA256SUMS on a non-pre-release, the Archive upload skipped (no IA keys); test ISO run 49281183777, 2685173760 bytes; built after the [ewe] publish, it carries ewe 0.57.1, komble 0.29.2, ewe-apps 0.9.1, ewe-settings 0.29.2, ewe-sync 0.19.2, ewe.dock 1.7.2) — ten ewe apps on every new install, the installer in ewe's design system, 28 UI bugs; ewe 0.57.1-beta (ewe#118, merge 0f17081, tag by release.sh --publish, main CI 49299747618) — conflicts/replaces ewe-browser; ewe.dock 1.7.2 (ewe-plugin-dock#8, ad7d421, merged in 8b05c55, no tag, vendored); komble-arch 0.29.2-beta (#32, run 49296741029), ewe-apps 0.9.1-beta (#16, run 49296745958), ewe-settings 0.29.2-beta (#37, run 49296753261), ewe-sync 0.19.2-beta (#23, run 49296759369); ewe-repo#13 (merge 8c7db58; no ewe-browser; gate replaces = ewe-browser); [ewe] publish run 49300078159 (the gate passed; ewe.db: ewe 0.57.1beta-1, komble-arch 0.29.2beta-1, ewe-apps 0.9.1beta-1, ewe-settings 0.29.2beta-1, ewe-sync 0.19.2beta-1, ewe-safe 0.6.0beta-1, ewe-mobile 0.3.0beta-1, ewe-mail 0.2.0beta-1, ewe-web 0.2.1beta-1, eep 0.6.0beta-1, ewe-cast 0.13.0beta-1, ewe-companion 0.5.0beta-1, no ewe-browser)",
-    "release_2026_12_18_dialog_window": "a dialog stays in its own window, released 2026-12-18 ([ewe] publish run 50262516185; ewe.db: ewe-apps 0.9.2beta-1, komble-arch 0.29.3beta-1; no ISO): libewe#14 (merge 57391a9; Core::open_window opens no second main-kind window while none is open and one is opening; the focus goldens re-taken, untouched main failed the same way); ewe-apps 0.9.2-beta (#17, merge 0c488cd, run 50257944150; libewe stays 6fbf2a1) — ewe Files had one dialog slot drawn in every window: Files::show_dialog(d, win) / dialog_over(id), toasts in the key window, the Install card and keys in the dialog's window; komble-arch 0.29.3-beta (#33, merge ef9533f, run 50261210892; libewe 57391a9) — reopen opened a second WindowSpec::new(MAIN) beside the runtime's; now core.open_main_window()"
+    "release_2026_12_18_dialog_window": "a dialog stays in its own window, released 2026-12-18 ([ewe] publish run 50262516185; ewe.db: ewe-apps 0.9.2beta-1, komble-arch 0.29.3beta-1; no ISO): libewe#14 (merge 57391a9; Core::open_window opens no second main-kind window while none is open and one is opening; the focus goldens re-taken, untouched main failed the same way); ewe-apps 0.9.2-beta (#17, merge 0c488cd, run 50257944150; libewe stays 6fbf2a1) — ewe Files had one dialog slot drawn in every window: Files::show_dialog(d, win) / dialog_over(id), toasts in the key window, the Install card and keys in the dialog's window; komble-arch 0.29.3-beta (#33, merge ef9533f, run 50261210892; libewe 57391a9) — reopen opened a second WindowSpec::new(MAIN) beside the runtime's; now core.open_main_window()",
+    "release_2026_12_18_sync_record": "settings sync that stopped for good, released 2026-12-18: ewe 0.57.3-beta (ewe#120, merge 6d17074; v0.57.3-beta on 97674b3 by release.sh --publish, which also carries RFC-017 from ewe#121; [ewe] publish run 50299302988, started after ewe-os's release/0.19.1-beta ISO run 50295027367) — ewe-conf read the reply's ETag header in one spelling, a Nextcloud behind Cloudflare answers etag, so every save asked again and one failed question left a record with an empty id, which read as never synced (remote-exists for good; 298 refusals on the owner's desktop from 2026-12-15); now _hdr reads any case, _synced_here counts a record with a sha256, _nc_etag_of records an ETag only with this machine's bytes, else warning etag-unknown; a stuck machine heals itself; decision 105 (RFC-017 Phase 0)"
   },
   "repos": [
     {
@@ -1018,6 +1019,11 @@
       "rfc": "RFC-014",
       "topic": "libewe: ewe's own UI toolkit on upstream iced, following libcosmic's steps but ewe-specific; ewe's apps rebuilt on it later",
       "status": "accepted 2026-12-05 (ewe/docs/RFC-014-libewe.md); Phases 0+1 built and reviewed the same day; public at github.com/prj786/libewe under GPL-3.0-or-later (owner); Phase 1b (complete before porting) built 2026-12-05; the first app, ewe Files, released 2026-12-06 in ewe-apps 0.8.0-beta on libewe main eeac7a1 (decision 93; RFC-014 section 13)"
+    },
+    {
+      "rfc": "RFC-017",
+      "topic": "ewe.conf v2: one file for everything, synced like a Mac — TOML and one file stay; the Rust ewe-conf with the schema as data; a scope per key (account, device, local) and a [device.\"<id>\"] section per computer; secrets through Safe, pictures as files in the account; lists merged by item, the newer edit of a key wins; restore picks a computer",
+      "status": "direction accepted 2026-12-18 (ewe/docs/RFC-017-one-file-v2.md, decision 105); Phase 0 (the sync record) released in ewe 0.57.3-beta; Phases 1-6 not started, each on the owner's word; five open questions for the owner (section 9)"
     }
   ],
   "sync_contract": {
@@ -1035,8 +1041,10 @@
     "folder_triggers": "automatic = local inotify (5 s quiet) + the account folder's ETag (PROPFIND, every 45 s) + a catch-up after start; or interval; or login; pause per machine",
     "one_engine_per_folder": "no pair on the home folder, inside another pair, inside the account mount, or on a Nextcloud-desktop-app folder; the app's folders are shown and can be taken over; ewe-files never mounts over files",
     "published_state": "~/.local/state/ewe/sync-folders.json (version 1) — the connected folders for every app; ~/.local/state/ewe/sync-now = the Sync now nudge (epoch ms)",
-    "browser": "under ewe the browser syncs when the ewe account is signed in and sync.browser is not false; no toggle of its own",
-    "e2e": "ewe-sync/tests/e2e-nextcloud.sh: real Nextcloud (podman, 127.0.0.1) + two sandboxed computers + real nextcloudcmd 35.0.0 — ALL PASS 2026-10-31"
+    "browser": "ewe Web (the browser since ewe 0.54) has no sync of its own yet — its docs/FEATURES.md says 'once sync is built for this browser' and its code names no WebDAV or Nextcloud (checked on origin/main, 2026-12-18; RFC-017 section 2). Before: under ewe the browser syncs when the ewe account is signed in and sync.browser is not false; no toggle of its own — that was the Electron ewe Browser, retired in ewe 0.57.1",
+    "e2e": "ewe-sync/tests/e2e-nextcloud.sh: real Nextcloud (podman, 127.0.0.1) + two sandboxed computers + real nextcloudcmd 35.0.0 — ALL PASS 2026-10-31",
+    "etag_unknown": "since ewe 0.57.3-beta a push whose file landed but whose ETag could not be learned (no ETag in the reply and the question after it unanswered) is ok with warning etag-unknown and an empty id; the next sync, push or sync-status adopts the ETag by the bytes",
+    "synced_here": "a record with a sha256 is a machine that has synced, with or without an id (_synced_here, 0.57.3): never remote-exists; response headers are read in any case (_hdr) — a Nextcloud behind Cloudflare answers etag, not ETag"
   },
   "known_limits": [
     "Komble: not yet run against a live pacman",
@@ -2138,5 +2146,28 @@
       "libewe crates/ewe-conf/src/schema.rs: sync.browser",
       "ewe-settings: Check spelling as you type + its list, read by nothing (owner's call)"
     ]
+  },
+  "one_file_v2": {
+    "decision": 105,
+    "rfc": "RFC-017 (ewe/docs/RFC-017-one-file-v2.md)",
+    "status": "direction accepted 2026-12-18; only Phase 0 released (ewe 0.57.3-beta)",
+    "stays": "TOML, one file, no conf.d, no code, no secret in the file; ewe-conf the only writer",
+    "phases": [
+      "0 the sync record — released, ewe 0.57.3-beta",
+      "1 the Rust ewe-conf ships: schema checked at every write, text edits, last good copy, lists merged by item, a newer schema refused — not started",
+      "2 scopes and [device.\"<id>\"] sections (schema = 2); apps, plugins and eep's cards come back — not started",
+      "3 secrets through Safe; pictures as files in the account — not started",
+      "4 the missing keys: default apps, every keybind, identity, app preferences, the terminal — not started",
+      "5 a stamp per key, the conflict log, history — not started",
+      "6 restore in ewe Sync and the installer — not started"
+    ],
+    "open_questions": [
+      "every computer's section in the one file, or a file per computer",
+      "does the language follow you",
+      "secrets need Safe: without it they stay on the computer",
+      "apps on restore: after one confirmation, or unasked",
+      "history: 30 saves"
+    ],
+    "measured_2026_12_18": "ewe 0.57.2-beta: lists merge as one value; a conflict is decided by the file's modified time; the shipped tool has no schema; a syntax error fails every verb; comments are lost on a write; schema is never read; a shell-started sync or restore skips the theme step (--no-hooks); restore takes the whole file"
   }
 }

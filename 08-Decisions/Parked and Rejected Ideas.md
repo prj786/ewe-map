@@ -18,7 +18,7 @@ must read the reason first; it has usually not changed.
 | Passkeys in Safe | **accepted 2026-10-15** (was parked in `ewe-safe/PLAN.md` §18) | parked because Linux has no passkey provider API for native apps; ewe browser now asks Safe itself, so none is needed. Stored in KeePassXC's format. See [[RFC-008 — ewe Safe]] → Amendment 2026-10-15 |
 | SSH agent in Safe | **accepted 2026-10-15** (was parked in `ewe-safe/PLAN.md` §18) | parked because the SSH plugin and KeePassXC existed; the owner pushes with 1Password's agent and wants Safe to do it. KeeAgent's format. See [[RFC-008 — ewe Safe]] → Amendment 2026-10-15 |
 | Google-first account & sync | **rejected → superseded** | RFC-002's Google half was replaced by RFC-005 (Nextcloud). Google survives only as BYO-client optional extra. |
-| Wi-Fi-PSK sync (syncing Wi-Fi passwords in the bundle) | **dropped** | deliberately, per rule 4: secrets never enter the file/bundle. |
+| Wi-Fi-PSK sync (syncing Wi-Fi passwords in the bundle) | **dropped** | deliberately, per rule 4: secrets never enter the file/bundle. **2026-12-18:** RFC-017 §5.5 proposes another way that keeps the rule — the network's name in the file, its password in Safe; not decided, the owner's question 3 ([[ewe.conf v2 — one file, every setting, synced like a Mac]]). |
 | In-app Nextcloud registration | **rejected** | needs admin credentials / provider signup forms; linking out is the honest maximum. |
 | Owner-run Nextcloud to make registration work | **rejected** | puts the owner back in the loop as operator (cost, abuse, backups, liability) — the thing RFC-005 removes. |
 | Writing our own folder-sync engine | **rejected** | multi-year project; `nextcloudcmd` *is* that project. UI + scheduler around it; fallback `rclone bisync`. |

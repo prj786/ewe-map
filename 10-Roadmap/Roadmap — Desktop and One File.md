@@ -32,6 +32,21 @@ Current: ewe DE **0.24.1-beta** released; **0.25.0-beta in progress**
 - `ewe-conf` schema v1 is the contract — changes bump the schema and the
   docs together ([[EWE-CONF Schema Reference]]).
 
+### ewe.conf v2 (RFC-017, decision 105 — direction accepted 2026-12-18)
+
+[[ewe.conf v2 — one file, every setting, synced like a Mac]]. Each phase is a
+release of its own and starts on the owner's word.
+
+| phase | content | status |
+|---|---|---|
+| 0 | the sync record: a save whose ETag never came back no longer ends syncing | **released** — ewe 0.57.3-beta |
+| 1 | the Rust `ewe-conf` ships: the schema checked at every write, text edits, a last good copy, lists merged by item, a newer `schema` refused | not started |
+| 2 | scopes and `[device."<id>"]` sections (`schema = 2`); apps, plugins and eep's cards come back | not started |
+| 3 | secrets through Safe; pictures as files in the account | not started |
+| 4 | the missing keys: default apps, every keybind, identity, app preferences, the terminal | not started |
+| 5 | a stamp per key, the conflict log, history | not started |
+| 6 | restore in ewe Sync and the installer: pick a computer, priorities, progress | not started |
+
 ## Theming (ewe-design-v3, phases)
 
 The v3 token system landed (2026-09-17/18):

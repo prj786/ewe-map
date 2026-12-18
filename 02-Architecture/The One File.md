@@ -93,6 +93,12 @@ and `monitors.lua` stay shell-generated **by design** — they are
 runtime-reactive on battery/hotplug. Phase 6 (broker + sync) became
 RFC-005/RFC-006 — see [[Account and Sync]].
 
+**Where it goes next (2026-12-18):** RFC-017, decision 105 —
+[[ewe.conf v2 — one file, every setting, synced like a Mac]]. The format and
+the one file stay; every key gets a scope (`account`, `device`, `local`),
+each computer its own section, and the Rust `ewe-conf` its schema. Only
+Phase 0 (the sync record, ewe 0.57.3-beta) is released.
+
 > **Build guard:** don't "finish" the one-file migration by moving
 > `hypridle.conf`/`monitors.lua` into `ewe.conf`; don't write the file from
 > anywhere but `ewe-conf`; don't put a secret in it. Rationale:
