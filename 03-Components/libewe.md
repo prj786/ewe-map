@@ -36,13 +36,22 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 
 | app | version | libewe rev |
 |---|---|---|
-| ewe Files · ewe Viewer · ewe Player | ewe-apps 0.9.0-beta | `6fbf2a1` (#13) |
+| ewe Files · ewe Viewer · ewe Player | ewe-apps 0.9.2-beta | `6fbf2a1` (#13) |
 | ewe Settings | 0.29.1-beta | `ddb04cb` (#12) |
 | ewe Sync | 0.19.1-beta | `ddb04cb` |
-| Komble | 0.29.1-beta | `ddb04cb` |
+| Komble | 0.29.3-beta | `57391a9` (#14) |
 | Safe's window | 0.6.0-beta | `ddb04cb` |
 | ewe Mobile | 0.3.0-beta | `ddb04cb` |
 | ewe Mail | 0.2.0-beta | `ddb04cb` |
+
+**One main window, a dialog per window (2026-12-18, #14, merged as `57391a9`).** A second
+launch makes the runtime open the main window before `App::activate`; an app that opened its own
+`WindowSpec::new(MAIN)` there got two (Komble ≤ 0.29.2). `Core::open_window` now returns
+nothing for a main-kind spec while no main window is open and one is on its way, and
+`open_main_window` goes through it — call `open_main_window()` to reopen. A window that is
+not the main one is drawn by `view_window`, whose default is `view`: **whatever is over a
+window — a dialog, a menu, toasts — is that window's**, drawn in its view only, or every window
+shows it (ewe Files ≤ 0.9.1).
 
 ## What is in it
 

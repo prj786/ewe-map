@@ -2512,6 +2512,27 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   first, then *Retry*. The same old images list alias time zones twice (Asia/Ulan_Bator beside
   Asia/Ulaanbaatar) — either works.
 
+## A dialog in every window; Komble twice (2026-12-18, ewe-apps 0.9.2, Komble 0.29.3)
+
+- **ewe Files: Properties (any dialog) showed in every Files window** (ewe-apps ≤ 0.9.1).
+  *Why:* one `files.dialog` slot, and every window's view drew it; toasts and the Install card
+  too, and Esc, the arrows and type-ahead were held in all windows while it was up. *Fix:* the
+  dialog keeps its window (`Files::show_dialog(d, win)`, `dialog_over(id)`); a closed window
+  takes its dialog along (a *Connect* card moves on). On 0.9.1: close the dialog with *Done*.
+- **Komble: two identical windows, each dialog in both** — after opening Komble while its window
+  was closed mid-install (Komble ≤ 0.29.2). *Why:* libewe opens the main window for a second
+  launch before `App::activate`, and `ops::reopen` opened another `WindowSpec::new(MAIN)`; a
+  window that is not the main one draws `view_window`, whose default is the main view. *Fix:*
+  `reopen` asks `core.open_main_window()`; libewe#14 (`57391a9`) makes `Core::open_window`
+  refuse a second main-kind window while one is opening. On 0.29.2: close either window.
+- *Rule for a libewe app with more than one window:* what is over a window (a dialog, a menu,
+  toasts, key handling) is that window's, drawn in its view only — check with two windows
+  rendered in a test (`test::simulator_sized` per window id). [[libewe]]
+- **libewe's "Gallery goldens" failed on a PR that changed no drawing** (from 2026-12-14): the
+  focus page's Japanese line takes its fallback face from the machine, and CI's Arch container
+  changed it — untouched `origin/main` gave the same two hashes. Run the check on a detached
+  main worktree before blaming the change; CI is the reference (`b56fd2e`, as `411dac7`).
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
