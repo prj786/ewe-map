@@ -14,7 +14,11 @@ A compact app store for **Arch Linux** — your repositories, the **AUR**, and
 **AppImages**, in one window. Native Rust on [[libewe]] since 0.29.0-beta
 (`crates/komble-core` the back end, `app/` the window); a Tauri v2 + Svelte 5
 app until 0.28.0-beta (the tag `tauri-final`). The ewe desktop's app store,
-served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.29.2-beta released 2026-12-14**
+served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.29.3-beta released 2026-12-18**
+(komble-arch#33, release run 50261210892, libewe `57391a9`): opened again while its window was
+closed mid-install, Komble made two windows — the runtime's and `ops::reopen`'s own
+`WindowSpec::new(MAIN)` — every dialog in both; `reopen` now asks `core.open_main_window()`.
+**0.29.2-beta released 2026-12-14**
 (komble-arch#32, release run 49296741029): the retired Electron `ewe-browser` leaves
 `first_party::DISCOVER` (search, the Installed page's first-party rows and Updates never offer
 it; test `the_retired_electron_browser_is_never_offered`), and `ewe-web` displays as "ewe Web"
@@ -222,6 +226,8 @@ Debian with different command names:
 > **Build guard:** no per-package upgrades, no shell in the privilege
 > path, PKGBUILD on screen before any AUR build, and Komble never syncs
 > the file. The full reasoning: [[Komble — Arch Forced Decisions]].
+> One window: a reopen asks `core.open_main_window()`, never its own
+> `WindowSpec::new(MAIN)` ([[libewe]]).
 > Plugins: Komble never decides what is missing (the catalogue does) and
 > never records a plugin's package dependencies as apps.
 > Dialogs open in place and the scrim fades its colour, never its opacity —

@@ -20,7 +20,11 @@ an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below
 101 and 102 — below; **0.9.1-beta** released 2026-12-14 (ewe-apps#16, release run
 49296745958) — ewe Player's failure card says **Open in ewe Web** and `browser_command` runs
 `ewe-web`, else `xdg-open` (the retired `ewe-browser` step is gone; test
-`the_browser_is_ewe_web_then_xdg_open`) — [[Every New Install Has ewe's Apps — ewe Browser retired]])
+`the_browser_is_ewe_web_then_xdg_open`) — [[Every New Install Has ewe's Apps — ewe Browser retired]]);
+**0.9.2-beta** released 2026-12-18 (ewe-apps#17, release run 50257944150) — ewe Files draws a
+dialog, its toasts and the Install card in their own window only, and holds keys there only
+(one `files.dialog` slot was drawn in every window; test
+`a_dialog_shows_over_the_window_it_was_opened_in_only`)
 
 The desktop's own file manager, media player and document/picture viewer.
 They replace **Nemo, Engrampa, imv, Zathura and mpv** as the defaults
@@ -564,7 +568,8 @@ on libewe" and "The libewe wave".
 > calls `transfer::serve_text_clipboard()` and `attach`/`detach` — never a second
 > `wl_data_device`. No `std::fs`, GIO or GStreamer state change on the UI
 > thread (an `inotify_add_watch` on a FUSE/sshfs path can block for good),
-> PDFs closed before an eject, libewe and its `iced_tiny_skia` patch at one
+> PDFs closed before an eject, a dialog opened with `show_dialog(d, win)` (never
+> `files.dialog = Some(..)` alone — it would show in every window), libewe and its `iced_tiny_skia` patch at one
 > rev, the tiny-skia crates at `opt-level = 3`, no `.cargo/config.toml` in a
 > release. The binaries, desktop ids, the
 > `--version` JSON, `--select=`/`--open-with=`, `EWE_PLAYER_BIN` and the
