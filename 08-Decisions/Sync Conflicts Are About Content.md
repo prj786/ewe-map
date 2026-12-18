@@ -50,10 +50,33 @@ tray shows the conflict state. The shell's Cloud.qml reflects a
 User shows it with *Resolve in ewe-sync*. Nothing else got a sync button
 (rule 6).
 
+## Amended 2026-12-18 (ewe 0.57.3-beta) — a record with no ETag
+
+The same lock-out came back another way, on the owner's desktop: every sync
+refused since 2026-12-15, `remote-exists`, with `remote_is_this_machine` true.
+
+- The reply's `ETag` header was read in one spelling. A Nextcloud behind
+  Cloudflare answers `etag`, so every save asked for the ETag in a second
+  request; the one time that request failed, the record was written with an
+  **empty `id`**.
+- "Has this machine synced?" was `bool(rec["id"])`. No id read as "never
+  synced", which is refused while the account holds a file — for good.
+
+**The rules now:** header names are read in any case (`_hdr`). **A record
+with the hash of what it synced is a machine that synced** (`_synced_here`):
+its ETag is adopted by the bytes on the next `sync`, `push` or
+`sync-status`, and a save elsewhere merges. An ETag is recorded only when it
+came with this machine's bytes (`_nc_etag_of`); otherwise the push is ok
+with `"warning": "etag-unknown"`. A stuck machine heals itself after the
+update. See [[ewe.conf v2 — one file, every setting, synced like a Mac]]
+(Phase 0).
+
 > **Build guard:** never decide "someone else saved" from an ETag alone —
 > compare the bytes against what this machine sent or saw; record an
 > upload the moment the server stored it. *Breaks if violated:* one
-> interrupted request locks a machine out of sync for good.
+> interrupted request locks a machine out of sync for good. Never decide
+> "this machine never synced" from a missing ETag either — the record's hash
+> says it did — and never read a response header by one spelling.
 
 ## Related
 
