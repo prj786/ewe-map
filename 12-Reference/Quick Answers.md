@@ -128,6 +128,7 @@ checking here, it's probably guessing.**
 | iPhone (HEIC) photos? | ewe Viewer / Files show them from ewe-apps 0.2 (built): `heif-dec` → a cached JPEG; AVIF and JPEG XL natively | [[Every Script Reads Right — encodings, phone pictures, right-to-left]] |
 | **Where do apps live? How do I install a downloaded `.tar.gz` or `.AppImage`?** | In `/Applications` (eep 0.5): an installed app is a root-owned folder `<Name>.eep/`, every other app a small card file. Drop an `.AppImage` or a card in, or right-click an archive in ewe Files → **Make an app** (eep 0.6, ewe-apps 0.7); a password is asked. Remove = Delete on the app in Files (`eep remove`); a found app's card in the Trash only hides it. JetBrains Toolbox stays yours (it updates itself) | [[Apps Live in Applications — libraries do not]] · [[An Archive Becomes an App — Toolbox stays yours]] · [[eep]] |
 | What's the keymap? | The full table | [[Keymap Reference]] |
+| Where can I see all these notes and how they link? | Type **prj786.github.io/map/** (or `/maps/`): this vault as a graph, linked from nowhere on purpose | [[Website]] |
 | What version is everything? | The ledger | [[Version Ledger]] |
 | What's decided / parked / open? | Three notes, one table each | [[Decision Index]] · [[Parked and Rejected Ideas]] · [[Open Questions]] |
 
