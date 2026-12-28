@@ -116,6 +116,8 @@ middle with the seven notes it names. It is hidden, not secret: not in the menu,
 vault's own `/ewe-map/static/contentIndex.json` (same origin), so publishing the vault updates it.
 When `AGENTS.md` names other notes, change `READS` in `src/lib/map/graph.js`.
 
+**ISO 0.19.3** (prj786.github.io#29, deployed 2026-12-28): `release.js` at 0.19.3-beta, nothing else.
+
 **ISO 0.19.2 and ewe Mail 0.3** (prj786.github.io#27 and #28, deployed 2026-12-28): `release.js` at
 0.19.2-beta (it never moved to 0.19.1), the Mail page's formatting and keys with four new pictures
 from the libewe app, eep's line on the repositories page (`/Applications`).

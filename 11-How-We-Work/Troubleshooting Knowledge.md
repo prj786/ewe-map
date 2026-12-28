@@ -2578,18 +2578,25 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   the VM's own picture stays dark after it: virtio-gpu loses its buffers in S3). A real lid is not
   covered.
 
-## Two things a first or slow start leaves behind (seen 2026-12-28, not fixed)
+## Two things a first or slow start left behind (2026-12-28, fixed in eep 0.6.1 and ewe 0.57.5)
 
 - **`eep-refresh.path` failed, `unit-start-limit-hit`** (eep 0.6.0). The first login writes a card
-  for every app it finds (27 in the live session); each change of `/Applications` starts
-  `eep-refresh.service`, five starts in 10 s are systemd's limit, and the path unit stops watching.
-  The next start is clean. Until then a card's folder deleted by hand keeps its links in `/usr`;
-  pacman's own hook still works. By hand: `sudo systemctl reset-failed eep-refresh.path
-  eep-refresh.service && sudo systemctl start eep-refresh.path`.
-- **A flat dark desktop, no wallpaper.** `wallpaper.sh` starts awww's daemon, waits 0.4 s and asks
-  once; on a slow start the daemon is not ready and nothing asks again. `awww query` then says
-  `color: 000000`. By hand: `~/.config/hypr/scripts/wallpaper.sh --reapply`, or pick the wallpaper
-  again in Settings.
+  for every app it finds (27 in the live session); each change of `/Applications` started
+  `eep-refresh.service`, five starts in 10 s are systemd's limit, and the path unit fails with the
+  service it starts. Until the next boot a card's folder deleted by hand kept its links in `/usr`.
+  **Fix** (0.6.1): `StartLimitIntervalSec=0` and `ExecStartPre=sleep 2` on the service, so a burst
+  is one or two looks. The upgrade also starts a path unit that had failed. **Any unit a `.path`
+  starts on a folder others write to needs its start limit lifted.** Test: eep's
+  `test/refresh-path.sh`, a real systemd, in CI. An older eep, by hand: `sudo systemctl reset-failed
+  eep-refresh.path eep-refresh.service && sudo systemctl start eep-refresh.path`.
+- **A flat dark desktop, no wallpaper.** `wallpaper.sh` started awww's daemon, waited 0.4 s and asked
+  once; on a slow start the daemon was not ready and nothing asked again. `awww query` then says
+  `color: 000000`. **Fix** (0.57.5): it asks `awww query` which displays the daemon has and draws each
+  as it appears, for up to half a minute; a display the daemon does not have holds up no other.
+  `awww query` itself waits 0.5 s for a daemon that is not there, so a first question sent at once
+  costs more than the short sleep before it. Tests: `tests/ewe-wallpaper-test.sh`, and
+  `tests/ewe-wallpaper-nest-test.sh` with the real daemon 0 to 8 s late. By hand:
+  `~/.config/hypr/scripts/wallpaper.sh --reapply`.
 
 ## A click on a row does nothing in a libewe list (2026-12-28, ewe Mail 0.3.0)
 

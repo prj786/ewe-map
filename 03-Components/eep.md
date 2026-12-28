@@ -9,8 +9,9 @@ up: "[[Home]]"
 # eep — the app manager: apps live in /Applications
 
 `~/Projects/ewe/eep` · [github.com/prj786/eep](https://github.com/prj786/eep)
-(Rust workspace, GPL-3.0; **0.6.0-beta** released 2026-12-03 — an archive
-becomes an app, [[An Archive Becomes an App — Toolbox stays yours]],
+(Rust workspace, GPL-3.0; **0.6.1-beta** released 2026-12-28 — the
+watcher of `/Applications` survives the burst of cards at a first login;
+**0.6.0-beta** released 2026-12-03 — an archive becomes an app, [[An Archive Becomes an App — Toolbox stays yours]],
 decision 86; **0.5.0-beta** released 2026-11-30 — apps live in
 `/Applications`, three sources, [[Apps Live in Applications — libraries do not]],
 decision 85; 0.4.1-beta 2026-11-26 `X-Eep-Skip`; 0.4.0-beta 2026-11-23
@@ -262,13 +263,15 @@ vs 542 MB, warm launch within 2–5 % of pacman, delete → launcher gone in
 ## Open
 
 - **Not seen yet:** a real polkit dialog (pkexec is stood in for in the
-  sandbox), the systemd units and the pacman hook (no systemd in the
   sandbox), the podman container tests on 0.5, Komble against a real eep
   0.5, Toolbox updating itself inside eep's tree. The owner's real machine
   after `sudo pacman -Syu` is the test.
 - Not yet: Komble calling `eep install` for what it installs with pacman
   itself; ewe Files' Install window for an arch card (it gets
   `installable`); a polkit rule in ewe if installs should not ask.
+- **Seen on a real boot** (2026-12-28, an installed system in QEMU): the path
+  unit through a burst of cards and the pacman hook after an upgrade, both
+  since 0.6.1; `test/refresh-path.sh` holds the units under a real systemd.
 - **The website still describes eep 0.4** (`/apps/`: the file in
   Applications, the Trash removes it; `/docs/repositories/`:
   `~/Applications`, the Nix cache).
