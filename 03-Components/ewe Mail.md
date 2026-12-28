@@ -13,7 +13,8 @@ up: "[[Home]]"
 native Rust on [[libewe]] since **0.2.0-beta** (decision 103; HTML bodies through Blitz);
 Tauri 2.12 + Svelte 5 + Tailwind 4 until 0.1.1 (the tag `tauri-final`) · package and
 repo `ewe-mail`, binary and app id **`ewe-mail-app`** (the core's `/usr/bin/ewe-mail` is
-the CLI) · **0.2.0-beta released 2026-12-14** (ewe-mail#2, merge `6eaaf88` — on libewe, find in a
+the CLI) · **0.3.0-beta released 2026-12-28** (ewe-mail#3, merge `c59e194` — a click opens a mail,
+formatting when writing, below) · **0.2.0-beta released 2026-12-14** (ewe-mail#2, merge `6eaaf88` — on libewe, find in a
 message, below) · **0.1.1-beta released 2026-12-14** (ewe-mail#1: pictures load only when you allow them,
 below) · **0.1.0-beta, released 2026-11-27** (tag `v0.1.0-beta`, a GitHub pre-release with the
 Arch package; in `[ewe]`) ·
@@ -23,8 +24,8 @@ decisions: [[ewe Mail — a window over your mail]], [[ewe Mail Is a libewe App 
 write, archive, delete, star, mark unread, move and search. Gmail works
 through the owner's own Google client ([[Google Extras]], no Google client
 ships — rule 7); every other account is added in ewe Sync → Mail with its
-address and password and the servers are found for it. Plain-text compose
-first; rich text later.
+address and password and the servers are found for it. Writing has bold,
+italic, links, lists and quotes since 0.3.0.
 
 **Division of labour:** the window is this app; the bar envelope, the Inbox
 page and the new-mail notifications are the [[Mail Plugin]] (layer-shell
@@ -191,6 +192,26 @@ last Tauri commit is `tauri-final` (`61c836d`). The plan and every number:
 - **Open:** a real-machine pass (the owner tests on their laptop); drops onto compose on a real
   Hyprland desktop.
 
+## A click that opens, and formatting (0.3.0-beta, released 2026-12-28)
+
+The owner: "clicking on a mail is not opening it … also add rich text editor for sending mail."
+ewe-mail#3 (merge `c59e194`, tag `v0.3.0-beta`, release run 52241788224, `[ewe]` publish run
+52243597680); details in `docs/MAIL-LIBEWE.md`.
+
+- **The click:** since 0.2.0 only Enter opened a mail; the list swallowed the press
+  ([[Troubleshooting Knowledge]]). A new message being written when another mail is clicked is kept
+  as a draft.
+- **The text stays plain text.** `Draft.text` is what it was; `Marks` beside it are byte ranges of
+  bold, italic and links (`crates/mail-core/src/rich.rs`), moved with every edit. Lists ("• ", "1. ")
+  and quotes ("> ") are lines of the text itself.
+- **Sent as** plain text when nothing is formatted, else `multipart/alternative`: the plain text,
+  then HTML the app makes and escapes. A link goes only to http, https, mailto or tel.
+- **Keys:** Ctrl+B, Ctrl+I, Ctrl+K; Ctrl+Shift+7 / 8 / 9 for numbers, bullets, quote — physical
+  keys, so a Georgian layout has them too.
+- **Drafts** keep their marks (`drafts.json`: `marks`, optional; older drafts still open).
+- **Limits:** no underline (iced's editor draws a colour and a font per range, nothing else); while
+  writing, punctuation touching a bold word looks bold too (cosmic-text 0.15) — the mail is exact.
+
 ## Where it landed (the 0.51 wave, released 2026-11-27)
 
 | repo | PR · release | what |
@@ -221,8 +242,7 @@ run on real mail is the owner's call.
 
 ## Not done
 
-Merging (waits for the release session) and the `[ewe]` publish (needs the owner's explicit OK); the website pages; rich
-text; server drafts; a run against the owner's real accounts.
+Underline when writing; server drafts; a run against the owner's real accounts.
 
 > **Build guard:** **never decide "remote content allowed" from a text scan** — a scan may
 > offer the bar, only the person's Show / Always / `always` allows pictures (0.1.1). Since 0.2.0

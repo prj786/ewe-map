@@ -42,7 +42,7 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 | Komble | 0.29.3-beta | `57391a9` (#14) |
 | Safe's window | 0.6.0-beta | `ddb04cb` |
 | ewe Mobile | 0.3.0-beta | `ddb04cb` |
-| ewe Mail | 0.2.0-beta | `ddb04cb` |
+| ewe Mail | 0.3.0-beta | `ddb04cb` |
 
 **One main window, a dialog per window (2026-12-18, #14, merged as `57391a9`).** A second
 launch makes the runtime open the main window before `App::activate`; an app that opened its own

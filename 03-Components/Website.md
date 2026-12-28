@@ -85,6 +85,10 @@ mindmap
       troubleshooting
     privacy
       Google OAuth verification
+    map
+      this vault as a graph, linked from nowhere
+    maps
+      308 to /map
     sitemap.xml
       generated from the docs and design nav
     docs/add-ons
@@ -104,6 +108,17 @@ release (`npm run apps`); the ISO version and download links are
 — still false: the Internet Archive upload has never run, so the button
 leads to the GitHub release's parts). ewe Mobile has a docs page,
 `/docs/apps/mobile/` ([[ewe Mobile]], decision 82).
+
+**The map** (prj786.github.io#26, deployed 2026-12-28): `/map/` draws this vault — every md file a
+dot, every wikilink a line, `AGENTS.md` (the workspace file an agent session starts from) in the
+middle with the seven notes it names. It is hidden, not secret: not in the menu, footer or sitemap,
+`noindex`, but anyone with the path can open it, as this vault is public anyway. The data is this
+vault's own `/ewe-map/static/contentIndex.json` (same origin), so publishing the vault updates it.
+When `AGENTS.md` names other notes, change `READS` in `src/lib/map/graph.js`.
+
+**ISO 0.19.2 and ewe Mail 0.3** (prj786.github.io#27 and #28, deployed 2026-12-28): `release.js` at
+0.19.2-beta (it never moved to 0.19.1), the Mail page's formatting and keys with four new pictures
+from the libewe app, eep's line on the repositories page (`/Applications`).
 
 **ISO 0.19 / ewe 0.57.1** (prj786.github.io#24, merge `9fb2f51`, deployed 2026-12-14; `ISO_SIZE` '2.7 GB', `WHOLE_ISO_LIVE` still false — the button opens the release's two parts): `/docs/apps/browser/`
 keeps its URL and is ewe Web's page (a box says ewe Browser is gone and its

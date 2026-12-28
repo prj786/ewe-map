@@ -2558,6 +2558,48 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
 - *Still open:* nothing on screen says that sync has stopped — RFC-017 §5.7
   ([[ewe.conf v2 — one file, every setting, synced like a Mac]]).
 
+## Insomnia says on, and the computer still sleeps after the lid was closed (2026-12-28, ewe 0.57.4)
+
+- **Symptom.** Insomnia on, the lid closed and opened (or a display unplugged and back): the eye is
+  still in the bar, `qs ipc call ewe.insomnia status` says `"on":true`, and hypridle fires anyway.
+  Off and on changes nothing; restarting the shell does.
+- **Why, first half.** An `IdleInhibitor` belongs to a surface. Hyprland closes a layer surface for
+  good when its output goes; a lone `PanelWindow` is not made again. One surface on one display =
+  one lid from holding nothing. Same in `Screensaver.qml` (media, calls, fullscreen).
+- **Why, second half.** Hyprland 0.57.2's `IdleInhibitor.cpp` looks at inhibitors only when one is
+  made or destroyed, and skips one whose surface is not mapped; mapping it later checks nothing. An
+  inhibitor made together with its window therefore holds nothing.
+- **Fix.** ewe 0.57.4 / Insomnia 1.0.3: the surface inside `Variants { model: Quickshell.screens }`,
+  and `IdleInhibitor.enabled` only 1 s after the surface's first `frameSwapped`. Copy both halves
+  for any new inhibitor.
+- **Test.** `tests/ewe-insomnia-nest-test.sh` (a Wayland session, `hypridle`, `jq`): a real hypridle
+  with a 3 s stage while nested outputs go and come back. The 0.19.2 ISO pass did the same on an
+  installed system in QEMU, with a real suspend (`rtcwake -m no -s 25`, then `systemctl suspend`;
+  the VM's own picture stays dark after it: virtio-gpu loses its buffers in S3). A real lid is not
+  covered.
+
+## Two things a first or slow start leaves behind (seen 2026-12-28, not fixed)
+
+- **`eep-refresh.path` failed, `unit-start-limit-hit`** (eep 0.6.0). The first login writes a card
+  for every app it finds (27 in the live session); each change of `/Applications` starts
+  `eep-refresh.service`, five starts in 10 s are systemd's limit, and the path unit stops watching.
+  The next start is clean. Until then a card's folder deleted by hand keeps its links in `/usr`;
+  pacman's own hook still works. By hand: `sudo systemctl reset-failed eep-refresh.path
+  eep-refresh.service && sudo systemctl start eep-refresh.path`.
+- **A flat dark desktop, no wallpaper.** `wallpaper.sh` starts awww's daemon, waits 0.4 s and asks
+  once; on a slow start the daemon is not ready and nothing asks again. `awww query` then says
+  `color: 000000`. By hand: `~/.config/hypr/scripts/wallpaper.sh --reapply`, or pick the wallpaper
+  again in Settings.
+
+## A click on a row does nothing in a libewe list (2026-12-28, ewe Mail 0.3.0)
+
+- **Symptom.** ewe Mail 0.2.0: a click selects the row's hover and opens nothing; Enter opens.
+- **Why.** libewe's virtual list takes the press itself (rows can be dragged and range-selected), so
+  a button or `mouse_area` inside a row never sees a click. A test that sends the row's message
+  passes; only one that clicks fails.
+- **Fix.** Give the list `.selection(&sel).on_select(…)` and answer `Pick::Click` / `Pick::Move`.
+  Test with a real click (`app/tests/flows.rs`, `a_click_on_a_row_opens_its_conversation`).
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
