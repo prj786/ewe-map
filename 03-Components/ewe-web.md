@@ -11,7 +11,9 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-web` (the checkout's folder is `ewe-browser-next`;
 `ewe-web` links to it) · [github.com/prj786/ewe-web](https://github.com/prj786/ewe-web)
 (public, MPL-2.0; renamed from `ewe-browser-next` 2026-12-03).
-**0.2.0-beta released 2026-12-04** (Gecko 161.0.1; tag `v0.2.0-beta` on
+**0.3.0-beta released 2026-12-29** (Gecko 161.0.1; tag `v0.3.0-beta` on
+the merge `f4808af`): a new home page and Safe as the account manager
+([[Safe Is ewe Web's Account Manager]], decision 106). 0.2.0-beta (2026-12-04; tag `v0.2.0-beta` on
 the merge `1017bf0`): **ewe's browser** — the pacman package `ewe-web` that
 `ewe` 0.54 depends on ([[ewe Web Is the Browser — a pacman package]],
 decision 88); 0.1.0-beta (2026-12-03) was an eep app beside the Electron
@@ -62,9 +64,12 @@ marked pre-release** (`releases/latest` skips them).
 | **split view** — drag a tab onto the page; Ctrl ⇧ S; ⇧ ↵ in the command bar | `EweSplit.sys.mjs` |
 | Firefox's own pages (Settings, …) in ewe's look, live | `EwePages.sys.mjs`, `pages.css` |
 | Peek (Alt-click) | `EwePeek.sys.mjs` |
-| **the home page** (about:home, about:newtab): a search field + the most visited | `EweHome.sys.mjs`, `home/` |
+| **the home page** (about:home, about:newtab): ewe's mark, the command bar's field and list, the most visited, the last pages as cards | `EweHome.sys.mjs`, `home/` |
 | **downloads**: a sidebar button with a ring, an ewe panel, the dock's record | `EweDownloads.sys.mjs` |
 | Safe: fill, the list by itself on a known site's sign-in form, "Use a strong password", save (also a draft when the page is left) | `actors/`, `EweSafeList.sys.mjs`, `EweSafePrompt.sys.mjs`, `page/` |
+| Safe: **sign in with** Google and nine others (the site's own button, then the account); one-time codes, cards and addresses in their fields | `EweSafeSignIn.sys.mjs`, `page/safe/providers.ts`, the sidecar's `wallet.rs` |
+| Safe: **the panel** — the key in the bottom row, Ctrl ⇧ X; copies through Safe | `EweSafePanel.sys.mjs` |
+| Safe: **passkeys**, Firefox's own WebAuthn for the rest | `EweSafePasskeys.sys.mjs`, `page/safe/page-script.ts`, the sidecar's `passkey.rs` |
 | the sidecar: live theme, Safe (drafts), the ewe account, `ewe-remote` | `rust/` → `ewe-web-core` |
 
 The chrome is loaded by Firefox's autoconfig (`ewe.cfg` beside the
@@ -85,6 +90,15 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
   start-up, before any restored tab: a remote workspace fails closed.
 
 ## Build guard
+
+- **A UI release needs no engine build**: `tools/package.sh --engine-of <tag>`
+  takes the engine out of that release's package, and refuses when `patches/`,
+  `upstream.toml`, `mozconfig/` or `ewe/branding` changed since.
+- Firefox masks a notch out of a result's icon (`.urlbarView-favicon`) for its
+  badge: `mask: none`, or every icon has a dark dot at its corner.
+- `input.autocomplete` is empty for `one-time-code`: read the attribute.
+- The sidecar takes Safe's client crate by path (`ewe-safe/crates/client`
+  beside the checkout); a worktree under `.wt/` needs a link to one.
 
 - Firefox 161 has **no `Services.search`**: use
   `moz-src:///toolkit/components/search/SearchService.sys.mjs`.

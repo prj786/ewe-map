@@ -519,6 +519,9 @@ decision: [[RFC-008 — ewe Safe]] → Amendment 2026-10-15.
   fields `password username otp notes url public_key private_key` or a custom
   field's name; `/` in a title is `%2F`. In `run`/`inject`: a whole value, or
   `{{ safe://… }}` inside text.
+- **Item and summary field `sign_in_with`** (Safe 0.7.0-beta, decision 106): the account a login goes
+  through — null, or `{provider, name}` (`google`, `apple`, `microsoft`, `github`, …). Added,
+  nothing renamed; an older ewe Web ignores it.
 - **Summary fields:** `passkey` (`{rp_id, username}` or null — never the key,
   the credential id or the user handle); `ssh` (`{public_key, fingerprint,
   key_type, agent}` or null); `kind` gains `ssh-key` (callers skip kinds they

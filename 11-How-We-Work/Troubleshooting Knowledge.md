@@ -2607,6 +2607,15 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
 - **Fix.** Give the list `.selection(&sel).on_select(…)` and answer `Pick::Click` / `Pick::Move`.
   Test with a real click (`app/tests/flows.rs`, `a_click_on_a_row_opens_its_conversation`).
 
+## A libewe app scrolls in steps, the processor busy (2026-12-29, libewe `2f9da52`)
+
+- **Symptom.** Safe's list of logins lagged on the owner's 2880×1800 screen; 190 items as much as
+  5000, so the list was not the cause.
+- **Why.** The software renderer filled each quad's whole path for every damaged region: the pane's
+  background over the whole window, again and again, about 100 ms a frame.
+- **Fix.** A quad is cut to what the clip can see (libewe#15). An app that still lags is on an older
+  rev: compare its pin with the table in [[libewe]]. Measure with Safe's `window/tests/scroll.rs`.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·
