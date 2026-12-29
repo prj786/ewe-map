@@ -81,6 +81,7 @@ refusal).
 freshly built database and refuses the publish when the tree contains
 `jack2`, `tesseract-data-afr`, `papirus-icon-theme`, `iwd` or — since
 2026-11-19 — **`nvidia-utils`** (the `vulkan-driver` pull, [[The Package Diet]]).
+`papirus-icon-theme` left the list on 2026-12-29 (ewe-repo#14): ewe 0.58 depends on it (decision 107).
 
 **The ewe-browser gate** (ewe-repo#13, 2026-12-14): the ewe contents gate
 also wants **`replaces = ewe-browser`** in the `ewe` package's `.PKGINFO`.

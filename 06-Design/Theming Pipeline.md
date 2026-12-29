@@ -92,6 +92,12 @@ prefer-light, Reversal light, Zed `appearance: light` with the scheme's
 hues; ewe browser reads the tokens itself; Helium's light frame while
 Helium is still installed).
 
+**Icons, from ewe 0.58** (decision 107, 2026-12-29): `colorscheme.sh` runs
+`bin/ewe-icons` after the tokens. It paints Papirus in the scheme's colours into
+`~/.local/share/icons/Ewe-<hash>` and gives GTK, Qt and KDE that name; Reversal goes. The tokens
+are its only input, so a scheme, an accent and light or dark all repaint the icons. See
+[[Icons Follow the Scheme — Papirus, painted by ewe-icons]].
+
 ## Wallpaper backends (per file type, picked automatically)
 
 | content | backend | notes |
