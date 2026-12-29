@@ -23,6 +23,10 @@ line glyph on a dark tile, drawn from a single committed SVG per app.
 - ewe-sync's tray icons stay transparent monochrome — a tray icon must not
   get a dark tile, the panel tints it — and have been dormant since 0.13.
 
+> **Amended 2026-12-29 (decision 107, ewe 0.58):** the dock, the
+> launcher and ewe Files show colour icons in the scheme's colours instead,
+> see [[Icons Follow the Scheme — Papirus, painted by ewe-icons]].
+
 ## Related
 
 - [[Decision Index]] · [[One Mark — the line-art logo]] · [[Design System]]

@@ -2092,6 +2092,19 @@ Building the app:
 - **Testing `eep gc`** — never in a sandboxed home on a machine with Nix: it
   runs the real `nix-store --gc`.
 
+## Icons in the scheme's colours (2026-12-29)
+
+- **Stray pixels left of a picture in a libewe app** (a list switched to a
+  grid, a small picture standing in for a big one): iced_tiny_skia placed an
+  image in whole pixels of the IMAGE, so a 16px one drawn 64px big sat up to
+  3px off its bounds, outside what is repainted. Fixed in libewe's copy
+  (`third_party/iced_tiny_skia/src/raster.rs`).
+- **Folders are grey silhouettes at list size**: Papirus's 16px `places` are
+  panel glyphs; `ewe-icons` takes the 22px drawing (`SMALL`).
+- **Building Rust under `/tmp`** hits the tmpfs quota ("Disk quota exceeded",
+  `ld` dies with a bus error) with one libewe app in debug and release: leave
+  the target in the worktree.
+
 ## The general bug round (2026-12-05: icons, lid, wake, hibernation, RAM)
 
 - **An app installed while the shell runs has a generic icon** (ewe Web

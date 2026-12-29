@@ -28,7 +28,9 @@ in `packages/common.list`, and explicit at the end of the ISO's
 drive the live desktop"); and the ewe-repo **fresh-install gate blacklists
 `nvidia-utils`** (`grep -xE "jack2|tesseract-data-afr|papirus-icon-theme|iwd|nvidia-utils"`
 over `pacman -Sp … gate/ewe`), so a future dependency cannot bring it back
-unnoticed.
+unnoticed. (`papirus-icon-theme` came off that list with ewe 0.58, where it is
+a chosen dependency and `reversal-icon-theme` leaves:
+[[Icons Follow the Scheme — Papirus, painted by ewe-icons]].)
 
 ## What left, and who installs it now
 

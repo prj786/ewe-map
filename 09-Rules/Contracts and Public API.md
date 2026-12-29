@@ -32,6 +32,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.local/state/ewe/default-apps-0.44.done` (0.44) | `ewe-setup` / phase 60 | themselves | the migration marker — local, **never synced**; delete it to re-run the take-over |
 | D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **ewe Files** (`ewe-files-app`, zbus) — not claimed while Nemo still owns it | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; ewe Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
 | `~/.config/quickshell/user-theme.json` | shell + ewe-settings (atomic, merged) | shell | no — shared, merge both sides |
+| `~/.config/quickshell/icon-theme.json` | `ewe-icons` (0.58, atomic) | shell `Globals.appIconPath` / `iconPath` / `themedIcon` (plugins: the same on `Shell`), ewe Files' app cards; libewe watches it. `{theme, dir, apps, places, mimetypes, devices, status}` — per machine, never synced | no |
 | `~/.config/quickshell/animations.json` | ewe-settings (source of truth) | shell `Theme.dur*/ease` on reload | no |
 | `~/.config/quickshell/window-rules.json` | ewe-settings | shell | no |
 | `~/.config/quickshell/display-profiles.json` | ewe-settings | shell `HyprMon` | no |
