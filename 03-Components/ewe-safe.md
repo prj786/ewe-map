@@ -11,8 +11,8 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-safe` · [github.com/prj786/ewe-safe](https://github.com/prj786/ewe-safe) ·
 Rust workspace (keepass-rs, vendored with one fix) · the window native on [[libewe]] since
 **0.6.0-beta** (2026-12-14; Tauri v2 + Svelte 5 before — the tag `tauri-final`) ·
-[[RFC-008 — ewe Safe]] · **0.6.0-beta released 2026-12-14** (the window on libewe, decision 99,
-below); 0.5.4-beta 2026-12-13 (a closed approve prompt is Deny); 0.4.0-beta 2026-11-01 (Safe is
+[[RFC-008 — ewe Safe]] · **0.7.0-beta released 2026-12-29** (sign in with, smooth scrolling,
+below); 0.6.0-beta 2026-12-14 (the window on libewe, decision 99, below); 0.5.4-beta 2026-12-13 (a closed approve prompt is Deny); 0.4.0-beta 2026-11-01 (Safe is
 the SSH gate, `docs/GATE.md`); 0.3.0-beta 2026-10-18; 0.2.0-beta and 0.1.0-beta 2026-10-15 ·
 **on every new install since ISO 0.19.0-beta** (decision 104 — the installer's pacman run, not
 an `ewe` dependency; before it the app came only with the ewe Safe plugin; an older machine:
@@ -58,6 +58,20 @@ compact prompts, app id `ewe-safe-unlock`, floated by `hyprland.lua`, the exit c
 `--show <id>`, `--new`, `--import`, `--ssh`). `ewe-safe unlock --ask`
 opens it (the kitty prompt only when the window isn't installed). Import
 from 1Password: `.1pux`, CSV, or live through `op` (`docs/IMPORT.md`).
+
+## Sign in with, smooth scrolling (0.7.0-beta, released 2026-12-29)
+
+ewe-safe#29 (merge `3ee1d91`, tag `v0.7.0-beta`, release run 52486315539), decision 106
+([[Safe Is ewe Web's Account Manager]]).
+
+- **A login can go through another account**: `sign_in_with` in the file, the protocol and the
+  CLI (`--sign-in-with`), a choice in the editor, a line in the list and the detail. The window's
+  daemon link has an allow-list of item keys (`window/src/back/mod.rs`, `ITEM_KEYS`): **a new
+  field that is not in it is dropped without a word**.
+- **Scrolling**: 97–119 ms a frame became 5.4–5.6 (median, 2880×1800 at 1.8, 190 to 5000 items);
+  the fix is libewe's (`2f9da52`).
+- **After the update, once**: `systemctl --user daemon-reload && systemctl --user restart
+  ewe-safe.socket` (this locks the safe).
 
 ## The window on libewe (0.6.0-beta, released 2026-12-14)
 

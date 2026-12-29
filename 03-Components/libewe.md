@@ -40,9 +40,16 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 | ewe Settings | 0.29.1-beta | `ddb04cb` (#12) |
 | ewe Sync | 0.19.1-beta | `ddb04cb` |
 | Komble | 0.29.3-beta | `57391a9` (#14) |
-| Safe's window | 0.6.0-beta | `ddb04cb` |
+| Safe's window | 0.7.0-beta | `2f9da52` (#15) |
 | ewe Mobile | 0.3.0-beta | `ddb04cb` |
 | ewe Mail | 0.3.0-beta | `ddb04cb` |
+
+**Smooth scrolling (2026-12-29, #15, merged as `2f9da52`).** A list took about 100 ms a frame on a
+2880×1800 screen, however long: every damaged region filled the pane's background over the whole
+window. The software renderer now cuts a quad to what its clip can see (5.4–5.6 ms; the pixels are
+the same, 38 of 38 goldens), and the virtual list eases a wheel's notch and glides when the fingers
+leave the touchpad, both off under Reduce motion. An app gets it by moving its pins to this rev;
+only Safe has.
 
 **One main window, a dialog per window (2026-12-18, #14, merged as `57391a9`).** A second
 launch makes the runtime open the main window before `App::activate`; an app that opened its own
