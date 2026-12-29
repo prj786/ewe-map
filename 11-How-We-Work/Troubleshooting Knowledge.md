@@ -1936,6 +1936,21 @@ Building the app:
   release is a pre-release: eep asks `releases/latest`, which skips them.
   ewe Web's releases are normal releases.
 
+## ewe Web on a new Firefox (2026-12-29, ewe Web 0.3.1)
+
+[[ewe-web]] · `ewe-web/docs/UPSTREAM.md` (the log, one entry per move).
+
+- **A closed tab stood still, then dropped out of the sidebar** — Firefox 162
+  animates a vertical tab's height (`height-animating`), and ewe's
+  `min-height … !important` held it. An `!important` size on Firefox's own
+  elements blocks whatever Firefox animates next: exempt the moving state.
+- **New Mozilla cards turn up in Settings** (162: the newsletter). Compare
+  what each pane shows in the old and the new build, not only the source;
+  hide by `groupid` in `pages.css` and add it to `GONE` in `tests/pages.py`.
+- **A Marionette test hangs for ever** after `Marionette:Quit` inside
+  `with Browser(...)`: leaving the block sends a second command to a closed
+  socket. Quit by leaving the block, or do not use the block.
+
 ## ewe Web becomes the browser: Share, split by dragging, Safe (2026-12-04, ewe Web 0.2.0, ewe 0.54)
 
 [[ewe-web]] · [[ewe Web Is the Browser — a pacman package]] ·

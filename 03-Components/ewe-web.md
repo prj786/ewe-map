@@ -11,8 +11,10 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-web` (the checkout's folder is `ewe-browser-next`;
 `ewe-web` links to it) · [github.com/prj786/ewe-web](https://github.com/prj786/ewe-web)
 (public, MPL-2.0; renamed from `ewe-browser-next` 2026-12-03).
-**0.3.0-beta released 2026-12-29** (Gecko 161.0.1; tag `v0.3.0-beta` on
-the merge `f4808af`): a new home page and Safe as the account manager
+**0.3.1-beta released 2026-12-29** (Gecko 162.0.2; tag `v0.3.1-beta` on
+the merge `f8bbde3`): the engine moves to Firefox 162; what changed under
+ewe's chrome is logged in `ewe-web/docs/UPSTREAM.md`. 0.3.0-beta (2026-12-29,
+Gecko 161.0.1; tag `v0.3.0-beta` on the merge `f4808af`): a new home page and Safe as the account manager
 ([[Safe Is ewe Web's Account Manager]], decision 106). 0.2.0-beta (2026-12-04; tag `v0.2.0-beta` on
 the merge `1017bf0`): **ewe's browser** — the pacman package `ewe-web` that
 `ewe` 0.54 depends on ([[ewe Web Is the Browser — a pacman package]],
@@ -100,7 +102,7 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
 - The sidecar takes Safe's client crate by path (`ewe-safe/crates/client`
   beside the checkout); a worktree under `.wt/` needs a link to one.
 
-- Firefox 161 has **no `Services.search`**: use
+- Firefox (161, 162) has **no `Services.search`**: use
   `moz-src:///toolkit/components/search/SearchService.sys.mjs`.
 - about:home/newtab: Firefox's own module object is kept (its newtab code
   calls `wrappedJSObject.promiseBuiltInAddonInitialized`); only its
