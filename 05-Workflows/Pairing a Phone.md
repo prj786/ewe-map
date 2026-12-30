@@ -11,7 +11,7 @@ up: "[[Home]]"
 Two links, made once each. The first is KDE Connect's: it carries messages,
 notifications, files, media and the remote. The second is Android's Wireless
 debugging: it carries the phone's screen and its apps as windows, and is
-optional. Sources: ewe Mobile's `README.md` and `docs/ECOSYSTEM.md`, the
+optional. Sources: Mobile's `README.md` and `docs/ECOSYSTEM.md`, the
 [[Phone Plugin]]'s README.
 
 ## What you do
@@ -23,7 +23,7 @@ optional. Sources: ewe Mobile's `README.md` and `docs/ECOSYSTEM.md`, the
    ([[ewe Mobile — public and opt-in]]).
 2. **On the phone**: install the KDE Connect app (Google Play or F-Droid; on
    an iPhone the App Store). Open it on the same Wi-Fi as the computer.
-3. **In ewe Mobile**: Devices → choose the phone → accept on the phone. Both
+3. **In Mobile**: Devices → choose the phone → accept on the phone. Both
    show the same key; check that they match.
 4. **Optional, for Screen and Apps**: on the phone turn on Developer options
    and Wireless debugging; install `android-tools` and `scrcpy` (Komble
@@ -55,10 +55,10 @@ sequenceDiagram
 | piece | job |
 |---|---|
 | `kdeconnectd` | the link to the phone, the pairing keys and the caches; headless, "the invisible engine" (decision 79). The plugin starts it when it is installed and not running |
-| ewe Mobile | the window: every page of it; keeps no database ([[ewe Mobile]]) |
+| Mobile | the window: every page of it; keeps no database ([[ewe Mobile]]) |
 | the [[Phone Plugin]] | the shell side: the bar glyph, the Quick settings Mobile page, the dock button, notification cards; hides KDE Connect's own launcher entries (`hide_kdeconnect`, default on) |
 | adb and scrcpy | the second link: the phone's screen and "open here" windows (optional packages) |
-| ewe Files | the phone as a row under Devices, mounted through `kdeconnectd` and `sshfs` ([[ewe-apps]]) |
+| Files | the phone as a row under Devices, mounted through `kdeconnectd` and `sshfs` ([[ewe-apps]]) |
 
 ## What can go wrong
 

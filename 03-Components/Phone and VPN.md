@@ -50,7 +50,7 @@ real phone) and `sshfs` by default came with ewe 0.49.2-beta.
 notifications are ewe cards (the app's icon, an accent outline, a phone chip,
 an inline reply — never "KDE Connect"), the plugin adds a dock button with the
 phone's apps and folders, and every KDE Connect window and launcher entry is
-hidden (`hide_kdeconnect`): `kdeconnectd` is the invisible engine, ewe Mobile —
+hidden (`hide_kdeconnect`): `kdeconnectd` is the invisible engine, Mobile —
 the window, and on the phone **ewe Mobile for Android** — the only face
 ([[ewe Mobile — one ecosystem]]).
 

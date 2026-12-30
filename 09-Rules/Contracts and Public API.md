@@ -28,11 +28,11 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.config/hypr/generated/plugin-keybinds.lua` | `ewe-plugin` verbs | `hyprland.lua` | yes |
 | `~/.config/hypr/generated/keybinds.lua` | `ewe-conf` (the `desktop.keybinds` records) | `hyprland.lua` | yes — since 0.43 each line is `hl.bind("<combo>", (ewe_launch or hl.dsp.exec_cmd)("<exec>"))`; `parse_keybinds_lua` reads that and the older `hl.dsp.exec_cmd` form |
 | `/etc/dconf/db/ewe.d/` + `/etc/dconf/profile/user` (0.43 on package installs) | phase 30 **and** `packaging/ewe.install` (profile only when absent or `system-db:ewe`) | GSettings (Nemo terminal, Files defaults, Engrampa) | yes — a user value in the user db wins |
-| `~/.config/mimeapps.list` `[Default Applications]` | the user (ewe Settings → Default apps, `xdg-mime`); `ewe-setup` / phase 60 **seed only** where no working explicit choice exists (`_mime`: `ewe-files-app.desktop` folders + archives, `ewe-viewer.desktop` PDF/EPUB/comics/office/csv/pictures, `ewe-player.desktop` video + audio — 0.44) | GIO, every app, the shell's launcher | no — a user value wins; the one-time `_mime_take` (nemo/engrampa/imv/zathura/mpv → the ewe app) runs once behind `~/.local/state/ewe/default-apps-0.44.done` ([[ewe's Own Apps — Files, Player, Viewer]]) |
+| `~/.config/mimeapps.list` `[Default Applications]` | the user (Settings → Default apps, `xdg-mime`); `ewe-setup` / phase 60 **seed only** where no working explicit choice exists (`_mime`: `ewe-files-app.desktop` folders + archives, `ewe-viewer.desktop` PDF/EPUB/comics/office/csv/pictures, `ewe-player.desktop` video + audio — 0.44) | GIO, every app, the shell's launcher | no — a user value wins; the one-time `_mime_take` (nemo/engrampa/imv/zathura/mpv → the ewe app) runs once behind `~/.local/state/ewe/default-apps-0.44.done` ([[ewe's Own Apps — Files, Player, Viewer]]) |
 | `~/.local/state/ewe/default-apps-0.44.done` (0.44) | `ewe-setup` / phase 60 | themselves | the migration marker — local, **never synced**; delete it to re-run the take-over |
-| D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **ewe Files** (`ewe-files-app`, zbus) — not claimed while Nemo still owns it | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; ewe Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
+| D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **Files** (`ewe-files-app`, zbus) — not claimed while Nemo still owns it | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
 | `~/.config/quickshell/user-theme.json` | shell + ewe-settings (atomic, merged) | shell | no — shared, merge both sides |
-| `~/.config/quickshell/icon-theme.json` | `ewe-icons` (0.58, atomic) | shell `Globals.appIconPath` / `iconPath` / `themedIcon` (plugins: the same on `Shell`), ewe Files' app cards; libewe watches it. `{theme, dir, apps, places, mimetypes, devices, status}` — per machine, never synced | no |
+| `~/.config/quickshell/icon-theme.json` | `ewe-icons` (0.58, atomic) | shell `Globals.appIconPath` / `iconPath` / `themedIcon` (plugins: the same on `Shell`), Files' app cards; libewe watches it. `{theme, dir, apps, places, mimetypes, devices, status}` — per machine, never synced | no |
 | `~/.config/quickshell/animations.json` | ewe-settings (source of truth) | shell `Theme.dur*/ease` on reload | no |
 | `~/.config/quickshell/window-rules.json` | ewe-settings | shell | no |
 | `~/.config/quickshell/display-profiles.json` | ewe-settings | shell `HyprMon` | no |
@@ -41,7 +41,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.config/ewe/cloud.json` | `ewe-cloud` | ewe-sync, shell | no |
 | `~/.local/state/ewe/sync.json` | `ewe-conf` | the sync conflict rule — `id`, `remote_modified`, `remote_machine`, `machine_id`, `local_synced_at`, and since D12 `sha256` (bytes last pushed/pulled), `pending` (uploads in flight), `checked`, `adopted` ([[Sync Conflicts Are About Content]]) | no |
 | `~/.local/state/ewe/plugin-boots.json` | `ewe-plugin` | crash guard | no |
-| `$XDG_RUNTIME_DIR/ewe/game.json` (0.42) | `ewe-game` only (atomic, under `game.json.lock`) | shell `GameMode.qml` (FileView), Shaun's hub (`game_mode` in the snapshot), ewe Settings through `ewe-game status` | yes — `on`, `level`, `reasons` (manual / window / gamemode), `steps`, `undo`; tmpfs, gone at power-off — [[Game Mode — one, owned by the desktop]] |
+| `$XDG_RUNTIME_DIR/ewe/game.json` (0.42) | `ewe-game` only (atomic, under `game.json.lock`) | shell `GameMode.qml` (FileView), Shaun's hub (`game_mode` in the snapshot), Settings through `ewe-game status` | yes — `on`, `level`, `reasons` (manual / window / gamemode), `steps`, `undo`; tmpfs, gone at power-off — [[Game Mode — one, owned by the desktop]] |
 | `~/.config/gamemode.ini` (0.42) | `ewe-game setup` while its first line is `; ewe-game setup` | gamemoded | no — delete the first line to keep your own edits; `setup --force` replaces a file of yours |
 | `$XDG_STATE_HOME/ewe/game-windowed.json` (0.57) | `ewe-game scan` (under the game-mode lock) | `ewe-game` (`status.windowed_apps`) | no — the games you keep windowed: `<app id or class:…>\|<first class>` (e.g. `570\|dota2`), added only after 5 s of fullscreen, removed when you fullscreen one again; per machine ([[Games Behave Like Games]]) |
 | `$XDG_RUNTIME_DIR/ewe/game-windows.json` · `game-vrr.json` (0.57) | `ewe-game` | `ewe-game` | yes — internal: the windows placed this session (never placed twice), each connector's `vrr_capable` (read once a session with `modetest`) |
@@ -52,17 +52,17 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `$XDG_RUNTIME_DIR/ewe/power-follow.json` (0.57) | `ewe-power` | `ewe-power status` (`errors`) | no — a refused follow (polkit) remembered until the system side matches |
 | `ewe-power.service` · `ewe-power-set@.service` · `thermald.service.d/50-ewe-power.conf` · polkit `70-ewe-power.rules` (0.57) | the package (`/usr/lib/systemd/system`, `/usr/share/polkit-1/rules.d`) or `apply.sh` for install.sh (`/etc/…`, each copy marked `# ewe: managed copy, removed on upgrade` / `//` in the rule) | systemd, polkit | yes — the rule allows a local, active session to **start** exactly `ewe-power-set@auto.service` and `ewe-power-set@off.service`; only marked copies are refreshed or removed, so an admin's own file survives |
 | `/etc/sysctl.d/70-ewe-responsive.conf` (0.57) | `system/tuning/apply.sh` (every machine; `--remove` takes it away) | the kernel at boot | yes — `vm.dirty_bytes` 256 MB, `vm.dirty_background_bytes` 64 MB, `vm.vfs_cache_pressure` 50, `vm.compaction_proactiveness` 0, `vm.watermark_boost_factor` 0, `kernel.nmi_watchdog` 0; no key shared with `70-ewe-memory` |
-| `/Applications/<Name>.eep` (eep 0.5; `~/Applications` in eep 0.1–0.4, moved over by eep) — a **root-owned folder** with `card.toml` and the app's files (an installed app) or a small **card file** (a found app, a Nix app, JetBrains Toolbox) | eep only (card files atomic, temp + rename; folders by `eep-helper`, root's) | ewe Files, Komble, the website, the launcher (skips them as files, and anything inside a `*.eep/` folder) | **yes — `eep/docs/CARD.md`**: TOML; Files reads `id`/`name`/`version`/`kind`/`icon_type`/`icon_data`, ignores the rest; a `.eep` folder is an app only when it and its `card.toml` (a regular file) are root's; `source` = `arch` \| `appimage` \| `nix` \| `system`; `sys-` ids are found apps (`entry` = desktop id, `from` = pacman \| appimage \| steam \| flatpak \| toolbox \| local \| system), never in the catalog; `archive` = the file an app was made from (0.6) — [[Apps Live in Applications — libraries do not]] |
+| `/Applications/<Name>.eep` (eep 0.5; `~/Applications` in eep 0.1–0.4, moved over by eep) — a **root-owned folder** with `card.toml` and the app's files (an installed app) or a small **card file** (a found app, a Nix app, JetBrains Toolbox) | eep only (card files atomic, temp + rename; folders by `eep-helper`, root's) | Files, Komble, the website, the launcher (skips them as files, and anything inside a `*.eep/` folder) | **yes — `eep/docs/CARD.md`**: TOML; Files reads `id`/`name`/`version`/`kind`/`icon_type`/`icon_data`, ignores the rest; a `.eep` folder is an app only when it and its `card.toml` (a regular file) are root's; `source` = `arch` \| `appimage` \| `nix` \| `system`; `sys-` ids are found apps (`entry` = desktop id, `from` = pacman \| appimage \| steam \| flatpak \| toolbox \| local \| system), never in the catalog; `archive` = the file an app was made from (0.6) — [[Apps Live in Applications — libraries do not]] |
 | `X-Eep-Id=<id>` / `X-Eep-Hides=<id>` in `~/.local/share/applications/*.desktop` (eep 0.1 / 0.2) | eep | eep (ownership) | yes — eep deletes or replaces only entries carrying its mark; `X-Eep-Hides` = the `NoDisplay` copy hiding a found app |
 | `eep list` (eep's apps) · `eep list --all` (every card) (eep 0.2) | eep's CLI | Komble (`eep list`) | yes — `eep list` without `--all` never lists found apps |
-| `eep install <id>` · `eep remove <id>` · `eep available` · `eep updates` · `eep doctor` (eep 0.5) | eep's CLI | Komble 0.27 (installs and removes catalog apps), ewe Files 0.6 (Delete on an app = `eep remove <id>…`) | yes — `available` has `source`, `installed` (+ `"by": "pacman"`), `update`; `list` marks folders `"bundle": true`; `updates` lists `moved` (installed one way, now offered another); `doctor` has `pacman.ready`, `pacman.behind`; **eep asks for the password itself — a store never wraps it in `pkexec`**; a closed dialog is not asked again by the watcher |
-| `eep add <archive> [--program <path>]` (eep 0.6) | eep's CLI | ewe Files 0.7 (Make an app) | yes — one JSON line: `{ok:true,id,name,version,card,bundle,archive,trashed,how}` · `{ok:false,error,name,choose:[…]}` (ask, then `--program`) · `{ok:false,error,name,missing:[…],packages:[…]}` · `{ok:false,error}`; Files shows Make an app only when `eep --version` ≥ 0.6.0 — [[An Archive Becomes an App — Toolbox stays yours]] |
+| `eep install <id>` · `eep remove <id>` · `eep available` · `eep updates` · `eep doctor` (eep 0.5) | eep's CLI | Komble 0.27 (installs and removes catalog apps), Files 0.6 (Delete on an app = `eep remove <id>…`) | yes — `available` has `source`, `installed` (+ `"by": "pacman"`), `update`; `list` marks folders `"bundle": true`; `updates` lists `moved` (installed one way, now offered another); `doctor` has `pacman.ready`, `pacman.behind`; **eep asks for the password itself — a store never wraps it in `pkexec`**; a closed dialog is not asked again by the watcher |
+| `eep add <archive> [--program <path>]` (eep 0.6) | eep's CLI | Files 0.7 (Make an app) | yes — one JSON line: `{ok:true,id,name,version,card,bundle,archive,trashed,how}` · `{ok:false,error,name,choose:[…]}` (ask, then `--program`) · `{ok:false,error,name,missing:[…],packages:[…]}` · `{ok:false,error}`; Files shows Make an app only when `eep --version` ≥ 0.6.0 — [[An Archive Becomes an App — Toolbox stays yours]] |
 | `/usr/lib/eep/eep-helper` (polkit `io.github.prj786.eep.install` / `.adopt` / `.remove`) and the twin package **`eep-<id>`** (eep 0.5) | eep's package; the helper builds the twins | pacman (the twin's links in `/usr` and its dependencies), Komble (an installed `eep-<id>` = the app is installed) | yes — install, adopt and remove ask for an administrator's password (`auth_admin_keep`); the helper takes package NAMES, never `pacman -Sy`, never `pacman -U` on a user's file (only its own twins); `pacman -Rns eep-<id>` + the folder = removed |
 | `~/.local/state/ewe/sync-folders.json` (2026-10-31) | ewe-sync (atomic, every state change) | `ewe-files status`, `ewe-sync --status` (ewe browser's file manager until it was retired, ewe 0.57.1) | no — the connected-folders contract: `version` 1, `signed_in`, `account`, `auto`, `state` (idle\|syncing\|attention\|paused\|offline\|signed-out), `folders[]` {`key`, `name`, `local` (absolute, this machine), `remote`, `mode`, `engine` (ewe\|nextcloud-app), `state` (synced\|syncing\|pending\|paused\|error\|conflict\|offline), `last_sync` (epoch s), `conflicts`, `error`}, `account_folder` {`path`, `state` mounted\|synced\|off}; readers tolerate it missing and unknown fields |
-| `~/.local/state/ewe/sync-now` (2026-10-31) | ewe-sync's Sync now (epoch ms) | nothing since ewe 0.57.1 (the retired ewe browser ran a sync cycle; ewe Web is the obvious next reader) | no — rule 6's nudge: no other app gets a sync button |
+| `~/.local/state/ewe/sync-now` (2026-10-31) | ewe-sync's Sync now (epoch ms) | nothing since ewe 0.57.1 (the retired ewe browser ran a sync cycle; Web is the obvious next reader) | no — rule 6's nudge: no other app gets a sync button |
 | `~/.config/xdg-desktop-portal/hyprland-portals.conf` (0.48) | the repo (`dotfiles/xdg-desktop-portal`, linked by `deploy_portal`) | xdg-desktop-portal (read before `/usr/share`) | yes — FileChooser + AppChooser → `ewe;gtk`, the rest `hyprland;gtk` ([[RFC-011 — One File Picker]]) |
 | D-Bus `org.freedesktop.impl.portal.desktop.ewe` + private `org.ewe.Portal1` at `/org/ewe/Portal` (0.48) | `ewe-portal` (user unit, D-Bus activated) | xdg-desktop-portal; the shell answers through `Answer(id, json)` → `b` | the impl name is a portal contract; `Answer` is internal to ewe |
-| D-Bus `org.ewe.<app id, '-'→'_'>` at `/org/ewe/App`, `org.ewe.App1.Activate(as argv, s cwd)` (libewe, 2026-12-05) | every libewe app's first instance (`ewe::app`) | a second launch of the same app | the name rule and the method are libewe's contract; owners never allow replacement ([[libewe]]); first user: ewe Files 0.8 (`org.ewe.ewe_files_app`) |
+| D-Bus `org.ewe.<app id, '-'→'_'>` at `/org/ewe/App`, `org.ewe.App1.Activate(as argv, s cwd)` (libewe, 2026-12-05) | every libewe app's first instance (`ewe::app`) | a second launch of the same app | the name rule and the method are libewe's contract; owners never allow replacement ([[libewe]]); first user: Files 0.8 (`org.ewe.ewe_files_app`) |
 | `~/.local/state/ewe/filepicker.json` (0.48) | `ewe-portal` (from the shell's `remember` block) | `ewe-portal` → the shell | no — `folders` {app id or window class → last folder, at most 100, `order`}, `view` list\|grid, `hidden`, `sort` name\|modified\|size; local, never synced |
 | `$XDG_RUNTIME_DIR/ewe-portal/<id>.json` (0.48) | `ewe-portal` (0600, deleted when answered) | the shell's `FilePicker` / `AppChooser` (FileView) | yes — one request: `kind` open\|folder\|save\|saves\|app, filters as globs, choices, places, recent, remembered |
 | `~/.local/state/ewe/ewe-sync.json` | ewe-sync | ewe-sync | yes — per-machine folder state: local overrides, `paused`, last runs, conflicts, `remote_etag`, owned GTK bookmarks, the takeover record |
@@ -81,7 +81,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.config/fcitx5/conf/pinyin.conf` (0.46, built) | `ewe-ime apply` seeds `CloudPinyinEnabled=False` + `FirstRun=False` **only where absent**; after that the user (Language options) | fcitx5's Pinyin engine | no — a user choice stands |
 | `~/.config/{electron,electronNN,chromium,chrome,code,brave,helium-browser}-flags.conf` — the block between `# >>> ewe: typing in other languages` markers (0.46, built) | `ewe-ime apply` (the rest of the file is the user's / `helium-theme.sh`'s) | Chromium / Electron at start | the block only; a file that held only it is deleted when off |
 | `$XDG_CACHE_HOME/ewe/desktop-entries/applications/` (0.46, built) | `scripts/desktop-entries.py` (run by `qs-launch.sh` and by Globals when the entries change) | Quickshell's `DesktopEntries` (on the shell's `XDG_DATA_DIRS`, after `XDG_DATA_HOME`) | yes — LF copies of CRLF `.desktop` files; the user's files are never touched ([[Every Script Reads Right — encodings, phone pictures, right-to-left]]) |
-| `$XDG_CACHE_HOME/ewe-apps/pictures/<md5 uri>-<size>-<mtime>.jpg` (ewe-apps 0.2, built) | ewe-app-core `picture.rs` (`heif-dec -q 92`) | ewe Viewer, ewe Files (quick look, preview, thumbnails) | cache — LRU at 512 MB; a changed file gets a new copy |
+| `$XDG_CACHE_HOME/ewe-apps/pictures/<md5 uri>-<size>-<mtime>.jpg` (ewe-apps 0.2, built) | ewe-app-core `picture.rs` (`heif-dec -q 92`) | Viewer, Files (quick look, preview, thumbnails) | cache — LRU at 512 MB; a changed file gets a new copy |
 | `~/.config/ewe-browser/spelling-ignored.json` · `Dictionaries/*.bdic` (ewe Browser 0.9, built) | ewe Browser (`{version: 1, words}`, ≤ 500) · Chromium (downloaded on a language's first use) | ewe Browser's sessions | yes — Ignore lasts one run ([[Spell Checking — hunspell and Chromium]]) |
 | `~/.config/stremio-enhanced/streamingserver/server.js` + `version.txt` (Komble 0.24, built) | Komble `fix_app_need("stremio-server")` (Stremio Enhanced writes `version.txt` itself) | Stremio Enhanced (runs it with the system ffmpeg) | Stremio's own file — [[What an Installed App Still Needs]] |
 
@@ -191,15 +191,15 @@ Plugins). `--options=<id>` (D10) opens Plugins with that plugin's **sheet**
 (Komble 0.21 replaced the Options dialog; the route is unchanged) —
 ewe-settings' "Dock options".
 
-### App names (decision 50)
+### App names (decision 108)
 
-Display names are **ewe + Word** — ewe Settings, ewe Sync, ewe Browser, ewe
-Safe, ewe Cast (Komble, Shaun). They are NOT contracts and may be reworded;
-what other code matches stays dashed and frozen: binaries, packages,
-desktop-file names, app ids / `StartupWMClass`, window classes, IPC targets,
-D-Bus and keyring names. Matching a window by **title** breaks on a rename —
-`hyprland.lua`'s settings-window rule matches both "ewe Settings" and "ewe
-settings" for that reason; match by class.
+Display names are **one plain word**: Settings, Sync, Files, Player, Viewer, Web, Safe,
+Mail, Mobile, Cast, Komble, Shaun ("ewe + Word" until 2026-12-30, decision 50). They are
+NOT contracts and may be reworded; what other code matches stays dashed and frozen:
+binaries, packages, desktop-file names, app ids / `StartupWMClass`, window classes, IPC
+targets, D-Bus and keyring names. Matching a window by **title** breaks on a rename:
+`hyprland.lua`'s settings-window rule has to match "ewe Settings" and "Settings" for that
+reason; match by class.
 
 ### Manifest additions in ewe 0.39 (additive, API 3)
 
@@ -212,7 +212,7 @@ tile or its tile's arrow — the rail is gone; the manifest is unchanged.
 
 - ewe Browser 0.8: `app://newtab` is retired (redirects to Home); Settings
   sections are URL anchors `#appearance … #shortcuts`.
-- ewe Sync 0.16: `--pane` also accepts `computers` and `settings`
+- Sync 0.16: `--pane` also accepts `computers` and `settings`
   (aliases; the old ids stay).
 
 ### The 0.44 wave (2026-11-19) — ewe's own apps, password sign-in
@@ -229,15 +229,15 @@ Everything here is **added**; nothing renamed (rule 4). Decisions 56–59.
   --open-with=<path>` (Open with…) and `ewe-files-app <dir>` /
   `--select=<path>` (Open containing folder); `hyprland.lua`'s
   `fileManager = "ewe-files-app"` (Super+E); `warmup.sh` warms all three.
-  ewe Browser's *Play in ewe Player* runs **`$EWE_PLAYER_BIN`** (default
+  ewe Browser's *Play in Player* runs **`$EWE_PLAYER_BIN`** (default
   `ewe-player`), mpv as the fallback. Other flags: Files `--properties`,
   `--tab`, `--folders`; Player `--enqueue`, `--scene=<name>`; Viewer
   `--page=N`, `--find=`, `--sidebar=`, `--mode=`, `--zoom=`, `--night`,
   `--present`, `--fill=`, `--toc`, `--flow=`, `--theme=`, `--spread`,
   `--source`, `--sheet=N`, `--info`, `--slideshow`. Environment:
   `EWE_BIN` (where ewe's tools are), `EWE_MUSIC_DIR`,
-  `EWE_APPS_MEDIA_SERVER_FILE` (tests). D-Bus: ewe Files owns
-  `org.freedesktop.FileManager1`; ewe Player is
+  `EWE_APPS_MEDIA_SERVER_FILE` (tests). D-Bus: Files owns
+  `org.freedesktop.FileManager1`; Player is
   `org.mpris.MediaPlayer2.ewe-player` (WebKitGTK also publishes an
   `org.mpris.MediaPlayer2.org.webkit.*` player the shell must skip —
   not done in 0.44).
@@ -248,7 +248,7 @@ Everything here is **added**; nothing renamed (rule 4). Decisions 56–59.
   "display_name", "email", "quota", "keyring"}` — the same as the browser
   flow's; errors `no-user no-password unauthorized forbidden too-many-tries
   redirected not-nextcloud bad-reply http-<n> network`, with `browser: true`
-  where the browser flow would succeed. ewe Sync 0.17 and the ewe-os 0.16
+  where the browser flow would succeed. Sync 0.17 and the ewe-os 0.16
   installer call it; `login <server>` alone is still Login Flow v2.
 - **`ewe-settings --page <id>`** / `--page=<id>` honoured by a running
   instance too (single-instance `open-page`); `Shell.openSettings(page)`
@@ -257,7 +257,7 @@ Everything here is **added**; nothing renamed (rule 4). Decisions 56–59.
   schemes such as `mailto:`, `claude://`) joins camera, microphone, …
   in `permissions.json`; `EWE_PLAYER_BIN`; folder give-back
   `ewe-files-app.desktop` ([[ewe-browser]]).
-- **ewe Sync 0.17:** the bar's `qs ipc call sync state <state> <detail>`
+- **Sync 0.17:** the bar's `qs ipc call sync state <state> <detail>`
   (states `signed-out offline syncing conflict idle`) now comes from Rust
   (`bar.rs`) — same verb, same states; the `tray_state` /
   `tray_pause_label` Tauri commands are gone (internal). The window is not
@@ -269,19 +269,19 @@ Everything here is **added**; nothing renamed (rule 4). Decisions 56–59.
   publish gate blacklists `nvidia-utils`; `ewe-cast`, `kdeconnect`,
   `qt5-wayland`, `base-devel`, `tesseract-data-eng`, `nemo`, `engrampa`,
   `imv`, `zathura`, `zathura-pdf-mupdf`, `mpv`, `mpv-mpris` left the lists;
-  `ewe-apps` joined ([[The Package Diet]]). Phase 90 checks `apps: ewe
-  Files`, `apps: ewe Player + ewe Viewer`, `codecs: FFmpeg in GStreamer`.
+  `ewe-apps` joined ([[The Package Diet]]). Phase 90 checks `apps:
+  Files`, `apps: Player + Viewer`, `codecs: FFmpeg in GStreamer`.
 - **Launch globals:** `ewe_launched(hint, here)` gained a second argument
   (`here = true` → the window is focused where it opens, the view does not
   move: `Globals.markLaunch(hint, true)`, `system/bin/ewe-terminal-here`
-  for Nemo's / ewe Files' *Open in terminal*). The dconf key Nemo reads is
+  for Nemo's / Files' *Open in terminal*). The dconf key Nemo reads is
   `/org/cinnamon/desktop/applications/terminal` `exec` + `exec-arg` (0.43
   wrote `default-applications/terminal`, a path nothing reads).
 
 ### The 0.46 wave (2026-11-21) — media + languages (released 2026-11-21)
 
 Everything here is **added**; nothing renamed (rule 4). Decisions 65–70.
-Branches: ewe `feat/media-languages`, ewe-apps `feat/player-links`, ewe
+Branches: ewe `feat/media-languages`, ewe-apps `feat/player-links`,
 Settings `feat/media-languages`, ewe Browser `feat/spell-play` (staged),
 Komble `feat/stremio`.
 
@@ -298,7 +298,7 @@ Komble `feat/stremio`.
   `ewe-conf` (`[desktop.ime]` as one table). Test env: `EWE_IME_ROOT`,
   `EWE_IME_PACDB`, `EWE_IME_CONF`, `EWE_IME_NO_SESSION=1`,
   `EWE_IME_NO_SCOPE=1`; `EWE_IME_SELF=1` stops ewe-conf re-applying.
-  Callers: ewe Settings' Typing in other languages, the bar
+  Callers: Settings' Typing in other languages, the bar
   (`ImeState.qml`), later Shaun ([[Typing in Other Languages — fcitx5 on demand]]).
 - **ewe.conf:** `[desktop.ime]` {`enabled`, `engines`} (domain `ime`;
   `ewe-conf apply` re-runs `ewe-ime apply` after a `desktop.ime` **or
@@ -306,7 +306,7 @@ Komble `feat/stremio`.
   `[desktop.ime]`) and `[desktop.language]` {`spellcheck`,
   `check_spelling`} (domain `language` — applies nothing; ewe Browser
   watches the file) — [[EWE-CONF Schema Reference]].
-- **ewe Settings 0.26:** `install_packages(names: Vec<String>)` →
+- **Settings 0.26:** `install_packages(names: Vec<String>)` →
   `{"ok": true, "installed": [...]}` or `{"ok": true, "installed": [],
   "already": [...]}`, errors as plain strings (cancelled prompt, pacman
   lock, "not in the official repositories: …") — the ONE on-demand install
@@ -314,13 +314,13 @@ Komble `feat/stremio`.
   `libreoffice-fresh-*`, `libreoffice-still-*`, `fcitx5`, `fcitx5-*`;
   official repos only; `pkexec pacman -S --needed --noconfirm`). New page id
   **`language`** (`ewe-settings --page=language`; ewe Browser's "Change in
-  ewe Settings" opens it). Internal commands: `spell_info`,
+  Settings" opens it). Internal commands: `spell_info`,
   `komble_search` (→ `komble --search=<q>`), `formats_info`,
   `set_formats`, `language_packs`.
 - **ewe-apps 0.2:** **`ewe-player <http(s)-url>`** plays a web page's video
   (yt-dlp; a second launch forwards it) — the public entry ewe Browser and
-  Shaun bind to; `--scene=subs|subs-encoding` added; ewe Viewer
-  `--encoding=<WHATWG label>` (not remembered) and `--encoding-menu`; ewe
+  Shaun bind to; `--scene=subs|subs-encoding` added; Viewer
+  `--encoding=<WHATWG label>` (not remembered) and `--encoding-menu`;
   Files `--shot=grid`. Media server routes **`/text/<name>?path=&t=[&enc=][&max=]`**
   (UTF-8 out; `X-Ewe-Encoding`, `X-Ewe-Encoding-Confident`,
   `X-Ewe-Truncated` exposed through CORS) and **`/picture/<name>?path=&t=`**
@@ -331,7 +331,7 @@ Komble `feat/stremio`.
   `open_in_mpv`. Env: `EWE_PLAYER_YTDLP=<path>` (another yt-dlp; a missing
   path = not installed), `EWE_PLAYER_LIBAV=0|1` (forces the answer) —
   [[ewe Player Plays Links — yt-dlp]].
-- **ewe Browser 0.9:** page menu rows *Play in ewe Player* (`player.link`
+- **ewe Browser 0.9:** page menu rows *Play in Player* (`player.link`
   on a video link, `player.media` on a video/audio element, `player.page`
   on a video page; `isPlayableUrl` in `@ewe/shared` `player.ts` — 22 site
   rules + media file extensions) → `$EWE_PLAYER_BIN <url>` (default
@@ -354,7 +354,7 @@ Komble `feat/stremio`.
 ### The 0.57 wave (2026-12-13) — games, quiet laptop power (decisions 96, 97)
 
 Added, nothing renamed. `ewe-game --help` and `ewe-power --help` are the contracts;
-ewe Settings 0.29 and Shaun 0.5 read exactly these.
+Settings 0.29 and Shaun 0.5 read exactly these.
 
 - **`ewe-game status`** adds `level` (configured: `auto`|`balanced`|`ultra`),
   `effective_level`, `laptop`, `display` (the game display or null), `displays`
@@ -399,13 +399,13 @@ entries, flags, JSON verbs, MPRIS names and files on disk did not. What a caller
   class), the prompts' `ewe-safe-unlock`; **a prompt's exit code is its answer** — 0 only for
   an explicit yes, and `--approve`'s Allow also prints the line `allow` (the agent wants both,
   since 0.5.4). A panic's journal tag moved from `ewe-safe-app` to `ewe-safe`.
-- **ewe Mobile:** the class `ewe-mobile-app-<package>` is gone (C3′, above); the new verbs
+- **Mobile:** the class `ewe-mobile-app-<package>` is gone (C3′, above); the new verbs
   `--send`, `--send-text`, `--watch-here`, `--watch-on-phone` (C7, C8); the phone's
   runcommand list gains `ewe-watch-on-phone` ("Watch here (ewe)"), merged, never overwriting.
-- **ewe Viewer and ewe Player:** `--version` adds `"toolkit"`; the Player's MPRIS is
+- **Viewer and Player:** `--version` adds `"toolkit"`; the Player's MPRIS is
   `org.mpris.MediaPlayer2.ewe-player` only (WebKit's second player is gone); the media server
   of `ewe-app-core` is gone.
-- **ewe Mail:** `ewe-mail-app` and its verbs unchanged; drafts in
+- **Mail:** `ewe-mail-app` and its verbs unchanged; drafts in
   `$XDG_STATE_HOME/ewe-mail-app/drafts.json`.
 - **Internal, not contracts:** each app's state under `$XDG_STATE_HOME/<app id>/`, one instance
   over `org.ewe.<app id>` ([[Storage Map]]).
@@ -428,13 +428,13 @@ entries, flags, JSON verbs, MPRIS names and files on disk did not. What a caller
   `Exec` runs ewe-browser.
 - **The dock** (1.7.2) reads only `~/.config/ewe-web/downloads.json`; `~/.config/ewe-browser/downloads.json`
   has no reader.
-- **ewe Sync 0.19.2:** `sync.browser` is no longer a key its window may set; the key stays in
+- **Sync 0.19.2:** `sync.browser` is no longer a key its window may set; the key stays in
   libewe's ewe-conf schema (open) and in a person's file. `~/.local/state/ewe/sync-now` is still
   written.
-- **ewe Player 0.9.1:** `browser_command` = `ewe-web`, else `xdg-open`.
+- **Player 0.9.1:** `browser_command` = `ewe-web`, else `xdg-open`.
 - **Komble 0.29.2:** `first_party::DISCOVER` has no `ewe-browser`; `ewe-web` displays as "ewe Web".
 
-### ewe Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
+### Files on libewe (ewe-apps 0.8.0-beta, 2026-12-06) — the same contracts
 
 Decision 93 ([[ewe Files Is a libewe App — drawn in software]]): the
 toolkit changed, **no contract did**. `ewe-files-app` keeps its binary,
@@ -522,7 +522,7 @@ decision: [[RFC-008 — ewe Safe]] → Amendment 2026-10-15.
   `{{ safe://… }}` inside text.
 - **Item and summary field `sign_in_with`** (Safe 0.7.0-beta, decision 106): the account a login goes
   through — null, or `{provider, name}` (`google`, `apple`, `microsoft`, `github`, …). Added,
-  nothing renamed; an older ewe Web ignores it.
+  nothing renamed; an older Web ignores it.
 - **Summary fields:** `passkey` (`{rp_id, username}` or null — never the key,
   the credential id or the user handle); `ssh` (`{public_key, fingerprint,
   key_type, agent}` or null); `kind` gains `ssh-key` (callers skip kinds they
@@ -542,7 +542,7 @@ decision: [[RFC-008 — ewe Safe]] → Amendment 2026-10-15.
 ### ewe browser's command line (`ewe-browser/docs/CLI.md` — since ewe browser 0.2.0-beta, wave 2 in 0.4.0-beta)
 
 > **Retired with ewe Browser in ewe 0.57.1 (decision 104).** ewe no longer calls it (the four-finger
-> swipe, Remote's *Browse from* and Super+B know only ewe Web). **Callers left, broken:** ewe
+> swipe, Remote's *Browse from* and Super+B know only Web). **Callers left, broken:**
 > Mobile's *Watch on phone* (`ewe-browser tabs`, `watch.rs`) and Shaun (`browser.rs`, the
 > `ewe.companion` plugin's `browser {bin, args}`) — open follow-ups.
 
@@ -578,14 +578,14 @@ browser:** ewe's `hyprland.lua` runs `ewe-browser workspace next|prev` on a
 4-finger swipe ([[Four Fingers — ewe browser's workspaces]], ewe
 0.30.0-beta; ~45 ms), and Shaun runs the rest (0.2.0-beta).
 
-### ewe Web's entry points (ewe Web 0.2.0-beta, ewe 0.54 — decision 88)
+### Web's entry points (Web 0.2.0-beta, ewe 0.54 — decision 88)
 
-ewe Web has **no verb CLI** (it is Firefox: anything on its command line is
+Web has **no verb CLI** (it is Firefox: anything on its command line is
 Firefox's). What ewe's shell relies on, and may only be added to:
 
 - **`ewe-web --ewe-remote-workspace <computer>`** — the computer's id or
   name as `ewe-remote status` lists it; opens (or makes) the workspace that
-  browses from it in the window used last. A running ewe Web gets it from
+  browses from it in the window used last. A running Web gets it from
   the second launch and opens no window of its own; one it cannot browse
   from (not paired, not sharing, this computer) is a toast. Caller: ewe's
   `RemoteState.qml` *Browse from*.
@@ -698,10 +698,10 @@ renamed — [[Knowledge 2.0 — Shaun follows ewe]]):
 
 - **`do app {bin, args}`** (plugin 0.7.0): the island starts one of ewe's
   own apps with arguments, detached. `bin`'s name must be `ewe-player`,
-  `ewe-files-app` or `ewe-viewer`; `args` is argv (songs or a link for ewe
-  Player, `--select=<path>` / `--open-with=<path>` for ewe Files). An older
+  `ewe-files-app` or `ewe-viewer`; `args` is argv (songs or a link for
+  Player, `--select=<path>` / `--open-with=<path>` for Files). An older
   island answers "The island cannot do app." and the daemon falls back to
-  `launch` with one argument. `open {what: files}` opens ewe Files, else
+  `launch` with one argument. `open {what: files}` opens Files, else
   Nemo. Row `icon` gains `music`, `note`, `book`, `news`; answers are drawn
   as plain text (`Text.PlainText`).
 - **15 catalog commands:** `whats_new`, `wiki`, `man_page`, `now_playing`,
@@ -720,7 +720,7 @@ renamed — [[Knowledge 2.0 — Shaun follows ewe]]):
   true|false`, `ewe-theme scheme apply`, `hyprctl switchxkblayout`,
   `wiki-search` (arch-wiki-lite), `man`, `ffprobe`, `gst-inspect-1.0`,
   `yt-dlp -J`, `playerctl`, `plocate`, `wl-paste`; it reads
-  `/usr/share/ewe/VERSION` and ewe Player's music index
+  `/usr/share/ewe/VERSION` and Player's music index
   (`$XDG_CACHE_HOME/ewe-player/music-index.json`).
 - **Package:** `ewe-companion` **depends on `arch-wiki-lite`** (21 MB);
   optdepends `arch-wiki-docs`, `ewe-apps`, `playerctl`, `ffmpeg`, `plocate`,
@@ -728,14 +728,14 @@ renamed — [[Knowledge 2.0 — Shaun follows ewe]]):
 - **Environment:** `EWE_COMPANION_NOTES` (the notes folder instead of
   `~/Documents/Shaun`), `EWE_COMPANION_EWE_VERSION` (the ewe version
   `whats_new` reads instead of `/usr/share/ewe/VERSION`); the daemon also
-  reads `EWE_MUSIC_DIR` and `XDG_CACHE_HOME` as ewe Player does.
+  reads `EWE_MUSIC_DIR` and `XDG_CACHE_HOME` as Player does.
 - **The pack's contract:** `knowledge/coverage.json` (written by
   `scripts/coverage.py`, never by hand) lists every Settings page, `ewe-*`
   tool, app and built-in plugin; `every_shipped_feature_has_a_topic` fails
   the build until each has a topic. `knowledge/news.md` topics are titled
   exactly "What's new in ewe X.Y" (`Pack::news` parses it).
 
-### The 0.50 wave (2026-11-26) — ewe Mobile, one ecosystem
+### The 0.50 wave (2026-11-26) — Mobile, one ecosystem
 
 Everything here is **added**; nothing renamed (rule 4). Decisions 78–81
 ([[ewe Mobile — one ecosystem]]). The contracts were written first and every part
@@ -750,13 +750,13 @@ this one lags.
   `{"name": "ewe Mobile", "command": "", "v": 1, "count": N, "app": "<versionName>", "sdk": N}`
   marks the list as ours (**a list without it is someone else's: ignore it**; `v`
   versions it), and one entry per launchable app (`ACTION_MAIN` +
-  `CATEGORY_LAUNCHER`; ewe Mobile itself left out) keyed by package:
+  `CATEGORY_LAUNCHER`; Mobile itself left out) keyed by package:
   `{"name", "command": "<package>", "icon": "<base64 PNG>", "sys": bool}`. The icon is
   the app's launcher icon, square, 96 px (72 if the list would pass ~700 KB), never
   WebP. Sent on connect, on `ewe:refresh` and when a package is added, removed or
   changed (debounced). PC → phone, `triggerCommand(key)` arrives as `{"key": key}`:
   **`<package>`** starts that app on the phone; **`ewe:refresh`** sends the list again;
-  every other `ewe:` key is reserved, unknown keys are ignored. A device **is ewe
+  every other `ewe:` key is reserved, unknown keys are ignored. A device **is
   Mobile** when `/modules/kdeconnect/devices/<id>/remotecommands` exists and its
   `commands` (bytes, UTF-8 JSON) parse with an `"ewe"` key whose `v` ≥ 1. Keys, names
   and icons are strings someone else wrote: package `[A-Za-z0-9._]{1,255}`, name ≤ 200
@@ -764,7 +764,7 @@ this one lags.
 - **C2 — the apps cache on the PC**: `$XDG_CACHE_HOME/ewe-mobile/<deviceId>/apps.json`
   (`{"v": 1, "device", "deviceName", "updated": ms, "apps": [{"package", "name", "sys",
   "icon": "<path>"}]}`, sorted by name, case-insensitive) and
-  `icons/<package>.png`. Written atomically by **both** ewe Mobile (Rust) and the
+  `icons/<package>.png`. Written atomically by **both** Mobile (Rust) and the
   ewe.phone bridge (Python); read by the dock popup, the launcher entries and the Apps
   page. It is what keeps the dock and launcher useful while the phone is away.
 - **C3 — `ewe-mobile` command line** (JSON, exit 0 — rule 5). Since 0.1: `--page <id>`,
@@ -782,7 +782,7 @@ this one lags.
   phone's screen window** (started over adb, the mirror focused, or the mirror opened with it);
   the JSON gains `"window":"screen"`. **New in 0.3.0:** `--send <path|url>… [--device <id>]`
   (C7: `{ok,device,name,sent:[…],failed:[{target,error}]}`; errors `no-device`, `away`,
-  `nothing-to-send`; ewe Files', ewe Viewer's and ewe Player's "Send to <phone>"),
+  `nothing-to-send`; Files', Viewer's and Player's "Send to <phone>"),
   `--send-text <text> [--device <id>]` (C7: the phone's clipboard), `--watch-here` and
   `--watch-on-phone [--device <id>]` (C8). `--apps` and `--screen` also grant the phone's
   clipboard permission when the adb link is up — they are not read-only verbs.
@@ -801,7 +801,7 @@ this one lags.
   `ewe-mobile-screen.desktop` (`NoDisplay=true`). Packages that left the list lose their
   entry; all go when the phone is unpaired.
 - **eep: `X-Eep-Skip=true`** (eep 0.4.1-beta) on a launcher entry means eep never finds
-  it — no card. Written by ewe Mobile on every phone-app entry; the PKGBUILD says
+  it — no card. Written by Mobile on every phone-app entry; the PKGBUILD says
   `conflicts=('eep<0.4.1beta')` ([[eep]]).
 - **C5 — phone notifications in the shell** (ewe 0.50.0-beta). `kdeconnectd` posts through
   `org.freedesktop.Notifications` with the hints `x-kde-origin-name` and
@@ -853,7 +853,7 @@ the shell and every machine's generated `keybinds.lua`:
 The shell's own global shortcut `ewe:logout` (0.43; Super+Ctrl+Q, Ctrl+Alt+Delete) opens
 the Sign out confirmation, beside `ewe:power`.
 
-## ewe Mail (2026-11-27 — ewe Mail 0.1.0-beta, ewe 0.51.0-beta)
+## Mail (2026-11-27 — Mail 0.1.0-beta, ewe 0.51.0-beta)
 
 Everything here is **added**; nothing renamed (rule 4). The source of truth is
 `ewe-mail/docs/PLAN.md` (it wins if this one lags). Decision 83

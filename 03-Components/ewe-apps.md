@@ -14,14 +14,14 @@ up: "[[Home]]"
 **0.1.1-beta** released 2026-11-20; **0.2.0-beta** released 2026-11-21;
 **0.5.0-beta** released 2026-11-26; **0.6.0-beta** released 2026-11-30 —
 Applications is `/Applications`; **0.7.0-beta** released 2026-12-03 — Make
-an app; **0.8.0-beta** released 2026-12-06 — **ewe Files on libewe** — below;
+an app; **0.8.0-beta** released 2026-12-06 — **Files on libewe** — below;
 **0.8.1-beta** released 2026-12-06 — menus centred, a tidy Properties;
-**0.9.0-beta** released 2026-12-14 — **ewe Viewer and ewe Player on libewe** too, decisions
+**0.9.0-beta** released 2026-12-14 — **Viewer and Player on libewe** too, decisions
 101 and 102 — below; **0.9.1-beta** released 2026-12-14 (ewe-apps#16, release run
-49296745958) — ewe Player's failure card says **Open in ewe Web** and `browser_command` runs
+49296745958) — Player's failure card says **Open in Web** and `browser_command` runs
 `ewe-web`, else `xdg-open` (the retired `ewe-browser` step is gone; test
 `the_browser_is_ewe_web_then_xdg_open`) — [[Every New Install Has ewe's Apps — ewe Browser retired]]);
-**0.9.2-beta** released 2026-12-18 (ewe-apps#17, release run 50257944150) — ewe Files draws a
+**0.9.2-beta** released 2026-12-18 (ewe-apps#17, release run 50257944150) — Files draws a
 dialog, its toasts and the Install card in their own window only, and holds keys there only
 (one `files.dialog` slot was drawn in every window; test
 `a_dialog_shows_over_the_window_it_was_opened_in_only`)
@@ -29,15 +29,15 @@ dialog, its toasts and the Install card in their own window only, and holds keys
 The desktop's own file manager, media player and document/picture viewer.
 They replace **Nemo, Engrampa, imv, Zathura and mpv** as the defaults
 (mpv stays installed for `mpvpaper`). **All three are native Rust apps on [[libewe]]**
-(iced 0.14, drawn in software): ewe Files since 0.8.0-beta
+(iced 0.14, drawn in software): Files since 0.8.0-beta
 ([[ewe Files Is a libewe App — drawn in software]], decision 93; the map:
-`docs/FILES-LIBEWE.md`), ewe Viewer and ewe Player since 0.9.0-beta
+`docs/FILES-LIBEWE.md`), Viewer and Player since 0.9.0-beta
 ([[ewe Viewer Is a libewe App — poppler and Blitz]], 101, `docs/VIEWER-LIBEWE.md`;
 [[ewe Player Is a libewe App — the video under the window]], 102, `docs/PLAYER-LIBEWE.md`) —
 the same design, binaries and contracts. Until 0.8.1 the Viewer and the Player were Tauri 2 on
 the system WebKitGTK with Solid + TypeScript in the window (the tag `tauri-final`). Shared code:
 the Rust crate `ewe-app-core` (`crates/core`: argv, `--version`, thumbnails, text, pictures,
-eep, launching — Tauri-free since 0.9), `ewe-files-core` (ewe Files' back end), `viewer-core`
+eep, launching — Tauri-free since 0.9), `ewe-files-core` (Files' back end), `viewer-core`
 and `player-core` (the Viewer's and the Player's), `poppler` (one PDF binding for Files and the
 Viewer), `ewe-html` (the Viewer's one HTML engine on Blitz, behind a gate that refuses the
 network), `book` and `office` (books, Word files, sheets) and `ewe-look` (syntax colours, the
@@ -67,12 +67,12 @@ flowchart LR
 
 | app | binary · desktop id · `StartupWMClass` | what it takes | its own flags |
 |---|---|---|---|
-| **ewe Files** | `ewe-files-app` · `ewe-files-app.desktop` | folders (`inode/directory`), `x-scheme-handler/trash`, archives (zip, 7z, tar.*, rar, cpio, iso, jar, deb, rpm, apk — bsdtar/7zip, `unar` for RAR bsdtar cannot open) | `--select=<path>` (reveal), `--open-with=<path>` (the Open-with dialog on the parent), `--properties`, `--tab` (a tab in the focused window, else a new one), `--folders`, `--install=<card>` (0.4), `--shot=<scene>`, `--shot-width=900`, `--shot-height=` (0.8: `--shot=scroll-list` / `scroll-grid` print a scrolling bench). Search everywhere uses `plocate` when installed. Terminal: `ewe-terminal-here`, then `$TERMINAL`, then kitty. Set as wallpaper: `ewe-conf set desktop.wallpapers.default …` + `wallpaper.sh --reapply`. Tools found through `$EWE_BIN`, then `~/.local/share/ewe/bin`, then `PATH` |
-| **ewe Player** | `ewe-player` · `ewe-player.desktop` | video and audio (mp4, mkv, webm, mov, avi, wmv, flv, mpeg, ts, 3gp, ogg, m4v; mp3, m4a, flac, ogg/vorbis/opus, aac, wav, wma, aiff, mka, webm, m3u/pls playlists), folders, `http(s)://` URLs — since 0.2 (built) also web *pages* through yt-dlp | `--enqueue`, `--scene=<name>` (`controls subs-menu audio-menu playlist mini music-albums music-album music-songs music-now music-playing`). Music library from `$EWE_MUSIC_DIR`, else `XDG_MUSIC_DIR`, else `~/Music`. Idle inhibit through `org.freedesktop.ScreenSaver.Inhibit`. Until 0.8.1 (WebKit) it set (only if unset) `WPE_SHELL_MEDIA_DISK_CACHE_SIZE_BYTES=536870912`, `…_NSEC=600000000000`, `WEBKIT_GST_ENABLE_HLS_SUPPORT=1`, `WEBKIT_GST_ENABLE_DASH_SUPPORT=1`. Codecs come from GStreamer: `gst-plugins-{base,good,bad,ugly}`, `gst-libav` (MPEG-4 Part 2, WMV/WMA, ALAC, AC-3, DTS), `gst-plugin-va` |
-| **ewe Viewer** | `ewe-viewer` · `ewe-viewer.desktop` | PDF (poppler since 0.9; pdf.js before), EPUB (no Kindle MOBI/AZW3 since 0.9), comics (cbz/cbr), pictures (png jpeg gif webp avif bmp svg tiff ico heif/heic jxl tga ppm xpm qoi), text and code (markdown, plain, log, csv/tsv, python, sh, c/c++, rust, go, json, yaml, toml, html), office (docx/doc/odt/rtf, xlsx/xls/ods, pptx/ppt/odp) | PDF: `--page=N`, `--find=text`, `--sidebar=pages\|contents`, `--mode=continuous\|single\|two`, `--zoom=page-width\|page-fit\|1.5`, `--night`, `--present`, `--fill=field=value`. Books: `--toc`, `--flow=paged\|scrolled`, `--theme=auto\|light\|sepia\|dark`. Comics `--spread`; Markdown `--source`; sheets `--sheet=N`; pictures `--info`, `--slideshow`, `--zoom=200`; text `--encoding=<label>`, `--encoding-menu` (0.2, built) |
+| **Files** | `ewe-files-app` · `ewe-files-app.desktop` | folders (`inode/directory`), `x-scheme-handler/trash`, archives (zip, 7z, tar.*, rar, cpio, iso, jar, deb, rpm, apk — bsdtar/7zip, `unar` for RAR bsdtar cannot open) | `--select=<path>` (reveal), `--open-with=<path>` (the Open-with dialog on the parent), `--properties`, `--tab` (a tab in the focused window, else a new one), `--folders`, `--install=<card>` (0.4), `--shot=<scene>`, `--shot-width=900`, `--shot-height=` (0.8: `--shot=scroll-list` / `scroll-grid` print a scrolling bench). Search everywhere uses `plocate` when installed. Terminal: `ewe-terminal-here`, then `$TERMINAL`, then kitty. Set as wallpaper: `ewe-conf set desktop.wallpapers.default …` + `wallpaper.sh --reapply`. Tools found through `$EWE_BIN`, then `~/.local/share/ewe/bin`, then `PATH` |
+| **Player** | `ewe-player` · `ewe-player.desktop` | video and audio (mp4, mkv, webm, mov, avi, wmv, flv, mpeg, ts, 3gp, ogg, m4v; mp3, m4a, flac, ogg/vorbis/opus, aac, wav, wma, aiff, mka, webm, m3u/pls playlists), folders, `http(s)://` URLs — since 0.2 (built) also web *pages* through yt-dlp | `--enqueue`, `--scene=<name>` (`controls subs-menu audio-menu playlist mini music-albums music-album music-songs music-now music-playing`). Music library from `$EWE_MUSIC_DIR`, else `XDG_MUSIC_DIR`, else `~/Music`. Idle inhibit through `org.freedesktop.ScreenSaver.Inhibit`. Until 0.8.1 (WebKit) it set (only if unset) `WPE_SHELL_MEDIA_DISK_CACHE_SIZE_BYTES=536870912`, `…_NSEC=600000000000`, `WEBKIT_GST_ENABLE_HLS_SUPPORT=1`, `WEBKIT_GST_ENABLE_DASH_SUPPORT=1`. Codecs come from GStreamer: `gst-plugins-{base,good,bad,ugly}`, `gst-libav` (MPEG-4 Part 2, WMV/WMA, ALAC, AC-3, DTS), `gst-plugin-va` |
+| **Viewer** | `ewe-viewer` · `ewe-viewer.desktop` | PDF (poppler since 0.9; pdf.js before), EPUB (no Kindle MOBI/AZW3 since 0.9), comics (cbz/cbr), pictures (png jpeg gif webp avif bmp svg tiff ico heif/heic jxl tga ppm xpm qoi), text and code (markdown, plain, log, csv/tsv, python, sh, c/c++, rust, go, json, yaml, toml, html), office (docx/doc/odt/rtf, xlsx/xls/ods, pptx/ppt/odp) | PDF: `--page=N`, `--find=text`, `--sidebar=pages\|contents`, `--mode=continuous\|single\|two`, `--zoom=page-width\|page-fit\|1.5`, `--night`, `--present`, `--fill=field=value`. Books: `--toc`, `--flow=paged\|scrolled`, `--theme=auto\|light\|sepia\|dark`. Comics `--spread`; Markdown `--source`; sheets `--sheet=N`; pictures `--info`, `--slideshow`, `--zoom=200`; text `--encoding=<label>`, `--encoding-menu` (0.2, built) |
 
 Common to all three (`ewe-app-core`, **contracts** — [[Contracts and Public API]];
-since 0.8 ewe Files gets the argv rule, `--version` and one instance from
+since 0.8 Files gets the argv rule, `--version` and one instance from
 libewe's runtime instead, and has no media server — it draws pictures,
 PDFs and video itself):
 
@@ -99,8 +99,8 @@ PDFs and video itself):
   Content-Range, Content-Length, ETag, Content-Type`.
   `EWE_APPS_MEDIA_SERVER_FILE=<path>` writes `{port, token}` (0600) for
   tests. (One AGENTS.md line still says `*`; the code reflects origins.)
-- **Memory**, measured: ewe Files ~213 MB PSS (540 MB RSS) as a WebKit app
-  (0.7), **28 MB on libewe (0.8)**; ewe Viewer 36–70 MB on libewe vs 303–863 (0.9); ewe Player
+- **Memory**, measured: Files ~213 MB PSS (540 MB RSS) as a WebKit app
+  (0.7), **28 MB on libewe (0.8)**; Viewer 36–70 MB on libewe vs 303–863 (0.9); Player
   ~80 MB playing 1080p60 vs ~325 (0.9); none at idle, since none is resident.
 
 ## Narrow windows (0.1.1-beta, built 2026-11-20)
@@ -111,9 +111,9 @@ the pane's own container tiers (one `ResizeObserver` in `App.tsx` sets
 
 | app | tiers |
 |---|---|
-| ewe Files | **≥ 1100** as before · **760–1100** places 168 px (chips hidden), preview ≤ 38 % · **< 760** places become a drawer (places button; closes on a place, outside click, Esc) and Preview (F9) a right-side overlay — session only, `prefs.places`/`prefs.preview` untouched; Split · Preview · Operations · New window fold into one ⋯ · **< 480** the tabs scroll, others ellipsize at 96 px. Split (F3) refused with "Not enough room for two panes" under a 600 px main area (works from ≈ 770 with places shown — a half-screen tile at 800 is two 316 px panes). Properties / Compress fit 520 × 440 |
-| ewe Player | music nav: a column ≥ 720, an icon rail below, a segmented control above the list below 520; the video bar below 560 (measured on the video area, mini player excluded) moves time, speed, picture, audio into ⋯ |
-| ewe Viewer | PDF toolbar icon-only below 760, Find and the page modes into ⋯ below 560; the image info panel ≤ half the window |
+| Files | **≥ 1100** as before · **760–1100** places 168 px (chips hidden), preview ≤ 38 % · **< 760** places become a drawer (places button; closes on a place, outside click, Esc) and Preview (F9) a right-side overlay — session only, `prefs.places`/`prefs.preview` untouched; Split · Preview · Operations · New window fold into one ⋯ · **< 480** the tabs scroll, others ellipsize at 96 px. Split (F3) refused with "Not enough room for two panes" under a 600 px main area (works from ≈ 770 with places shown — a half-screen tile at 800 is two 316 px panes). Properties / Compress fit 520 × 440 |
+| Player | music nav: a column ≥ 720, an icon rail below, a segmented control above the list below 520; the video bar below 560 (measured on the video area, mini player excluded) moves time, speed, picture, audio into ⋯ |
+| Viewer | PDF toolbar icon-only below 760, Find and the page modes into ⋯ below 560; the image info panel ≤ half the window |
 
 Also: grid thumbnails ask for the smallest of 128/256/512 that covers the tile
 at the screen's scale; the open tab always keeps its name; breadcrumbs scroll to
@@ -131,9 +131,9 @@ and 70 ([[ewe Player Plays Links — yt-dlp]],
 Map: the repo's `AGENTS.md` "Links", "Errors", "Languages", "Text in any
 encoding", "Phone pictures", "User text direction".
 
-- **ewe Player plays web page links** — `ewe-player <url>`, Ctrl+L
+- **Player plays web page links** — `ewe-player <url>`, Ctrl+L
   (*Open URL…*), a dropped/pasted link, an M3U of page links, (until ewe 0.57.1)
-  the retired ewe Browser's *Play in ewe Player*. `links.rs` `resolve_link`: direct media as is,
+  the retired ewe Browser's *Play in Player*. `links.rs` `resolve_link`: direct media as is,
   else `yt-dlp -J` → HLS master / progressive / muxed HLS / DASH; split-only
   → *Open in mpv*; DRM → *locked*. Verified: YouTube, Twitch VOD + clip,
   BBC News, a CORS-less CDN `.mp4`, an M3U of two pages. Vimeo: DRM/login.
@@ -166,7 +166,7 @@ encoding", "Phone pictures", "User text direction".
 
 ## Applications and eep cards (0.3.0-beta, released 2026-11-22)
 
-ewe Files learns eep ([[eep]], [[RFC-010 — eep]]): the card in
+Files learns eep ([[eep]], [[RFC-010 — eep]]): the card in
 `~/Applications` is the app. (Since 0.6 the place is `/Applications` and an
 installed app is a folder — below.)
 
@@ -223,13 +223,13 @@ be fast and responsive, and the small bugs had to go.
   hands each app's icon file from the GTK icon theme, `AppInfo.iconPath`),
   the default first and ticked, "Other apps…" (every app, a search field),
   "Always use this app for <type> files", and "Find an app in Komble…" on
-  the left of the footer. ewe Files (the dialog, Properties → Open with,
-  `--open-with=<path>`) and ewe Viewer (the app menu, a picture's ⋯, the
+  the left of the footer. Files (the dialog, Properties → Open with,
+  `--open-with=<path>`) and Viewer (the app menu, a picture's ⋯, the
   "cannot show this" page) use it.
 - **Start-up is measured**: `scripts/perf.sh` launches a build in headless
   cage with `EWE_APPS_TRACE=1` and prints the marks (Rust `main`, `setup`,
   `window`; the page's `script`, `fonts`, `listed` / `painted` / `ready`).
-  2026-11-23, medians: ewe Files 568 → about 405 ms to a drawn folder, ewe
+  2026-11-23, medians: Files 568 → about 405 ms to a drawn folder,
   Viewer 597 → 470–500 ms to a 4000×3000 JPEG, 686 → about 560 ms to a
   PDF's first page. What it took is in [[Troubleshooting Knowledge]] →
   "The apps were slow to open".
@@ -240,7 +240,7 @@ be fast and responsive, and the small bugs had to go.
   430 px.
 - **Shortcuts** are matched with `comboKey(e)` (`@ewe/shared`): the letter
   on the key, whatever the layout types — Georgian, Cyrillic, Caps Lock.
-- **ewe Files' operations**: a copy pasted into its own folder gets a new
+- **Files' operations**: a copy pasted into its own folder gets a new
   name without a question; a merge moves child by child; a stopped copy
   removes its half file; the job list never locks a job while the queue is
   locked.
@@ -248,17 +248,17 @@ be fast and responsive, and the small bugs had to go.
 ## AppImage cards (0.4.2-beta, released 2026-11-23)
 
 ewe-apps#8 (`v0.4.2-beta` on the merge `0896c6c`), shipped with eep 0.4.0
-([[eep]] → AppImages are cards). ewe Files reads eep 0.4's ready rule: a
+([[eep]] → AppImages are cards). Files reads eep 0.4's ready rule: a
 card's app is ready when eep's link `roots/<id>` points at the card's
 `out` — equal to it for an app from the Nix cache, **ending with it** (in
 whole path components) for an AppImage card, whose `out` is relative
 (`appimage/<id>/<key>`). An AppImage card is an eep app in every menu:
-Open, Remove app, the ring while it downloads. An older ewe Files showed
+Open, Remove app, the ring while it downloads. An older Files showed
 such a card as installing for ever. Since 0.6 an installed AppImage is a
 folder (below); JetBrains Toolbox's card (eep 0.6) is again such a card
 file — per user, with a relative `out`.
 
-## The phone is a place in ewe Files (0.5.0-beta, released 2026-11-26)
+## The phone is a place in Files (0.5.0-beta, released 2026-11-26)
 
 Step A1 of [[RFC-012 — ewe Mobile, both halves]]; ewe-apps#9, `v0.5.0-beta`
 on the merge `c7aace4`.
@@ -300,7 +300,7 @@ card; the mount dropping while a pane is inside it.
 ## Applications is /Applications (0.6.0-beta, released 2026-11-30)
 
 ewe-apps#11 (`v0.6.0-beta` on the merge `1c4c138`), released after eep
-0.5.0-beta; `[ewe]` publish run 46425133417. ewe Files reads eep 0.5
+0.5.0-beta; `[ewe]` publish run 46425133417. Files reads eep 0.5
 ([[Apps Live in Applications — libraries do not]], decision 85).
 
 - **The place:** `$EEP_APPS_DIR`, else `/Applications` when it is a
@@ -348,7 +348,7 @@ will become .eep and i can use it as normal app".
   toast that stays longer. A closed password dialog says nothing.
 - Shot: `--shot=make-app`.
 
-## ewe Files on libewe (0.8.0-beta, released 2026-12-06)
+## Files on libewe (0.8.0-beta, released 2026-12-06)
 
 ewe-apps#13, tag `v0.8.0-beta`; decision 93
 ([[ewe Files Is a libewe App — drawn in software]]). Owner, 2026-12-05:
@@ -357,9 +357,9 @@ and reliability, design must keep as it is now". The map — crates, module
 map, the Message tree, "how to…", shots, the renderer, the parity verdicts
 and every measurement — is **`docs/FILES-LIBEWE.md`** in the repo.
 
-- **What it is:** ewe Files is a native Rust app on [[libewe]] (iced 0.14),
+- **What it is:** Files is a native Rust app on [[libewe]] (iced 0.14),
   `apps/files` (package and binary `ewe-files-app`); the Tauri page is gone.
-  ewe Player and ewe Viewer stay Tauri.
+  Player and Viewer stay Tauri.
 - **The crates:** `crates/files-core` = `ewe-files-core` (the old back end,
   Tauri-free, events through an `Emit` callback, a small tokio runtime for
   phones and D-Bus); `ewe-app-core` behind a default `tauri` feature, taken
@@ -405,7 +405,7 @@ and every measurement — is **`docs/FILES-LIBEWE.md`** in the repo.
   the grid came back before the tag (poppler-glib, written to the
   freedesktop cache, never holding the file open).
 
-## ewe Viewer and ewe Player on libewe (0.9.0-beta, released 2026-12-14)
+## Viewer and Player on libewe (0.9.0-beta, released 2026-12-14)
 
 ewe-apps#15 (merge `315fb07`, tag `v0.9.0-beta`, release run 49228322854; `[ewe]` publish
 49244378112). Decisions 101 ([[ewe Viewer Is a libewe App — poppler and Blitz]]) and 102
@@ -417,11 +417,11 @@ last commit with the Tauri apps: `tauri-final` (`7532976`).
 - **All three on libewe `6fbf2a1`** (main with #12 and #13): each app has one Wayland data
   device, so **drops from other apps work on Hyprland** (before, only in cage); a link dragged
   out of a browser plays.
-- **ewe Viewer:** PDFs through poppler-glib (`dlopen`), pages on workers, print = the PDF
+- **Viewer:** PDFs through poppler-glib (`dlopen`), pages on workers, print = the PDF
   through the print portal; EPUB/FB2, DOCX and Markdown through Blitz (`=0.3.0-beta.7`, one
   `ewe-html` engine that refuses the web); xlsx/xlsm through calamine; comics, pictures, text
   as before. First page of a 300-page PDF 248 vs 814 ms; PSS 36–70 vs 303–863 MB.
-- **ewe Player:** GStreamer `playbin3` → `waylandsink` on a sub-surface below a transparent
+- **Player:** GStreamer `playbin3` → `waylandsink` on a sub-surface below a transparent
   window (VA-API, no copy), libewe's controls and subtitles above it; gapless music; MPRIS
   `org.mpris.MediaPlayer2.ewe-player` again (WebKit's extra player is gone). 1080p60: 4.8–5.6 %
   of a core and 80 MB vs 20–22 % and 325 MB.
@@ -440,7 +440,7 @@ last commit with the Tauri apps: `tauri-final` (`7532976`).
   7zip` — no `webkit2gtk-4.1`, `gtk3`, Node or pnpm; makedepends `rust cargo git`. A 31 MB
   package. CI runs in an Arch container (fmt, clippy `-D warnings`, 574 tests, the token lint,
   the phones / FileManager1 / MPRIS tests on private buses).
-- **Flaky test:** ewe Files' `apps::tests::takes_archives_asks_eep_once_per_binary` writes a
+- **Flaky test:** Files' `apps::tests::takes_archives_asks_eep_once_per_binary` writes a
   fake `eep` script and runs it at once with a 2 s limit — under load it can fail. Rerun; it
   should be hardened.
 - **Open:** a Rust port of foliate's mobi.js (or the gap); pinch zoom (iced has no gestures);
@@ -456,7 +456,7 @@ last commit with the Tauri apps: `tauri-final` (`7532976`).
   PKGBUILD's own depends: `webkit2gtk-4.1 gtk3 gst-plugins-{base,good,bad,ugly}
   gst-libav gst-plugin-va ffmpegthumbnailer libarchive 7zip` (+ `yt-dlp
   libheif` in 0.2; + `gstreamer gst-plugins-base-libs glib2 wayland
-  libxkbcommon poppler-glib cairo` in 0.8, for ewe Files on libewe);
+  libxkbcommon poppler-glib cairo` in 0.8, for Files on libewe);
   optdepends `ewe`, `plocate`, `unar` (+ `mpv`, `kdeconnect`, `sshfs`). `pkgver` = tag without the dash
   (`v0.1.0-beta` → `0.1.0beta`), like the Tauri apps; `arch=(x86_64 aarch64)`.
 - **Defaults** (`packaging/ewe-setup` and phase 60, `_mime`): seeded only
@@ -469,19 +469,19 @@ last commit with the Tauri apps: `tauri-final` (`7532976`).
   `org.pwmt.zathura.desktop` or `mpv.desktop` is moved to the new app once;
   marker `~/.local/state/ewe/default-apps-0.44.done` (local, never synced),
   gated on `/usr/share/applications/ewe-files-app.desktop` being readable.
-  ewe Settings → Default apps gained the rows **Music player**, **Document
+  Settings → Default apps gained the rows **Music player**, **Document
   viewer** and **Archives** (0.24.0-beta — [[ewe-settings]]).
 - **The shell:** `hyprland.lua` `fileManager = "ewe-files-app"` (Super+E);
   the launcher's *Open with…* runs `ewe-files-app --open-with=<path>` and
   *Open containing folder* `ewe-files-app <dir>` / `--select=<path>`;
   `warmup.sh` warms the three binaries; `start-hyprland.sh` falls back to
-  `ewe-files-app.desktop`. Phase 90 checks `apps: ewe Files`, `apps: ewe
-  Player + ewe Viewer` and `codecs: FFmpeg in GStreamer (gst-libav)`
+  `ewe-files-app.desktop`. Phase 90 checks `apps: Files`, `apps:
+  Player + Viewer` and `codecs: FFmpeg in GStreamer (gst-libav)`
   (`gst-inspect-1.0 avdec_h264`).
-- **ewe Browser 0.8.4-beta:** *Play in ewe Player* runs `$EWE_PLAYER_BIN`
+- **ewe Browser 0.8.4-beta:** *Play in Player* runs `$EWE_PLAYER_BIN`
   (default `ewe-player`), falling back to `mpv --force-window=immediate`;
   the folder-default give-back names `ewe-files-app.desktop` ([[ewe-browser]]).
-- **D-Bus:** ewe Files owns `org.freedesktop.FileManager1` at
+- **D-Bus:** Files owns `org.freedesktop.FileManager1` at
   `/org/freedesktop/FileManager1` (zbus) — `ShowFolders`, `ShowItems`,
   `ShowItemProperties` each open a window with `--folders` / `--select` /
   `--properties`. The name is **simply not claimed while Nemo holds it**
@@ -512,7 +512,7 @@ AUR build ([[Komble]]). A machine that already has them keeps them.
 
 Since 0.9 the WebKit and Tauri ones below are history (the tag `tauri-final`) — kept for a
 Tauri app elsewhere; the libewe ones are in `docs/FILES-LIBEWE.md` ("Gotchas met …"),
-`docs/VIEWER-LIBEWE.md`, `docs/PLAYER-LIBEWE.md` and [[Troubleshooting Knowledge]] → "ewe Files
+`docs/VIEWER-LIBEWE.md`, `docs/PLAYER-LIBEWE.md` and [[Troubleshooting Knowledge]] → "Files
 on libewe" and "The libewe wave".
 
 - **WebKitGTK refuses a module worker from `tauri://`** ("Load failed"):

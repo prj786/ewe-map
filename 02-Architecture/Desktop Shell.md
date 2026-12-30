@@ -58,7 +58,7 @@ A fresh install has **no dock** until the user adds one.
   glyphs are pluggable (`bar-widget`, `bar-status`); the clipboard
   scissors, screenshot camera, phone and mail glyphs are plugins'.
 - **Quick settings** (the control centre; **no rail since 0.39**, the UI revamp —
-  [[UI Revamp — one product]]) — a header (you + today's date → ewe Sync;
+  [[UI Revamp — one product]]) — a header (you + today's date → Sync;
   Screenshot · Settings · Lock · Power), a grid of tiles with their icon circles
   (built-ins first, then plugins' `quick-tile`s; empty slots collapse), a **shortcut
   row** of small icon tiles (Calendar + every plugin `quick-page` whose own tile is

@@ -95,7 +95,7 @@ flowchart TB
 - **`addons-migrated`** is per machine — it must never move into `ewe.conf`
   ([[Add-ons — one-time migration for upgraders]]). The same goes for
   **`~/.local/state/ewe/default-apps-0.44.done`** (0.44): the marker of the
-  one-time move from Nemo/Engrampa/imv/Zathura/mpv defaults to ewe Files /
+  one-time move from Nemo/Engrampa/imv/Zathura/mpv defaults to Files /
   Viewer / Player in `~/.config/mimeapps.list` — local, never synced;
   delete it to re-run `_mime_take` ([[ewe's Own Apps — Files, Player, Viewer]]).
 - **`.dev-mock/`** folders in the Tauri repos hold mock data for frontend
@@ -134,7 +134,7 @@ flowchart TB
   newest first, ms, ≤ 200, atomic writes ≤ 1/s) is **read by the dock**
   since Dock 1.2.0 — a cross-repo contract: keep the path and the fields.
   The dock's "Clear" mark is `~/.local/state/ewe/dock-downloads.json`
-  (`{clearedAt: ms}`, local, never synced). **ewe Web** ([[ewe-web]],
+  (`{clearedAt: ms}`, local, never synced). **Web** ([[ewe-web]],
   0.1.0-beta) keeps its profile in `~/.config/mozilla/ewe-web/` (where it is on the
   owner's desktop, 2026-12-18 — there is no `~/.mozilla/ewe-web/` there, the
   path ewe's `CLAUDE.md` still names) and writes its
@@ -223,12 +223,12 @@ flowchart TB
 - [[Contracts and Public API]] · [[The One File]] · [[Account and Sync]] ·
   [[Plugin System]]
 
-## ewe Mobile and the phone (0.2, 2026-11-26)
+## Mobile and the phone (0.2, 2026-11-26)
 
 | Path | What |
 |---|---|
-| `$XDG_CACHE_HOME/ewe-mobile/<deviceId>/apps.json` + `icons/<package>.png` | the phone's apps (contract C2) — written by ewe Mobile and the ewe.phone bridge, read by the dock popup, the launcher entries and the Apps page; cache, atomic, an app that left the list loses its icon |
-| `~/.local/share/applications/ewe-mobile-app-<package>.desktop` · `ewe-mobile-screen.desktop` | the phone's apps as launcher entries (C4), `X-Eep-Skip=true`, `X-Ewe-Mobile-App=<deviceId>`; ewe Mobile deletes them when the app leaves the list or the phone is unpaired |
+| `$XDG_CACHE_HOME/ewe-mobile/<deviceId>/apps.json` + `icons/<package>.png` | the phone's apps (contract C2) — written by Mobile and the ewe.phone bridge, read by the dock popup, the launcher entries and the Apps page; cache, atomic, an app that left the list loses its icon |
+| `~/.local/share/applications/ewe-mobile-app-<package>.desktop` · `ewe-mobile-screen.desktop` | the phone's apps as launcher entries (C4), `X-Eep-Skip=true`, `X-Ewe-Mobile-App=<deviceId>`; Mobile deletes them when the app leaves the list or the phone is unpaired |
 | `~/.local/share/applications/` copies marked `X-Ewe-Phone-Hides=1`; `~/.local/state/ewe-phone/backup/` | KDE Connect's hidden launcher entries (`hide_kdeconnect`) and a user's own entry of the same name, kept byte for byte; `show` puts everything back |
 
 ## eep (0.1 → 0.6)
@@ -247,29 +247,29 @@ flowchart TB
 | `/var/cache/eep/local` (1777), `/var/tmp/eep/<uid>` (0700, 0.2) | the local binary cache for patched pieces; each user's private patch scratch space |
 | `/var/lib/eep/opengl-driver` → `/run/opengl-driver` | the Mesa driver farm for Nix apps (root's driver timer) |
 
-## libewe apps (libewe 0.1.0-alpha.1 — the first: ewe Files, ewe-apps 0.8.0-beta, 2026-12-06; all of RFC-014's apps since 2026-12-14)
+## libewe apps (libewe 0.1.0-alpha.1 — the first: Files, ewe-apps 0.8.0-beta, 2026-12-06; all of RFC-014's apps since 2026-12-14)
 
 | Path | What |
 |---|---|
 | `~/.config/quickshell/theme-tokens.json` | READ by every libewe app (crate `ewe-tokens`) and watched for live theme changes; written only by `ewe-theme` |
 | `~/.config/ewe/ewe.conf` | READ by `ewe-desktop::conf` by dotted key; every write goes through `ewe-conf set` (rule 1); a key or value naming a secret is refused before `ewe-conf` runs |
 | `$XDG_STATE_HOME/<app id>/` | the app's own state that must not sync (window size, last page) — JSON, atomic writes |
-| `$XDG_STATE_HOME/ewe-files-app/prefs.json` (ewe-apps 0.8) | ewe Files' view prefs — view, sort, hidden, zoom, per-folder views, places and preview shown; local, never synced. The Tauri 0.7 kept them in the web view's localStorage and they are not carried over |
-| `$XDG_STATE_HOME/ewe-mobile/device.json` · `screen.json` (ewe Mobile 0.3) | the phone in use and the Screen options; 0.2.x's (WebKit localStorage) are not carried over |
-| `$XDG_STATE_HOME/ewe-viewer/settings.json` (ewe-apps 0.9) | ewe Viewer's small settings (PDF sidebar, night mode, book theme …); 0.8.1's (WebKit localStorage) are not carried over. Reading places stay in `$XDG_DATA_HOME/ewe-viewer/positions.json` (the same file as 0.8.1) |
-| `$XDG_STATE_HOME/ewe-player/state.json` · `imported.json` (ewe-apps 0.9) | ewe Player's prefs and resume positions; 0.8.1's are imported once, read-only, from WebKit's localStorage (SQLite); `imported.json` says it was tried |
-| `$XDG_STATE_HOME/ewe-mail-app/drafts.json` (ewe Mail 0.2) | unsent drafts (0600, at most 20, never attachment tokens); 0.1.x's (WebKit localStorage) imported once |
+| `$XDG_STATE_HOME/ewe-files-app/prefs.json` (ewe-apps 0.8) | Files' view prefs — view, sort, hidden, zoom, per-folder views, places and preview shown; local, never synced. The Tauri 0.7 kept them in the web view's localStorage and they are not carried over |
+| `$XDG_STATE_HOME/ewe-mobile/device.json` · `screen.json` (Mobile 0.3) | the phone in use and the Screen options; 0.2.x's (WebKit localStorage) are not carried over |
+| `$XDG_STATE_HOME/ewe-viewer/settings.json` (ewe-apps 0.9) | Viewer's small settings (PDF sidebar, night mode, book theme …); 0.8.1's (WebKit localStorage) are not carried over. Reading places stay in `$XDG_DATA_HOME/ewe-viewer/positions.json` (the same file as 0.8.1) |
+| `$XDG_STATE_HOME/ewe-player/state.json` · `imported.json` (ewe-apps 0.9) | Player's prefs and resume positions; 0.8.1's are imported once, read-only, from WebKit's localStorage (SQLite); `imported.json` says it was tried |
+| `$XDG_STATE_HOME/ewe-mail-app/drafts.json` (Mail 0.2) | unsent drafts (0600, at most 20, never attachment tokens); 0.1.x's (WebKit localStorage) imported once |
 | journal, `SYSLOG_IDENTIFIER=<app id>` | a libewe app's panic (`journalctl -t <app id> -p crit`); Safe's window logs as `ewe-safe`, its prompts as `ewe-safe-unlock` |
 | embedded catalogues + `<XDG data dir>/ewe/i18n/<lang>/<domain>.ftl` | Fluent translations (`ewe::tr!`); the folder overrides or adds a language without a rebuild; libewe's own domain is `libewe` |
 | D-Bus `org.ewe.<app id, '-'→'_'>` | the single-instance name (see [[Contracts and Public API]]) |
 
-## ewe Mail (2026-11-27 — ewe Mail 0.1.0-beta, ewe 0.51.0-beta)
+## Mail (2026-11-27 — Mail 0.1.0-beta, ewe 0.51.0-beta)
 
 | Path | What |
 |---|---|
 | `$XDG_CACHE_HOME/ewe-mail/mail.sqlite` | the app's cache: conversation rows, the Gmail `historyId` / IMAP `UIDVALIDITY` + highest UID per folder, the last 500 opened messages (parsed), people seen, trusted senders. Deleting it loses only time; an account that left the list has its rows dropped at the next start |
 | `$XDG_CACHE_HOME/ewe-mail/open/<random>/` | an attachment opened with "Open" (mode 0600, cleaned name); never a runnable type |
-| `ewe.conf` `accounts.mail` · `[mail]` | the accounts (no password) and ewe Mail's three settings, through `ewe-conf` (store-only domains) |
+| `ewe.conf` `accounts.mail` · `[mail]` | the accounts (no password) and Mail's three settings, through `ewe-conf` (store-only domains) |
 | keyring `service ewe-mail host <host> user <user>` (SMTP: `host <smtp_host> user <smtp_user>`) | the mailbox passwords; read by the app with `secret-tool`, kept in Rust memory only |
 | the webview's localStorage (0.1.x) | unsent drafts (a per-viewer convenience, nothing else); since 0.2.0 `$XDG_STATE_HOME/ewe-mail-app/drafts.json` (above) |
 | `~/.config/quickshell/mail-state.json` · `google-mail.json` | still the **plugin's** (cursors, the notified set); the app does not read them |

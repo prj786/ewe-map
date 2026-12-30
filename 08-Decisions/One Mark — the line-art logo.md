@@ -8,6 +8,9 @@ up: "[[Decision Index]]"
 
 # One Mark — the line-art logo
 
+> **Replaced 2026-12-30 by decision 108** ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]): ewe has a new logo, and one drawing instead of two weights. The rule that there is
+> one mark everywhere stands.
+
 **Decided 2026-09-21.** The ringed line-art sheep (boot splash, greeter,
 Welcome) is the only brand mark. It replaced the cartoon sheep head
 (`sheep.svg`) in the dock, Quick settings, Settings and the side navigation of

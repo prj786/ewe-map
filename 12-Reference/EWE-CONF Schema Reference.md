@@ -172,7 +172,7 @@ sync-status             remote copy + this machine's sync record + `conflict` + 
   <key> <value>` (it also checks the plugin's schema). After #58, quoted parts
   keep their dots and a broken key is refused (`bad-key`).
 - **A game key is written alone** (0.57): one `ewe-conf set desktop.game.<key>` per
-  change. ewe Settings' prefs `absorb` leaves every `game*` key out — a snapshot read a
+  change. Settings' prefs `absorb` leaves every `game*` key out — a snapshot read a
   moment earlier (or the stale `"gameLevel": "ultra"` older versions wrote into every
   `user-theme.json`) would write the old value back.
 - Secrets never here — a feature needing one gets redesigned (rule 2,

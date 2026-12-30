@@ -1,60 +1,60 @@
 {
   "schema": 1,
   "project": "ewe",
-  "generated": "2026-12-28",
+  "generated": "2026-12-30",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.58.0-beta",
-    "ewe_os": "0.19.3-beta",
+    "ewe_de": "0.59.1-beta",
+    "ewe_os": "0.20.0-beta",
     "ewe_repo": "rolling-x86_64",
-    "komble": "0.29.4-beta",
-    "ewe_sync": "0.19.3-beta",
+    "komble": "0.30.0-beta",
+    "ewe_sync": "0.20.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.29.3-beta",
+    "ewe_settings": "0.30.0-beta",
     "ewe_browser": "0.9.0-beta (the last release; retired in ewe 0.57.1-beta, 2026-12-14 — decision 104)",
-    "ewe_web": "0.3.2-beta",
+    "ewe_web": "0.4.0-beta",
     "plugin_api": 3,
     "addons": {
       "ewe.clipboard": "1.3.0",
       "ewe.screenshot": "1.1.2",
-      "ewe.passwords": "1.3.1",
+      "ewe.passwords": "1.3.2",
       "ewe.insomnia": "1.0.3",
       "ewe.sysmon": "2.2.0",
-      "ewe.ssh": "1.1.0",
+      "ewe.ssh": "1.1.1",
       "ewe.vpn": "1.0.3",
       "ewe.media": "1.1.0",
       "ewe.places": "1.2.0",
-      "ewe.phone": "1.2.1",
-      "ewe.mail": "1.2.0",
-      "ewe.cast": "1.0.2",
-      "ewe.dock": "1.9.0",
-      "ewe.safe": "1.2.0",
-      "ewe.companion": "0.9.0",
+      "ewe.phone": "1.2.2",
+      "ewe.mail": "2.0.1",
+      "ewe.cast": "1.0.3",
+      "ewe.dock": "1.10.0",
+      "ewe.safe": "1.2.1",
+      "ewe.companion": "0.9.1",
       "ewe.slack": "0.4.0",
       "ewe.switcher": "1.0.1"
     },
-    "ewe_safe": "0.7.1-beta",
-    "ewe_companion": "0.5.0-beta",
-    "ewe_apps": "0.10.0-beta",
-    "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev: eeb1e7c in ewe-apps 0.10.0-beta, 2f9da52 in Safe 0.7.x, 57391a9 in Komble 0.29.3-beta and 0.29.4-beta, 6fbf2a1 in ewe-apps 0.9.x, ddb04cb in the others)",
+    "ewe_safe": "0.8.0-beta",
+    "ewe_companion": "0.5.1-beta",
+    "ewe_apps": "0.11.0-beta",
+    "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev: 1f68105 in every app since 2026-12-30)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
     "release_2026_11_20": "the 0.45 milestone wave: ewe 0.45.0-beta, ewe-settings 0.25.0-beta, ewe-apps 0.1.1-beta, komble 0.23.1-beta, ewe-sync 0.17.1-beta, ewe-safe 0.5.1-beta; plugins dock 1.5.0, clipboard 1.3.0, sysmon 2.1.0, media 1.1.0, places 1.2.0 (tags in the Version Ledger)",
     "release_2026_11_21": "the media + languages wave: ewe 0.46.0-beta, ewe-apps 0.2.0-beta, ewe-settings 0.26.0-beta, ewe-browser 0.9.0-beta, komble 0.24.0-beta; [ewe] publish run 44898072925; decisions 65-70 (tags in the Version Ledger)",
     "release_2026_11_21_shaun": "Shaun 0.3 + knowledge 2.0: ewe-companion 0.3.0-beta (ewe-companion#9), ewe.companion 0.7.0 (ewe-plugin-companion#7, d78fa46) vendored in ewe 0.47.0-beta (ewe#89); [ewe] publish run 44905371096; decisions 54 and 71 (tags in the Version Ledger)",
     "release_2026_11_21_iso": "the installer wave: komble 0.25.0-beta (komble-arch#23, install picks), ewe-os 0.17.0-beta (ewe-os#22, language first + apps for day one); the ISO carries ewe 0.47.0-beta",
     "release_2026_11_22": "one file picker (RFC-011): ewe 0.48.0-beta (ewe#91) + komble 0.25.1-beta (komble-arch#24), ewe-settings 0.26.1-beta (ewe-settings#29), ewe-sync 0.17.2-beta (ewe-sync#17), ewe-safe 0.5.2-beta (ewe-safe#25), ewe-apps 0.2.1-beta (ewe-apps#3); decision 73 (tags in the Version Ledger)",
-    "eep": "0.6.1-beta",
+    "eep": "0.7.0-beta",
     "release_2026_11_23_appimage": "AppImages are cards: eep 0.4.0-beta (eep#4, 1b8efa7) + ewe-apps 0.4.2-beta (ewe-apps#8, 0896c6c, the ready rule); [ewe] publish run 45230115798 (tags in the Version Ledger; recorded 2026-12-03, ewe-map#51 never merged)",
     "release_2026_11_23_apps": "faster to open, one Open with: ewe-apps 0.4.1-beta (ewe-apps#7, d8b0dc5) — the kit's OpenWith card, start-up 20-30 % shorter, the theme watcher loop, thirty small bugs; [ewe] publish run 45210346787 (tags in the Version Ledger)",
     "release_2026_11_23_install": "installing shows: eep 0.3.0-beta (eep#3, af9922c) + ewe-apps 0.4.0-beta (ewe-apps#6, 49d823f) + ewe 0.49.1-beta (ewe#94, 5bce624, the eep-install window rule); [ewe] publish run 45163595840 (tags in the Version Ledger)",
     "release_2026_11_23_cards": "every app is a card (decision 75): eep 0.2.0-beta (eep#2, b8e52a4) + ewe 0.49.0-beta (ewe#93, depends on eep) + ewe-apps 0.3.1-beta (ewe-apps#5); ewe-repo#8 (eep required); site prj786.github.io#18 (40 apps); [ewe] publish run 45065952675 (tags in the Version Ledger)",
     "release_2026_11_22_eep": "eep (RFC-010): eep 0.1.0-beta (prj786/eep v0.1.0-beta on d5c86ee, opt-in in [ewe] via ewe-repo#7) + ewe 0.48.1-beta (ewe#92, launcher skips hidden folders), komble 0.26.0-beta (komble-arch#25, eep source), ewe-apps 0.3.0-beta (ewe-apps#4, Applications + cards in ewe Files); [ewe] publish run 45031083917; site /apps/ prj786.github.io#17; decision 74 (tags in the Version Ledger)",
-    "ewe_mobile": "0.3.1-beta",
-    "ewe_mail": "0.3.1-beta",
+    "ewe_mobile": "0.4.0-beta",
+    "ewe_mail": "0.4.0-beta",
     "release_2026_11_26": "the Remote page works + the phone in ewe Files + RFC-012 accepted (decision 77): ewe Mobile 0.1.1-beta (ewe-mobile#2, c64a5b4; private, on its own release) + ewe-apps 0.5.0-beta (ewe-apps#9, c7aace4; [ewe] published, run 45773051880) + ewe#96 (docs/RFC-012-ewe-mobile-android.md, 75b8a7f, no ewe version). ewe-apps 0.4.2-beta (AppImage cards, 2026-11-23) is documented in ewe-map#51, open at the time",
     "release_2026_11_23_mobile": "ewe Mobile 0.1.0-beta (prj786/ewe-mobile, private; v0.1.0-beta on ca5f921) + ewe 0.49.2-beta (ewe#95: ewe.phone 1.1.0 from ewe-plugin-phone#1, sshfs in common.list); [ewe] published, run 45230302638",
-    "ewe_mobile_android": "debug builds only (ewe-connector-android#2 merged ce3f5be1; no release key yet)",
+    "ewe_mobile_android": "debug builds only (ewe-connector-android#3 merged ba769985, the new launcher icon; no release key yet)",
     "release_2026_11_26_ecosystem": "ewe Mobile, one ecosystem (decisions 78-81): ewe 0.50.0-beta (ewe#98, 816a0bc; [ewe] publish run 45850423061) + ewe.phone 1.2.0 (ewe-plugin-phone#2, 8533299) + ewe Mobile 0.2.0-beta (ewe-mobile#3, v0.2.0-beta on 8d52e99, release run 45850967672; private) + eep 0.4.1-beta (eep#5, 4d036e6) + ewe Mobile for Android's ewe face (ewe-connector-android#2, merged ce3f5be1; debug builds only) (tags in the Version Ledger)",
     "release_2026_11_27_phone_fixes": "the phone fixes: ewe 0.50.1-beta (ewe#99, dbc574b; [ewe] publish run 45946984114; ewe.dock 1.5.1 from ewe-plugin-dock#4 — plugin buttons on every display's dock) + ewe Mobile 0.2.1-beta (ewe-mobile#4, v0.2.1-beta on e657066, release run 45946252743 — an app window is no longer black while the phone sleeps)",
     "release_2026_11_27_wave": "the 0.50.2 wave: ewe 0.50.2-beta (ewe#100 + #101 via #102, fcd8bc3; [ewe] publish run 45982245581) + komble 0.26.1-beta (#26) + ewe-settings 0.26.2-beta (#30) + ewe-sync 0.17.3-beta (#18) + ewe-mobile 0.2.2-beta (#5 + #6) + ewe-safe 0.5.3-beta (#26) + ewe-apps 0.5.1-beta (#10) + ewe-os 0.18.0-beta (ewe-os#24, 286872b): Komble no longer vanishes, small tiles drawn true, hover ends on leave, panics in the journal, Files drops at scale 2, a new machine's restore, a wallpaper from the start, ewe's own login screen (tags in the Version Ledger)",
@@ -83,7 +83,8 @@
     "release_2026_12_29_scheme_icons": "icons in the scheme's colours (decision 107), released 2026-12-29 ([ewe] publish run 52556024534; no ISO): ewe 0.58.0-beta (ewe#124, merge 850016c) with ewe.dock 1.9.0 (ewe-plugin-dock#10, 7efe50d) + ewe-apps 0.10.0-beta (ewe-apps#18, e97a89b) on libewe eeb1e7c (libewe#16); new app icons only: komble 0.29.4-beta (#34), ewe-mail 0.3.1-beta (#4), ewe-mobile 0.3.1-beta (#8), ewe-safe 0.7.1-beta (#31), ewe-settings 0.29.3-beta (#38), ewe-sync 0.19.3-beta (#24), ewe-web 0.3.2-beta (#8); ewe-repo#14 (papirus-icon-theme off the gate's blacklist)",
     "release_2026_12_29_gecko_162": "ewe Web on Firefox 162.0.2, released 2026-12-29 ([ewe] publish run 52528414308; no ISO): ewe Web 0.3.1-beta (ewe-web#7, merge f8bbde3; 115 security fixes in Firefox 162 and 162.0.1; the one patch unchanged; sidebar rows open and close by their height; Firefox's newsletter card hidden in Settings; log in ewe-web/docs/UPSTREAM.md)",
     "release_2026_12_29_safe_web": "a new home page and Safe as ewe Web's account manager (decision 106), released 2026-12-29 ([ewe] publish run 52496086785; no ISO): libewe#15 (merge 2f9da52: a frame draws only what its clip sees, 97-119 -> 5.4-5.6 ms in Safe's list; the virtual list eases and glides); ewe-safe 0.7.0-beta (ewe-safe#29, merge 3ee1d91, release run 52486315539: sign_in_with); ewe Web 0.3.0-beta (ewe-web#6, merge f4808af: the home page, no dark dot on Ctrl T's icons, sign in with Google and nine others, passkeys, one-time codes, cards, addresses, the Safe panel on Ctrl Shift X; the engine of 0.2.1-beta, Gecko 161.0.1)",
-    "release_2026_12_28_slow_start": "a slow start and a first login leave nothing broken, released 2026-12-28 ([ewe] publish run 52290930377): ewe 0.57.5-beta (ewe#123, merge f9fba30, by release.sh --publish) — wallpaper.sh draws each display once awww query lists it, up to half a minute, tests/ewe-wallpaper-nest-test.sh; eep 0.6.1-beta (eep#11, merge 53d5fcb, release run 52290233998) — eep-refresh.service StartLimitIntervalSec=0 and a 2 s wait, test/refresh-path.sh in CI; ewe-os 0.19.3-beta (ewe-os#29, merge 1466034, ISO run 52309175873, 2641805312 bytes, sha256 1e2c4d0db7c2ffa02cb6c6b4e6f6375ffcdfca0b3b735b3826723ed3e8e8226d; test ISO run 52296872995); site #29"
+    "release_2026_12_28_slow_start": "a slow start and a first login leave nothing broken, released 2026-12-28 ([ewe] publish run 52290930377): ewe 0.57.5-beta (ewe#123, merge f9fba30, by release.sh --publish) — wallpaper.sh draws each display once awww query lists it, up to half a minute, tests/ewe-wallpaper-nest-test.sh; eep 0.6.1-beta (eep#11, merge 53d5fcb, release run 52290233998) — eep-refresh.service StartLimitIntervalSec=0 and a 2 s wait, test/refresh-path.sh in CI; ewe-os 0.19.3-beta (ewe-os#29, merge 1466034, ISO run 52309175873, 2641805312 bytes, sha256 1e2c4d0db7c2ffa02cb6c6b4e6f6375ffcdfca0b3b735b3826723ed3e8e8226d; test ISO run 52296872995); site #29",
+    "release_2026_12_30_logo": "a new logo, plain app names, original icons (decision 108), released 2026-12-30 ([ewe] publish runs 52792316503 and 52810278501; ISO run 52816663583): libewe#17 (1f68105); ewe 0.59.0-beta (ewe#125, merge 890afd3, by release.sh --publish) with ewe.dock 1.10.0 (ewe-plugin-dock#11) and seven plugin patch versions, then ewe 0.59.1-beta (ewe#126, merge ecb2124: the wallpapers, the boot loop for Plymouth's two seconds a round); komble 0.30.0-beta (#35), ewe-settings 0.30.0-beta (#39), ewe-sync 0.20.0-beta (#25), ewe-apps 0.11.0-beta (#19), ewe-mail 0.4.0-beta (#5), ewe-mobile 0.4.0-beta (#9), ewe-safe 0.8.0-beta (#32), ewe Web 0.4.0-beta (ewe-web#9), eep 0.7.0-beta (#12), ewe-companion 0.5.1-beta (#13), ewe-cast 0.13.1-beta (#7); ewe-os 0.20.0-beta (ewe-os#31, merge 54309dc); site prj786.github.io#32 (ad99c40) (tags in the Version Ledger)"
   },
   "repos": [
     {
@@ -137,8 +138,8 @@
     },
     {
       "name": "ewe-apps",
-      "role": "ewe Files (ewe-files-app), ewe Player (ewe-player), ewe Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86). 0.8.0-beta released 2026-12-06 (ewe-apps#13): ewe Files is a native app on libewe, drawn in software (tiny-skia), same binary, flags, FileManager1 and files on disk; Player and Viewer stayed Tauri (decision 93). 0.9.0-beta released 2026-12-14 (ewe-apps#15): ewe Viewer (poppler, Blitz, calamine) and ewe Player (GStreamer playbin3 -> waylandsink on a sub-surface) on libewe too (decisions 101, 102); Kindle books no longer open (a regression).",
-      "stack": "Rust on libewe (iced 0.14, tiny-skia) for all three since 0.9.0-beta (ewe Files since 0.8.0-beta): apps/files, apps/viewer-native, apps/player-native; crates core (ewe-app-core), files-core, viewer-core, player-core, poppler, html (Blitz =0.3.0-beta.7), book, office, look; GStreamer, poppler-glib, calamine, sqlite; Tauri 2 + Solid for Player and Viewer until 0.8.1-beta (tag tauri-final)",
+      "role": "Files (ewe-files-app), Player (ewe-player), Viewer (ewe-viewer): the desktop's file manager, media player and viewer; one package ewe-apps, a dependency of ewe since 0.44; replaced Nemo, Engrampa, imv, Zathura and mpv as defaults (decision 56; 0.1.0-beta released 2026-11-19) 0.2.0-beta released 2026-11-21 (ewe-apps#2): web page links through yt-dlp (ewe-player <url>), honest errors, track languages, text in any encoding, HEIC via heif-dec, dir=auto (decisions 68, 70). 0.6.0-beta released 2026-11-30 (ewe-apps#11): Applications is /Applications, an installed app is its root-owned folder (one tile), Delete = eep remove (decision 85). 0.7.0-beta released 2026-12-03 (ewe-apps#12): right-click an archive -> Make an app (eep add), only with eep >= 0.6.0 (decision 86). 0.8.0-beta released 2026-12-06 (ewe-apps#13): Files is a native app on libewe, drawn in software (tiny-skia), same binary, flags, FileManager1 and files on disk; Player and Viewer stayed Tauri (decision 93). 0.9.0-beta released 2026-12-14 (ewe-apps#15): Viewer (poppler, Blitz, calamine) and Player (GStreamer playbin3 -> waylandsink on a sub-surface) on libewe too (decisions 101, 102); Kindle books no longer open (a regression).",
+      "stack": "Rust on libewe (iced 0.14, tiny-skia) for all three since 0.9.0-beta (Files since 0.8.0-beta): apps/files, apps/viewer-native, apps/player-native; crates core (ewe-app-core), files-core, viewer-core, player-core, poppler, html (Blitz =0.3.0-beta.7), book, office, look; GStreamer, poppler-glib, calamine, sqlite; Tauri 2 + Solid for Player and Viewer until 0.8.1-beta (tag tauri-final)",
       "license": "GPL-3.0-only"
     },
     {
@@ -435,7 +436,7 @@
         "EWE_IME_NO_SCOPE=1",
         "EWE_IME_SELF=1 (ewe-conf skips its re-apply)"
       ],
-      "callers": "ewe Settings Keyboard and mouse -> Typing in other languages, ImeState.qml (bar), autostart.sh (apply --login when fcitx5 is installed), ewe-conf apply after desktop.ime / desktop.input"
+      "callers": "Settings Keyboard and mouse -> Typing in other languages, ImeState.qml (bar), autostart.sh (apply --login when fcitx5 is installed), ewe-conf apply after desktop.ime / desktop.input"
     },
     {
       "tool": "ewe-pass",
@@ -469,7 +470,7 @@
     },
     {
       "tool": "ewe-files-app | ewe-player | ewe-viewer",
-      "job": "ewe Files, ewe Player, ewe Viewer (package ewe-apps, not in ewe/bin; 0.1.0-beta, 2026-11-19)",
+      "job": "Files, Player, Viewer (package ewe-apps, not in ewe/bin; 0.1.0-beta, 2026-11-19)",
       "verbs": [
         "--version"
       ],
@@ -1539,7 +1540,7 @@
   },
   "default_apps": {
     "since": "ewe 0.44.0-beta / ewe-apps 0.1.0-beta (2026-11-19, decision 56)",
-    "writer": "the user (ewe Settings -> Default apps, xdg-mime); ewe-setup and phase 60 seed only where no working explicit choice exists (_mime)",
+    "writer": "the user (Settings -> Default apps, xdg-mime); ewe-setup and phase 60 seed only where no working explicit choice exists (_mime)",
     "seeds": {
       "ewe-files-app.desktop": "inode/directory + archives (zip, tar, gz, xz, bz2, 7z, rar, zstd, tar.gz/xz/zst)",
       "ewe-viewer.desktop": "application/pdf, epub, comicbook zip/rar, docx, xlsx, ods, csv, png, jpeg, gif, webp, bmp, tiff, avif, svg",
@@ -1872,7 +1873,7 @@
   "ewe_mail": {
     "status": "0.3.0-beta released 2026-12-28 (ewe-mail#3, c59e194, release run 52241788224; [ewe] publish run 52243597680: a click opens a mail; bold, italic, links, lists, quotes — marks beside plain text, multipart/alternative only when formatted); 0.2.0-beta released 2026-12-14 on libewe (decision 103; ewe-mail#2, 6eaaf88, release run 49242367520; [ewe] publish run 49244378112); 0.1.1-beta 2026-12-14 (ewe-mail#1, f7c8077: pictures only when allowed; a GitHub release only, never in [ewe] on its own); 0.1.0-beta released 2026-11-27 (public prj786/ewe-mail); preinstalled since ewe 0.51.0-beta ([ewe] publish run 45996222052, the owner's OK: 'we can publish email so i can install it')",
     "decision": 83,
-    "owner_picks": "any number of accounts; accounts added in ewe Sync (rule 6); plain-text compose first",
+    "owner_picks": "any number of accounts; accounts added in Sync (rule 6); plain-text compose first",
     "binary": "ewe-mail-app (the core's /usr/bin/ewe-mail is the CLI)",
     "cli": "--version | --status | --inbox [--limit N] (N 1-50, default 10): one JSON line, exit 0, no window; --inbox {ok, unread, accounts[{id,kind,email,name,state,message,can_send,unread,host?,user?}], google{client,signed_in,mail}, list[{account,folder,id,thread,from,subject,snippet,date,unread}], fetched_at} is the Mail plugin 2.0.0's one source (public API); --open <account> <folder> <id>; --compose [mailto:]",
     "preinstall": "ewe 0.51.0-beta: ewe PKGBUILD depends on ewe-mail, phase 20 installs it, ewe-setup + phase 60 seed it as the mailto: default only where no mail app was chosen (_mime io.github.prj786.ewe-mail.desktop x-scheme-handler/mailto); ewe-mail's PKGBUILD has ewe only as an OPTIONAL dependency (a cycle otherwise)",
@@ -1955,7 +1956,7 @@
     "stack": "native Rust on libewe (iced 0.14, tiny-skia), libewe pinned at 0fa4886 (0.28.0, 0.29.0) and ddb04cb (0.29.1, + [patch.crates-io] clipboard_wayland)",
     "conf_writes": "through the installed ewe-conf program (not libewe's in-process Writer::system)",
     "monitors_lua": "follows the shell's HyprMon.qml luaArgs (disabled = false, transform, mirror = \"\")",
-    "title": "ewe Settings (hyprland.lua floats it by title)",
+    "title": "Settings ('ewe Settings' until 2026-12-30; hyprland.lua floats it by title and takes both)",
     "measured": "first frame 132 vs 455 ms; PSS 23 vs 312 MB, 27 vs 347 MB after every page (release, headless, vs 0.27.1)",
     "hostname": "fixed in 0.29.0-beta (ewe-settings#34): stdout and the exit status of hostnamectl, then /etc/hostname; a refused hostnamectl's error is never the name"
   },
@@ -2069,14 +2070,14 @@
     "since": "ewe-os 0.19.0-beta (2026-12-14, ewe-os#25)",
     "apps": [
       "ewe Web",
-      "ewe Files",
-      "ewe Player",
-      "ewe Viewer",
-      "ewe Mail",
-      "ewe Safe",
-      "ewe Mobile",
-      "ewe Sync",
-      "ewe Settings",
+      "Files",
+      "Player",
+      "Viewer",
+      "Mail",
+      "Safe",
+      "Mobile",
+      "Sync",
+      "Settings",
       "Komble"
     ],
     "installer_base_set": "ewe-install EWE_PACKAGES=(ewe ewe-safe ewe-mobile), one pacman run in the target: pacman -Sy --noconfirm --needed <no-stall> pipewire-jack noto-fonts gnome-keyring fuse2 ewe ewe-safe ewe-mobile; the graphical installer's layer verb runs ewe-install --layer-only, so the list is shared",
@@ -2175,6 +2176,17 @@
     ],
     "measured_2026_12_18": "ewe 0.57.2-beta: lists merge as one value; a conflict is decided by the file's modified time; the shipped tool has no schema; a syntax error fails every verb; comments are lost on a write; schema is never read; a shell-started sync or restore skips the theme step (--no-hooks); restore takes the whole file"
   },
+  "logo": {
+    "decision": 108,
+    "status": "released 2026-12-30 (ewe 0.59.0-beta and 0.59.1-beta, ewe-os 0.20.0-beta)",
+    "meaning": "a ewe of tiled windows: five tiles = the desktop, the head = ewe itself and its apps (the accent colour), the earring = plugins and add-ons",
+    "files": "ewe/design/system/assets/Logos/ (ewe-mark.svg one ink; ewe-mark-accent-dark/-light.svg; ewe-logo-*.png); the shell draws dotfiles/quickshell/EweMark.qml, the dock's Apps button icons/apps/ewe.apps.svg",
+    "boot": "system/plymouth: loader.js (one square splits into the logo, in a loop) -> render.py -> ewe/throbber-*.png (60 frames; Plymouth's two-step plays any number of them in two seconds a round); refresh.sh + the pacman hook 91-ewe-splash bring it to machines that have ewe already",
+    "app_names": "one plain word: Settings, Sync, Files, Player, Viewer, Web, Safe, Mail, Mobile, Cast, Komble, Shaun; ids keep ewe- (rule 4); the phone's app stays 'ewe Mobile'",
+    "app_icons": "no drawings of ewe's own: bin/ewe-icons APPS maps each Icon= value to a Papirus icon; packages ship the same ones unpainted (GPL-3.0)",
+    "card_names": "eep renames the cards of ewe's packages on machines that have them (ewe Files.eep -> Files.eep), never one the user named",
+    "wallpapers": "system/branding/wallpapers (and design/system/assets/Wallpapers): six grounds with the logo in the lower-right corner, white at 2 % (windows) and 3.6 % (head, earring)"
+  },
   "scheme_icons": {
     "decision": 107,
     "status": "released 2026-12-29 in ewe 0.58.0-beta + ewe-apps 0.10.0-beta",
@@ -2182,7 +2194,7 @@
     "base": "papirus-icon-theme (replaces reversal-icon-theme as a dependency of ewe)",
     "input": "~/.config/quickshell/theme-tokens.json: scheme palette, variant, accent",
     "output": "~/.local/share/icons/Ewe-<hash>/ + ~/.config/quickshell/icon-theme.json {theme, dir, apps: Icon= value -> file, places, mimetypes, devices, status}",
-    "own_drawings": "ewe/icons/apps/<Icon name or plugin id>.svg; #5294e2 #4877b1 #1d344f become the accent, its shade and its ink",
+    "own_drawings": "since decision 108 only ewe/icons/apps/ewe.apps.svg (the logo, the dock's Apps button): the accent, its shade and its ink stand in for #5294e2 #4877b1 #1d344f; until then ewe's own apps too",
     "qml": "Globals.appIconPath / iconPath / themedIcon (Shell.* for plugins); the top bar stays Lucide",
     "libewe": "App::icons_changed / Shell::icons_changed; ewe_desktop::icon::watch",
     "ewe_shell": "not followed yet: its next libewe rev (eeb1e7c or newer) brings icons_changed"

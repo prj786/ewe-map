@@ -15,7 +15,7 @@ native on [[libewe]] since **0.19.0-beta** (a Tauri v2 + Svelte 5 app until 0.18
 switch, `Need::Browser` and its alert, `browser_status`, the Welcome back look at `ewe/browser/`
 and "browser" in the Account pane's words are gone; `sync.browser` is no longer a key the window
 may set; `folder_open` always uses `xdg-open`. Nothing of the person's is touched: `ewe/browser/`
-on the server, `~/.config/ewe-browser/` and a `sync.browser` value stay. ewe Web has no account
+on the server, `~/.config/ewe-browser/` and a `sync.browser` value stay. Web has no account
 sync yet; *Sync now* still writes `~/.local/state/ewe/sync-now` —
 [[Every New Install Has ewe's Apps — ewe Browser retired]]) · **0.19.1-beta released 2026-12-14**
 (ewe-sync#22, merge `75b50f2`, release run 49223405653: libewe `ddb04cb` + the
@@ -58,7 +58,7 @@ otherwise cache the page-less process for 30 min), and the process stays
 (`RunEvent::ExitRequested` → `prevent_exit`). Hidden it costs ~20 MB. A
 deep link (`--pane`, `--add-folder`, the conflict notification) is stored
 first and the page told to take it, so a window built for it opens on the
-right pane (decision: [[Apps Are Not Resident]], ewe Sync 0.17.0-beta). No
+right pane (decision: [[Apps Are Not Resident]], Sync 0.17.0-beta). No
 tray icon since 0.13. **Since 0.19 (libewe)**: one cargo workspace —
 `crates/sync-core` (the back end, no UI toolkit: the account, the one file,
 the folder runner, the bar's state machine, `Service`) and `app/` (the

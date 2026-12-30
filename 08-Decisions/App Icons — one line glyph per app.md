@@ -8,6 +8,9 @@ up: "[[Decision Index]]"
 
 # App Icons — one line glyph per app
 
+> **Replaced 2026-12-30 by decision 108** ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]): default apps wear Papirus icons (107 had already
+> taken the line glyphs out of the dock and the launcher).
+
 **Decided 2026-09-21.** Each first-party app's launcher icon is one Lucide
 line glyph on a dark tile, drawn from a single committed SVG per app.
 

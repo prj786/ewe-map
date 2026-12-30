@@ -48,15 +48,15 @@ flowchart TB
 | **`ewe-globalshortcuts`** | portal global shortcuts (1Password Quick Access…) | — |
 | **`ewe-remote`** | [[RFC-009 — ewe Remote]] — share this computer (a per-user sshd), pair by code, reach your others | `status [--refresh\|--offline]` · `share on\|off` · `code [--new]` · `pair <id\|name\|user@host[:port]> <code>` · `forget` · `revoke` · `disconnect` · `terminal` · `tunnel <id> [--port N]` · `untunnel` · `tunnels` · `publish` · `prepare` (unit ExecStartPre) · `pair-serve` (sshd forced command) |
 | **`ewe-tailscale`** | Tailscale for ewe: status + health, one-prompt setup (enable tailscaled, operator = you), sign-in, exit node off | `status` · `setup` · `up [--login-server URL]` · `down` · `logout` · `reconnect` · `exit-node off` |
-| **`ewe-game`** | [[Game Mode — one, owned by the desktop]] — game mode, Balanced or Ultra; the tile, ewe Settings, Shaun and GameMode's hooks all use it (0.42). Since 0.57 also [[Games Behave Like Games]]: a game opens on the game display, fullscreen, once; the frame cap | `status` · `on [--level auto\|balanced\|ultra] [--by manual\|window\|gamemode]` · `off [--by …]` · `toggle` · `scan` (the shell, on a window opening, closing or going fullscreen: places a new game) · `setup [--force]` (`~/.config/gamemode.ini`, the frame cap's files) · `trace [--seconds N] [--out FILE]` (0.57: one JSON line a second + a summary, read-only) |
-| **`ewe-power`** | [[Quiet Laptop Power — the sustained limit follows the profile]] — an Intel laptop's sustained power limit follows the power profile; the root half is `ewe-power.service` (`/usr/lib/ewe/ewe-power-helper`); ewe Settings → Power and Shaun's setup idea use it (0.57) | `status` (`{ok, supported, reason, on, mode, mechanism, profile, base_w, pl1_w, pl2_w, firmware_pl1_w, firmware_pl2_w, laptop, zones, errors}`) · `set auto\|off` (saves through ewe-conf, then starts `ewe-power-set@<mode>.service`, polkit-allowed) · `sync` (ewe-conf runs it after a `system.power` write) |
-| **`ewe-ime`** | [[Typing in Other Languages — fcitx5 on demand]] — fcitx5 on demand; ewe Settings, the bar's layout module and (later) Shaun use it (0.46, built) | `status` · `catalog` · `sizes` · `current` · `add <id>` · `remove <id>` · `enable` · `disable` · `apply [--login]` · `toggle` · `configure` |
+| **`ewe-game`** | [[Game Mode — one, owned by the desktop]] — game mode, Balanced or Ultra; the tile, Settings, Shaun and GameMode's hooks all use it (0.42). Since 0.57 also [[Games Behave Like Games]]: a game opens on the game display, fullscreen, once; the frame cap | `status` · `on [--level auto\|balanced\|ultra] [--by manual\|window\|gamemode]` · `off [--by …]` · `toggle` · `scan` (the shell, on a window opening, closing or going fullscreen: places a new game) · `setup [--force]` (`~/.config/gamemode.ini`, the frame cap's files) · `trace [--seconds N] [--out FILE]` (0.57: one JSON line a second + a summary, read-only) |
+| **`ewe-power`** | [[Quiet Laptop Power — the sustained limit follows the profile]] — an Intel laptop's sustained power limit follows the power profile; the root half is `ewe-power.service` (`/usr/lib/ewe/ewe-power-helper`); Settings → Power and Shaun's setup idea use it (0.57) | `status` (`{ok, supported, reason, on, mode, mechanism, profile, base_w, pl1_w, pl2_w, firmware_pl1_w, firmware_pl2_w, laptop, zones, errors}`) · `set auto\|off` (saves through ewe-conf, then starts `ewe-power-set@<mode>.service`, polkit-allowed) · `sync` (ewe-conf runs it after a `system.power` write) |
+| **`ewe-ime`** | [[Typing in Other Languages — fcitx5 on demand]] — fcitx5 on demand; Settings, the bar's layout module and (later) Shaun use it (0.46, built) | `status` · `catalog` · `sizes` · `current` · `add <id>` · `remove <id>` · `enable` · `disable` · `apply [--login]` · `toggle` · `configure` |
 | **`ewe-pass`** | the tool behind the [[Passwords Plugin]] picker | `status` (says what it will do and why not) · `unlock` · `lock` (provider `ewe`) · `use-safe` (1.3.0, in ewe 0.28.0-beta: sets `provider = ewe` through `ewe-plugin set`; always exits 0) |
 | **`ewe-safe`** | [[ewe-safe]] — Safe, the password manager (its own repo; `docs/PROTOCOL.md` v1) | `status` · `summary` · `init` · `open` · `unlock [--ask]` · `lock` · `list` · `search` · `match` · `show` · `reveal [--json]` · `copy` · `add` · `edit` · `rm` · `restore` · `generate` · `sync` · `place` · `passwd` · `ping` · `version`. **Since 0.2.0-beta:** `read` · `run` · `inject` · `git-credential` (#10; rule-5 exceptions, they copy `op` and git) · `passkey list` (#11) · `ssh list\|add\|new\|adopt\|enable\|disable\|status` (#13) |
 | **`ewe-setup`** | per-user deployment of the installed payload | — |
 | **`ewe-share-picker`** | the portal's screen-share picker, backed by the shell | — |
 
-**`ewe-mail-app`** (ewe Mail's window; `github.com/prj786/ewe-mail`, public,
+**`ewe-mail-app`** (Mail's window; `github.com/prj786/ewe-mail`, public,
 released 2026-11-27, preinstalled since ewe 0.51.0-beta; a binary of its own package, not in
 `ewe/bin`) — `--version`, `--status` and `--inbox [--limit N]` print one JSON
 line and exit 0 and never open a window (`--status` = `{ok,
@@ -78,9 +78,9 @@ in `ewe/bin` either: one JSON object, exit 0, 43 tools since 0.4.0-beta
 `download open|show`, `open --workspace`), replies with outside text marked
 `untrusted`. 0.1.0-beta has none — a verb opens as a page. **Retired with
 ewe Browser in ewe 0.57.1** (decision 104): ewe's 4-finger swipe ran
-`workspace next|prev` until 0.54; Shaun and ewe Mobile's *Watch on phone*
+`workspace next|prev` until 0.54; Shaun and Mobile's *Watch on phone*
 (`ewe-browser tabs`) still call it and are broken (open)
-([[Contracts and Public API]]). ewe Web has no verb CLI ([[ewe-web]]).
+([[Contracts and Public API]]). Web has no verb CLI ([[ewe-web]]).
 
 Not in `ewe/bin` but equally a contract: **`komble --updates | --settings |
 --search[=q] | --addons | --plugins`** (the shell's `Shell.openStore(page)`
@@ -96,7 +96,7 @@ flags are `--key=value` only. ewe's launcher runs `ewe-files-app
 `$EWE_PLAYER_BIN` (default `ewe-player`). Files owns D-Bus
 `org.freedesktop.FileManager1`.
 Since ewe-apps 0.2 (released 2026-11-21) **`ewe-player <http(s)-url>`** plays
-the video on a web page through yt-dlp — ewe Browser's *Play in ewe Player*
+the video on a web page through yt-dlp — ewe Browser's *Play in Player*
 and Shaun call exactly that ([[ewe Player Plays Links — yt-dlp]]).
 
 Plugins carry their own small tools: `cast-check.sh` / `cast-audio.sh`

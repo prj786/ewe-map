@@ -65,10 +65,10 @@ flowchart TB
 **03 — Components** (one note per repo)
 - [[ewe Desktop]] · [[ewe-os ISO]] · [[ewe-repo]] · [[Komble]] ·
   [[ewe-settings]] · [[ewe-sync]] · [[ewe-cast]] · [[ewe-safe]] ·
-  [[ewe-browser]] (retired in 0.57.1) · [[ewe-web]] (ewe Web, the browser) · [[ewe-apps]] (ewe Files · ewe Player · ewe Viewer, 0.44; ewe Files on libewe since 0.8) · [[libewe]] (ewe's toolkit on iced) · [[Website]]
+  [[ewe-browser]] (retired in 0.57.1) · [[ewe-web]] (Web, the browser) · [[ewe-apps]] (Files · Player · Viewer, 0.44; Files on libewe since 0.8) · [[libewe]] (ewe's toolkit on iced) · [[Website]]
 - [[Google Extras]] · [[Phone and VPN]] — the optional integrations
 - [[ewe Mobile]] — your phone in one window, over KDE Connect's daemon (0.2.1-beta, 2026-11-27; public, opt-in in `[ewe]`) — the phone's screen and apps as windows, its notifications as ewe cards, an Android app with ewe's face: [[ewe Mobile — one ecosystem]], [[RFC-012 — ewe Mobile, both halves]]
-- [[ewe Mail]] — Gmail and any other account in one inbox, one window (`ewe-mail-app`; 0.1.0-beta, 2026-11-27; preinstalled since ewe 0.51.0-beta) — accounts stay in ewe Sync, notifications stay the plugin's, [[ewe Mail — a window over your mail]]
+- [[ewe Mail]] — Gmail and any other account in one inbox, one window (`ewe-mail-app`; 0.1.0-beta, 2026-11-27; preinstalled since ewe 0.51.0-beta) — accounts stay in Sync, notifications stay the plugin's, [[ewe Mail — a window over your mail]]
 
 **04 — Plugins** (API 3; first-party ones not pre-installed since 0.25)
 - [[Plugin System]] · [[Example Plugin]]
@@ -94,7 +94,7 @@ flowchart TB
   [[RFC-004 — ewe-castd, Python not Rust]] ·
   [[Process Split — Shell vs Apps]] · [[Plugins Unsandboxed]] ·
   [[Komble — Arch Forced Decisions]] · [[Unsigned Repo — for now]] ·
-  [[Terminal Shell — zsh in kitty, bash at login]] · [[One Mark — the line-art logo]] ·
+  [[Terminal Shell — zsh in kitty, bash at login]] · [[One Mark — the line-art logo]] · [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]] ·
   [[Overview Takes the Screen]] · [[App Icons — one line glyph per app]] ·
   [[Parked and Rejected Ideas]]
 - 0.25 (2026-10-04): [[Add-ons — opt-in, not preinstalled]] ·

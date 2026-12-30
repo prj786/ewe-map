@@ -32,8 +32,9 @@ new app icons in ewe's other apps ([[Version Ledger]]).
    run; files changed under an old name they do not. The last theme is kept, older ones go.
    About 0.4 s for a new scheme, 0.1 s for one that is there; 6 MB on btrfs, about 30 MB where
    every small file takes a whole block.
-5. **ewe's own apps and the dock's buttons are drawn in the same style** (`ewe/icons/apps/`), and
-   win over Papirus. An app Papirus does not know keeps its own icon, unpainted.
+5. *(Replaced 2026-12-30 by [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]], 108: default apps wear Papirus's own
+   icons; only the dock's Apps button, the logo, is ewe's.)* **ewe's own apps and the dock's buttons
+   are drawn in the same style** (`ewe/icons/apps/`), and win over Papirus. An app Papirus does not know keeps its own icon, unpainted.
 6. **One answer for the shell**: `Globals.appIconPath` (apps), `Globals.iconPath` (the rest),
    `Globals.themedIcon` (only a painted one); plugins have the same on `Shell`. They read
    `~/.config/quickshell/icon-theme.json`, which ewe Files reads for app cards too.

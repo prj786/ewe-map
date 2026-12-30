@@ -106,7 +106,7 @@ links and the sitemap all read `src/lib/docs/nav.js`; the plugin list
 release (`npm run apps`); the ISO version and download links are
 `src/lib/release.js` (`VERSION`, the rounded `ISO_SIZE`, `WHOLE_ISO_LIVE`
 — still false: the Internet Archive upload has never run, so the button
-leads to the GitHub release's parts). ewe Mobile has a docs page,
+leads to the GitHub release's parts). Mobile has a docs page,
 `/docs/apps/mobile/` ([[ewe Mobile]], decision 82).
 
 **The map** (prj786.github.io#26, deployed 2026-12-28): `/map/` draws this vault — every md file a
@@ -116,15 +116,21 @@ middle with the seven notes it names. It is hidden, not secret: not in the menu,
 vault's own `/ewe-map/static/contentIndex.json` (same origin), so publishing the vault updates it.
 When `AGENTS.md` names other notes, change `READS` in `src/lib/map/graph.js`.
 
+**The new logo** (prj786.github.io#32, deployed 2026-12-30, decision 108): the front page opens with
+the logo's own animation instead of the desktop's screenshot (an empty desktop, Super+Enter, the
+windows tile, the head, the earring; reduced motion shows the finished logo), and a section says
+what the parts stand for. The docs use the plain app names; `release.js` at 0.20.0-beta. The app
+screenshots still show the old names and icons.
+
 **ISO 0.19.3** (prj786.github.io#29, deployed 2026-12-28): `release.js` at 0.19.3-beta, nothing else.
 
-**ISO 0.19.2 and ewe Mail 0.3** (prj786.github.io#27 and #28, deployed 2026-12-28): `release.js` at
+**ISO 0.19.2 and Mail 0.3** (prj786.github.io#27 and #28, deployed 2026-12-28): `release.js` at
 0.19.2-beta (it never moved to 0.19.1), the Mail page's formatting and keys with four new pictures
 from the libewe app, eep's line on the repositories page (`/Applications`).
 
 **ISO 0.19 / ewe 0.57.1** (prj786.github.io#24, merge `9fb2f51`, deployed 2026-12-14; `ISO_SIZE` '2.7 GB', `WHOLE_ISO_LIVE` still false — the button opens the release's two parts): `/docs/apps/browser/`
-keeps its URL and is ewe Web's page (a box says ewe Browser is gone and its
-data stays; the old `ewe-browser` command section went — ewe Web has none);
+keeps its URL and is Web's page (a box says ewe Browser is gone and its
+data stays; the old `ewe-browser` command section went — Web has none);
 nothing presents ewe Browser as the browser any more; the install docs,
 download page and `ewe-install` page describe the 0.19 installer (ten apps,
 nothing to tick, the password twice, Quit, the progress bar, the footer's
