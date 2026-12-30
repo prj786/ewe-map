@@ -2644,6 +2644,24 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
 - **Fix.** A quad is cut to what the clip can see (libewe#15). An app that still lags is on an older
   rev: compare its pin with the table in [[libewe]]. Measure with Safe's `window/tests/scroll.rs`.
 
+## The new logo: a boot screen too fast, a wallpaper with the old sheep, a name that would not change (2026-12-30, ewe 0.59)
+
+- **The boot loop ran 2.3 times too fast.** Plymouth's `two-step` module plays `throbber-*.png` in two
+  seconds a round whatever their number (`THROBBER_DURATION`, `ply-throbber.c`), and shows 30 of them
+  a second. Compose the loop for two seconds: 60 frames. The `script` module has no such limit, but
+  its password box cannot show the keyboard layout.
+- **The wallpapers kept the old logo.** Nobody had listed them: they are named after their colours.
+  List every image (`git ls-files`), make a contact sheet, look.
+- **Web still called itself "ewe Web" after the build.** `ewe/branding` is read at configure time:
+  `tools/build.sh dev configure`, then build.
+- **Watching a boot:** `scripts/vm.sh up <iso>` and a QMP `screendump` four times a second from
+  power-on. To replay the splash without a restart: stop greetd, `plymouthd --mode=boot
+  --tty=/dev/tty1`, `plymouth show-splash`, `plymouth ask-for-password`, `plymouth quit`.
+- **A publish that says success while `ewe.db` has the old version** is GitHub's cache, up to an hour.
+  Wait for it before the ISO ([[Release Checklist]]).
+- **The Android repo's CI is red though its code passed:** the artifact storage of private repos is
+  full; only the two upload steps fail.
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

@@ -51,7 +51,7 @@ there). **Through 1.x** two sources, one inbox — IMAP won when both were set u
   nothing. "Reconnect Google" → ewe-sync.
 - Requires `python` / `python3`, `notify-send`, `xdg-open`.
 
-## 2.0.0 — ewe Mail is the one source (ewe 0.51.0-beta, 2026-11-27)
+## 2.0.0 — Mail is the one source (ewe 0.51.0-beta, 2026-11-27)
 
 ewe-plugin-mail#3 (abcbb6d), vendored into ewe's `plugins/ewe.mail` with
 bundle.json 2.0.0 (ewe 0.51.0-beta).
@@ -73,7 +73,7 @@ flowchart LR
 - Rows and notifications open `ewe-mail-app --open <account> <folder> <id>`;
   the head button is "Open ewe Mail"; **"Reconnect Google"** opens `ewe-sync
   --pane google` while a Gmail account is in the `scope` state.
-- **`mail status` keeps its field set and order**; values come from ewe Mail's
+- **`mail status` keeps its field set and order**; values come from Mail's
   accounts. Notifications once per `account/id`; the first look marks what is
   there as seen (no storm on upgrade).
 - It **requires the `ewe-mail` package**; without it the page says so and
@@ -81,7 +81,7 @@ flowchart LR
   unchanged). The core `ewe-mail` CLI keeps `status` and `unseen`, but the
   plugin no longer calls them. Checked in the nested shell with a stand-in
   ewe-mail-app.
-- ewe Mail itself never notifies, so nothing is told twice.
+- Mail itself never notifies, so nothing is told twice.
 
 > **Build guard:** the plugin never touches OAuth, Calendar, Drive or sync
 > verbs (from 2.0.0 not even the broker's token); a missing `mail` target is **not an error** for ewe-settings

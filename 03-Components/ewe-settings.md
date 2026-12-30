@@ -12,10 +12,10 @@ up: "[[Home]]"
 a native Rust app on [[libewe]] since **0.28.0-beta** (2026-12-13; before that Tauri v2 + Svelte 5 — the tag `tauri-final`;
 [[ewe Settings Is a libewe App — one writer, the shell's display file]], decision 95) · **0.29.2-beta released 2026-12-14**
 (ewe-settings#37, release run 49296753261: Language → Spell checking no longer says "Not in
-ewe Browser yet" — ewe Web checks with `/usr/share/hunspell`, the `BROWSER` list and `in_browser()`
-are gone; Power → Gaming's Ultra text names only ewe Sync; [[Every New Install Has ewe's Apps — ewe Browser retired]].
+ewe Browser yet" — Web checks with `/usr/share/hunspell`, the `BROWSER` list and `in_browser()`
+are gone; Power → Gaming's Ultra text names only Sync; [[Every New Install Has ewe's Apps — ewe Browser retired]].
 **Open, the owner's call:** *Check spelling as you type* and its language list are read by nothing
-since ewe Browser left — ewe Web follows the keys, or the switch goes) · **0.29.1-beta released 2026-12-14**
+since ewe Browser left — Web follows the keys, or the switch goes) · **0.29.1-beta released 2026-12-14**
 (ewe-settings#36, merge `3252774`, release run 49222070866: libewe `ddb04cb` — drops and the
 clipboard on Hyprland, [[libewe]]) · 0.29.0-beta 2026-12-13 (the Gaming rows, quiet power limits,
 the hostname fix) · formerly `hypr-shell-settings` (the package
@@ -23,7 +23,7 @@ the hostname fix) · formerly `hypr-shell-settings` (the package
 
 ## On libewe (0.28.0-beta, 2026-12-13)
 
-The fourth libewe app (after ewe Files, ewe Sync, Komble). One cargo workspace:
+The fourth libewe app (after Files, Sync, Komble). One cargo workspace:
 `crates/settings-core` (the back end, moved unchanged from `src-tauri`, and the old page's
 logic in Rust — `hypr`, `overrides`, `animations`, `search`, `net`, `js` for JavaScript's number
 and string semantics) and `app/` (the binary `ewe-settings`: a module per page in

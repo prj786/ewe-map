@@ -15,7 +15,10 @@ into `attachments/`. The HTML mockups live in `~/Projects/ewe/design-mockups/`
 
 ## Branding
 
-![logo comparison](<../attachments/branding-logo.png>)
+![the logo on dark and light, and one round of the boot screen](<../attachments/branding-logo.png>)
+
+The logo since 2026-12-30 ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]); its mockups are
+in `design-mockups/logo-7/`. Screenshots below may still show the older one.
 
 ## The desktop
 

@@ -14,7 +14,8 @@ A compact app store for **Arch Linux** — your repositories, the **AUR**, and
 **AppImages**, in one window. Native Rust on [[libewe]] since 0.29.0-beta
 (`crates/komble-core` the back end, `app/` the window); a Tauri v2 + Svelte 5
 app until 0.28.0-beta (the tag `tauri-final`). The ewe desktop's app store,
-served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.29.3-beta released 2026-12-18**
+served from `[ewe]` as `komble-arch`; `ewe` depends on it. **0.30.0-beta released 2026-12-30**
+(a Papirus icon and the apps' plain names, decision 108). **0.29.3-beta released 2026-12-18**
 (komble-arch#33, release run 50261210892, libewe `57391a9`): opened again while its window was
 closed mid-install, Komble made two windows — the runtime's and `ops::reopen`'s own
 `WindowSpec::new(MAIN)` — every dialog in both; `reopen` now asks `core.open_main_window()`.
@@ -22,7 +23,7 @@ closed mid-install, Komble made two windows — the runtime's and `ops::reopen`'
 (komble-arch#32, release run 49296741029): the retired Electron `ewe-browser` leaves
 `first_party::DISCOVER` (search, the Installed page's first-party rows and Updates never offer
 it; test `the_retired_electron_browser_is_never_offered`), and `ewe-web` displays as "ewe Web"
-— ewe Web is not added to that list: it is an `ewe` dependency served by `[ewe]`, like
+— Web is not added to that list: it is an `ewe` dependency served by `[ewe]`, like
 ewe-apps ([[Every New Install Has ewe's Apps — ewe Browser retired]]). **0.29.1-beta released 2026-12-14**
 (komble-arch#31, merge `68dfdd2`, release run 49223974386): libewe `ddb04cb` + the
 `clipboard_wayland` patch — one Wayland data device, so drops and the clipboard work on Hyprland

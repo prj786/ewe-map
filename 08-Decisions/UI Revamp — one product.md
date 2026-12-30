@@ -20,7 +20,7 @@ then one release wave.
 
 | question | owner's pick |
 |---|---|
-| names | **"ewe + Word"** — ewe Settings, ewe Sync, ewe Browser, ewe Safe, ewe Cast; Komble and Shaun keep their own names |
+| names | (**108 replaced this 2026-12-30: plain words, Settings, Sync, Safe …**) **"ewe + Word"** — ewe Settings, ewe Sync, ewe Browser, ewe Safe, ewe Cast; Komble and Shaun keep their own names |
 | System monitor | **bar readout + click card + the same card as a desktop widget**; no Quick settings tile |
 | depth | **polish within design system v3** — ewellow, Geist, tokens, Glass stay; layout, hierarchy, spacing, empty states, wording, interactions change |
 | process | **mockups first**, then build |
@@ -77,8 +77,8 @@ rule), and the System monitor readout is **in the bar by default** once installe
   pokes sync only for verbs that write.
 - **ewe Sync, ewe Safe, ewe Browser** — see their component notes (this release).
 
-> **Build guard:** a new app or a renamed surface takes an "ewe + Word" display name
-> and keeps a dashed id. Never rename an id to match a display name. Never put the
+> **Build guard:** a new app or a renamed surface takes one plain word as its display
+> name (decision 108) and keeps a dashed id. Never rename an id to match a display name. Never put the
 > System monitor back into Quick settings.
 
 ## Related

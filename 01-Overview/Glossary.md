@@ -21,9 +21,9 @@ Terms as the project itself uses them.
 | **ewe-auth** | the auth broker: owns the refresh token in the keyring, hands out access tokens. See [[Auth Broker]]. |
 | **keyring** | gnome-keyring via `secret-tool` — where secrets (tokens, app passwords) live. Never in `ewe.conf`. |
 | **Komble** | the software manager (repos + AUR + AppImages). See [[Komble]]. |
-| **ewe-settings** | **ewe Settings** (display name since 0.22, decision 50) — the Settings app, a separate process that edits config files and pokes the shell. See [[ewe-settings]]. |
-| **ewe-sync** | **ewe Sync** (display name since 0.16) — the account & sync app: Nextcloud account, one-file sync, folder sync, computers. See [[ewe-sync]]. |
-| **Safe** | **ewe Safe** (display name since 0.4, decision 50) — ewe's own password manager (`ewe-safe`, RFC-008): one KDBX 4 file, one master password, logins and notes; `ewe-safed` holds it unlocked. Not "the vault" — that word means this `project-map/`. See [[RFC-008 — ewe Safe]]. |
+| **ewe-settings** | **Settings** (display name since 0.22, decision 50) — the Settings app, a separate process that edits config files and pokes the shell. See [[ewe-settings]]. |
+| **ewe-sync** | **Sync** (display name since 0.16) — the account & sync app: Nextcloud account, one-file sync, folder sync, computers. See [[ewe-sync]]. |
+| **Safe** | **Safe** (display name since 0.4, decision 50) — ewe's own password manager (`ewe-safe`, RFC-008): one KDBX 4 file, one master password, logins and notes; `ewe-safed` holds it unlocked. Not "the vault" — that word means this `project-map/`. See [[RFC-008 — ewe Safe]]. |
 | **place** | where Safe's one file lives: this computer, your Nextcloud, any WebDAV, a synced folder, an SSH server, Dropbox, Google Drive. See [[Roadmap — ewe-safe]]. |
 | **ewe-castd** | headless casting daemon: portal screencast → encode → Miracast/Chromecast. See [[ewe-cast]]. |
 | **`qs ipc`** | the shell's IPC bus; apps and plugins call verbs like `qs ipc call settings reload`. |
@@ -44,7 +44,8 @@ Terms as the project itself uses them.
 | **Login Flow v2** | Nextcloud's sanctioned way for a desktop app to get credentials — yields an app password listed as a device on the server's Security page. |
 | **WebDAV `If-Match`** | the server-side conflict guard `ewe-conf push` uses: a racing write is rejected by the server itself. |
 | **greetd** | the login manager; ewe runs `greetd → cage → Quickshell greeter`. |
-| **Plymouth** | the boot splash; ewe's is silent. |
+| **Plymouth** | the boot splash; ewe's is silent: one square that splits into the logo, in a loop. |
+| **the logo** | a ewe of tiled windows: the tiles are the desktop, the head is ewe itself (in the accent), the earring is plugins — [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]. |
 | **archiso** | the tooling that builds ewe's live/install ISO (profile derives from releng v89). |
 | **archinstall** | the guided installer `ewe-install` wraps for disks/locale/users/bootloader. |
 | **PKGBUILD** | the Arch package recipe; Komble shows you it before building from AUR. |

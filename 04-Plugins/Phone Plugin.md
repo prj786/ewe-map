@@ -65,7 +65,7 @@ Found while building [[ewe Mobile]] against a real phone:
   `sendToAddress` sends the recipient as the struct `(s)`. Run against the
   owner's phone, read-only: 0 messages and one error before, 53 well-formed
   messages after. `test.sh` holds the real shape (12 checks).
-- **The page opens ewe Mobile.** A head button (only where the app's desktop
+- **The page opens Mobile.** A head button (only where the app's desktop
   entry exists — asked each time the page opens) runs
   `ewe-mobile --page messages|phone` and brings its window forward. The page
   stays the short version; the window has contacts, the player, files, the
@@ -81,12 +81,12 @@ The "one ecosystem" wave ([[ewe Mobile — one ecosystem]], decisions 78–81).
 
 - **A dock button** (`dock-item`, `ewe.phone.toggle`; hidden while no phone is
   paired) with a card: the head (name, battery, in reach; *Mirror screen* and
-  *Open ewe Mobile* where ewe Mobile is installed), **Apps** (search, a grid of
+  *Open Mobile* where Mobile is installed), **Apps** (search, a grid of
   the phone's apps with real icons; a click opens through `ewe-mobile
   --open-app` — here when the adb link is up, else on the phone; right-click
   offers both; a phone that is away shows the last list, dimmed) and **Files**
   (Camera, Screenshots, Downloads, Documents, Music, Movies, internal storage:
-  one click mounts the phone and opens the folder in ewe Files). Keys: type to
+  one click mounts the phone and opens the folder in Files). Keys: type to
   search, arrows, Enter (Shift on the phone, Ctrl here), Tab flips Apps / Files.
   A phone on the stock KDE Connect app is told to install ewe Mobile for its apps.
 - **The apps cache.** The bridge reads the list ewe Mobile for Android sends

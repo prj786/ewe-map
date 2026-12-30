@@ -102,7 +102,7 @@ hits the screen.
 ## The naming
 
 The user-facing name is **ewe** (session entry "Ewe", plymouth theme `ewe`,
-sheep line-art logos). The deep rename from `hypr-shell` landed
+sheep line-art logos, replaced by [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]). The deep rename from `hypr-shell` landed
 **2026-08-19**: the user unit is `ewe.service`, state lives in
 `~/.local/state/ewe`, every system file is `*ewe*`-named. Old-name
 references remaining in phases 20/30/32/35 and deploy/startup scripts are

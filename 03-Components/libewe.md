@@ -12,44 +12,48 @@ up: "[[Home]]"
 (**public**, GPL-3.0-or-later, since 2026-12-05; CI on Arch: fmt, clippy, tests, docs, gallery shots). Version **0.1.0-alpha.1**, unreleased — apps take
 it from git, pinned by rev (no crates.io release). The plan
 is RFC-014 (`ewe/docs/RFC-014-libewe.md`); the decision is
-[[libewe — ewe's own toolkit on iced]] (92). **The first app on it: ewe
+[[libewe — ewe's own toolkit on iced]] (92). **The first app on it:
 Files** (ewe-apps 0.8.0-beta, 2026-12-06, on main `eeac7a1`; 0.8.1-beta on
 main `9fc1fe4`, libewe#1: a menu row centres its content —
 [[ewe Files Is a libewe App — drawn in software]], decision 93). **The
-second: ewe Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
+second: Sync** 0.19.0-beta (2026-12-06, on main `b5d53c6`, libewe#2) —
 [[ewe-sync]]. **The third: Komble** 0.29.0-beta (2026-12-07, on main
-`b5d53c6`, no libewe change of its own) — [[Komble]]. **The fourth: ewe Settings**
+`b5d53c6`, no libewe change of its own) — [[Komble]]. **The fourth: Settings**
 0.28.0-beta (2026-12-13, on main `0fa4886`, no libewe change of its own — its asks are
 below) — [[ewe-settings]], decision 95. **2026-12-14, the libewe wave:** Safe's window
-(Safe 0.6.0-beta, decision 99), ewe Mobile (0.3.0-beta, decision 100), ewe Viewer and ewe Player
-(ewe-apps 0.9.0-beta, decisions 101, 102) and ewe Mail (0.2.0-beta, decision 103,
+(Safe 0.6.0-beta, decision 99), Mobile (0.3.0-beta, decision 100), Viewer and Player
+(ewe-apps 0.9.0-beta, decisions 101, 102) and Mail (0.2.0-beta, decision 103,
 ewe-mail#2) — **every app of RFC-014's list is on libewe** (the table:
 [[libewe — ewe's own toolkit on iced]] → "Where the move stands"). With them libewe#12
 (`ddb04cb`: one Wayland data device per app — drops and the clipboard on Hyprland) and libewe#13
-(`6fbf2a1`: `transfer::attach`/`detach` public, a browser's link from a uri-list); ewe Settings
-0.29.1, ewe Sync 0.19.1 and Komble 0.29.1 moved to `ddb04cb` for it (below).
+(`6fbf2a1`: `transfer::attach`/`detach` public, a browser's link from a uri-list); Settings
+0.29.1, Sync 0.19.1 and Komble 0.29.1 moved to `ddb04cb` for it (below).
 
-## The pins (2026-12-14)
+## The pins (2026-12-30)
 
 Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io]` line
 (`iced_tiny_skia`, `clipboard_wayland`, and `softbuffer` where used), names **the same rev**.
 
 | app | version | libewe rev |
 |---|---|---|
-| ewe Files · ewe Viewer · ewe Player | ewe-apps 0.9.2-beta | `6fbf2a1` (#13) |
-| ewe Settings | 0.29.1-beta | `ddb04cb` (#12) |
-| ewe Sync | 0.19.1-beta | `ddb04cb` |
-| Komble | 0.29.3-beta | `57391a9` (#14) |
-| Safe's window | 0.7.0-beta | `2f9da52` (#15) |
-| ewe Mobile | 0.3.0-beta | `ddb04cb` |
-| ewe Mail | 0.3.0-beta | `ddb04cb` |
+| Files · Viewer · Player | ewe-apps 0.11.0-beta | `1f68105` (#17) |
+| Settings | 0.30.0-beta | `1f68105` |
+| Sync | 0.20.0-beta | `1f68105` |
+| Komble | 0.30.0-beta | `1f68105` |
+| Safe's window | 0.8.0-beta | `1f68105` |
+| Mobile | 0.4.0-beta | `1f68105` |
+| Mail | 0.4.0-beta | `1f68105` |
+
+**The logo in parts (2026-12-30, #17, merged as `1f68105`).** The mark is a body and a head, and the
+head takes the accent; `SideNav::app(icon)` puts the app's own icon where the sheep was (decision
+108).
 
 **Smooth scrolling (2026-12-29, #15, merged as `2f9da52`).** A list took about 100 ms a frame on a
 2880×1800 screen, however long: every damaged region filled the pane's background over the whole
 window. The software renderer now cuts a quad to what its clip can see (5.4–5.6 ms; the pixels are
 the same, 38 of 38 goldens), and the virtual list eases a wheel's notch and glides when the fingers
 leave the touchpad, both off under Reduce motion. An app gets it by moving its pins to this rev;
-only Safe has.
+every app has since 2026-12-30.
 
 **One main window, a dialog per window (2026-12-18, #14, merged as `57391a9`).** A second
 launch makes the runtime open the main window before `App::activate`; an app that opened its own
@@ -58,7 +62,7 @@ nothing for a main-kind spec while no main window is open and one is on its way,
 `open_main_window` goes through it — call `open_main_window()` to reopen. A window that is
 not the main one is drawn by `view_window`, whose default is `view`: **whatever is over a
 window — a dialog, a menu, toasts — is that window's**, drawn in its view only, or every window
-shows it (ewe Files ≤ 0.9.1).
+shows it (Files ≤ 0.9.1).
 
 ## What is in it
 
@@ -141,14 +145,14 @@ action and was refused without an error.
   "https://github.com/prj786/libewe", rev = "<rev>" }` beside `iced_tiny_skia` (and
   `softbuffer`), at libewe's rev. Without it the app does not build (crates.io's crate has no
   `set_backend`) — on purpose, so no app loses drops quietly. `cargo ewe new` writes the line.
-- **An app with its own runtime** (ewe Player: a transparent window the runtime cannot make yet)
+- **An app with its own runtime** (Player: a transparent window the runtime cannot make yet)
   calls `ewe::transfer::serve_text_clipboard()` first in `main`, then `transfer::attach(id)` when
   a window opens and `transfer::detach(id)` when it closes (public since #13).
 - **Never create a second `wl_data_device`** on the app's connection.
 - #13 also: a `text/uri-list` with no `file:` URIs (a link dragged out of a browser) arrives as
   `Payload.text`, one URI a line; a list with files is still a file list.
 
-## What ewe Settings needed (2026-12-13 — app-side, libewe untouched at `0fa4886`)
+## What Settings needed (2026-12-13 — app-side, libewe untouched at `0fa4886`)
 
 Built in the app (`ewe-settings/app/src/parts.rs`, `grid.rs`); each is a libewe ask
 (`docs/SETTINGS-LIBEWE.md`, "libewe asks"):
@@ -165,7 +169,7 @@ Built in the app (`ewe-settings/app/src/parts.rs`, `grid.rs`); each is a libewe 
   auto-fill grid; a side nav with a search field; toast timers that pause; programmatic focus
   without a ring; a dashed border; a danger variant of the icon button.
 
-## What ewe Sync needed (2026-12-06 — `feat/sync-port`, libewe#2, merged as `b5d53c6`)
+## What Sync needed (2026-12-06 — `feat/sync-port`, libewe#2, merged as `b5d53c6`)
 
 - **Resident apps** — an app can start with no window (`start_hidden`,
   `exit_on_close: false`) and open one later; a second launch hands its
@@ -177,11 +181,11 @@ Built in the app (`ewe-settings/app/src/parts.rs`, `grid.rs`); each is a libewe 
   app shell's pane), a sheet's second step, an end-aligned ⋯ menu, a mono
   textarea, avatar sizes in px, a bare meter, toned rail counts; a turned-off
   password field still shows dots.
-- Gaps left as they are (ewe Sync's "Known differences"): iced borders take
+- Gaps left as they are (Sync's "Known differences"): iced borders take
   no layout space (wells 2px shorter than the CSS box), overlines without
   letter-spacing, the scrollbar always drawn while the page overflows.
 
-## What ewe Files needed (2026-12-06 — `int/files-port`, merged as `eeac7a1`)
+## What Files needed (2026-12-06 — `int/files-port`, merged as `eeac7a1`)
 
 The first port ([[ewe Files Is a libewe App — drawn in software]]) added:
 
@@ -207,7 +211,7 @@ The first port ([[ewe Files Is a libewe App — drawn in software]]) added:
 - **Borderless fields** — `text_field` / `search_field` `.borderless(true)`:
   a sunken well without a border.
 - **`vector_icon`** — Lucide icons as vector paths with a stroke and a fill
-  (ewe Files' folder and file-kind tiles).
+  (Files' folder and file-kind tiles).
 - **`Images::state`** — what a picture is doing without asking for it (a
   row that asked again on every redraw kept a core busy).
 - **A stretched `virtual_grid`** — columns of at least the cell width

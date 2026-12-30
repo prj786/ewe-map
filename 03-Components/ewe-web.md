@@ -11,7 +11,9 @@ up: "[[Home]]"
 `~/Projects/ewe/ewe-web` (the checkout's folder is `ewe-browser-next`;
 `ewe-web` links to it) · [github.com/prj786/ewe-web](https://github.com/prj786/ewe-web)
 (public, MPL-2.0; renamed from `ewe-browser-next` 2026-12-03).
-**0.3.1-beta released 2026-12-29** (Gecko 162.0.2; tag `v0.3.1-beta` on
+**0.4.0-beta released 2026-12-30** (Gecko 162.0.2; tag `v0.4.0-beta` on
+the merge `1bcf458`): called **Web** in the engine too, Papirus's web browser
+icon, the new logo on the home page (decision 108). 0.3.1-beta (2026-12-29, Gecko 162.0.2; tag `v0.3.1-beta` on
 the merge `f8bbde3`): the engine moves to Firefox 162; what changed under
 ewe's chrome is logged in `ewe-web/docs/UPSTREAM.md`. 0.3.0-beta (2026-12-29,
 Gecko 161.0.1; tag `v0.3.0-beta` on the merge `f4808af`): a new home page and Safe as the account manager
@@ -25,19 +27,19 @@ chrome JS/CSS, ewe's logic in a Rust sidecar.
 
 **Since ewe 0.57.1 it is the only browser**: the Electron [[ewe-browser]]
 (opt-in from 0.54) is retired — `ewe` replaces it, `[ewe]` dropped it, the
-shell, dock 1.7.2, Komble, ewe Player, ewe Settings and ewe Sync know only
-ewe Web ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision
-104). ewe Web **imports nothing of ewe Browser's yet**: bookmarks, history,
+shell, dock 1.7.2, Komble, Player, Settings and Sync know only
+Web ([[Every New Install Has ewe's Apps — ewe Browser retired]], decision
+104). Web **imports nothing of ewe Browser's yet**: bookmarks, history,
 settings and tabs stay in `~/.config/ewe-browser/` and on the account at
 `ewe/browser/` (bookmarks would be easy through an HTML file; history needs
-ewe Web code). It has **no account sync of its own** yet — ewe Sync's *Sync
+Web code). It has **no account sync of its own** yet — Sync's *Sync
 now* still writes `~/.local/state/ewe/sync-now` for it to read one day.
 
 It shares nothing with the Electron browser: binary, Wayland app id,
 launcher entry and icon `ewe-web`, sidecar `ewe-web-core`, profile
 `~/.mozilla/ewe-web`. Spelling: every hunspell dictionary in
 `/usr/share/hunspell` (`spellchecker.dictionary_path`); it does not read
-`[desktop.language] check_spelling` / `spellcheck` (an open question for ewe
+`[desktop.language] check_spelling` / `spellcheck` (an open question for
 Settings).
 
 ## Install and update
@@ -83,9 +85,9 @@ binary; it finds `ewe-chrome/` there): no rebuild for a UI change.
   [{id, url, filename, path, mime, received, total, speed, status,
   started, ended}]}`, newest first, ms, `progressing | paused | completed
   | cancelled | interrupted`; atomic, at most once a second; private
-  windows never. Read by [[Dock Plugin]] 1.7.0 (with ewe-browser's until 1.7.2; ewe Web's only since).
-- The sidecar reads ewe Sync's `~/.config/ewe/cloud.json` (the account) —
-  rule 6: nothing in ewe Web signs in or syncs.
+  windows never. Read by [[Dock Plugin]] 1.7.0 (with ewe-browser's until 1.7.2; Web's only since).
+- The sidecar reads Sync's `~/.config/ewe/cloud.json` (the account) —
+  rule 6: nothing in Web signs in or syncs.
 - `--ewe-remote-workspace <computer>` and Ctrl+Alt+→/← — ewe's shell calls
   them ([[Contracts and Public API]], "ewe Web's entry points").
 - The pref `ewe.remote.containers` (computer id → container) is bound at

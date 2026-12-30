@@ -15,7 +15,7 @@ Rust workspace (keepass-rs, vendored with one fix) · the window native on [[lib
 below); 0.6.0-beta 2026-12-14 (the window on libewe, decision 99, below); 0.5.4-beta 2026-12-13 (a closed approve prompt is Deny); 0.4.0-beta 2026-11-01 (Safe is
 the SSH gate, `docs/GATE.md`); 0.3.0-beta 2026-10-18; 0.2.0-beta and 0.1.0-beta 2026-10-15 ·
 **on every new install since ISO 0.19.0-beta** (decision 104 — the installer's pacman run, not
-an `ewe` dependency; before it the app came only with the ewe Safe plugin; an older machine:
+an `ewe` dependency; before it the app came only with the Safe plugin; an older machine:
 `sudo pacman -S ewe-safe`; the desktop plugin stays opt-in: [[Safe Plugin]]) — every
 version in [[Version Ledger]], the plan in [[Roadmap — ewe-safe]].
 
@@ -84,7 +84,7 @@ ewe-safe#29 (merge `3ee1d91`, tag `v0.7.0-beta`, release run 52486315539), decis
   everything through `safe-client`, off the UI thread.
 - **Same contracts:** `/usr/bin/ewe-safe-app`, every flag, the app ids `ewe-safe` (window; bus
   `org.ewe.ewe_safe`) and `ewe-safe-unlock` (prompts), the `[safe]` keys. Callers changed
-  nothing (the CLI's `unlock --ask`, the agent's `--approve`, the plugins, ewe Web, ewe Sync).
+  nothing (the CLI's `unlock --ask`, the agent's `--approve`, the plugins, Web, Sync).
 - **Safer:** the prompts fail closed — exit 0 only for an explicit yes, `--approve`'s Allow also
   prints `allow` and is armed after 500 ms, outside names cleaned; the prompts read only
   `status`; secrets are zeroed `Secret`s that leave only through the daemon's `copy`; **Edit

@@ -94,14 +94,14 @@ global shortcut) Overview · `Super+,` Settings · `Super+P` fill a login and
 Touchpad: three fingers are the desktop's (workspaces, Overview, a new
 desktop); since 0.30.0-beta **four fingers left/right switch the browser's
 own workspaces while it is focused** ([[Four Fingers — ewe browser's workspaces]];
-ewe Web's since 0.54, ewe Web's only since 0.57.1 — the Electron ewe Browser
+Web's since 0.54, Web's only since 0.57.1 — the Electron ewe Browser
 is retired, [[Every New Install Has ewe's Apps — ewe Browser retired]]).
 Full list: [[Keymap Reference]].
 
 > **Build guard:** Hyprland's Lua `hl.gesture` does not validate
 > `direction` (any string loads without a `configerrors` line); use only
 > the documented words and try a new gesture on a real touchpad. The
-> 4-finger action sends ewe Web Ctrl+Alt+→/← (`hl.dsp.send_shortcut`) only
+> 4-finger action sends Web Ctrl+Alt+→/← (`hl.dsp.send_shortcut`) only
 > when the active window's class is `ewe-web` (until 0.57.1 it also ran
 > `ewe-browser workspace next|prev` for class `ewe-browser`). *Breaks if violated:* a gesture
 > silently does nothing, or four fingers act on other windows.

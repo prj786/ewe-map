@@ -81,10 +81,10 @@ consumers stay thin.
   "full"` — `full` = `gmail.modify` or `mail.google.com`; `read` =
   `gmail.readonly` only; `none` = signed out or no mail scope. An old
   `auth.json` with no `scopes` and a signed-in user reads as `"read"`.
-- **The consumer is ewe Mail, not the shell:** from Mail plugin 2.0.0 the
+- **The consumer is Mail, not the shell:** from Mail plugin 2.0.0 the
   `ewe.mail` plugin asks the app (`ewe-mail-app --inbox`) and no longer calls
   `ewe-auth token` — no Gmail token is in the shell any more.
-- **Existing users reconnect once** (ewe Sync → Google: Disconnect → Connect,
+- **Existing users reconnect once** (Sync → Google: Disconnect → Connect,
   or its Reconnect button) to get `full`. Nothing about the token flow, the
   keyring or the refresh token changed.
 

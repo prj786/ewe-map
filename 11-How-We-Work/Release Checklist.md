@@ -67,6 +67,9 @@ publish is the last step of every wave.**
       `repository_dispatch` type `publish`, Monday cron).
 - [ ] It rebuilds everything from the latest releases + AUR PKGBUILDs and
       recreates the x86_64 release (`ewe.db` + packages).
+- [ ] Read `ewe.db` as a computer gets it before the next step. GitHub keeps the old file for up to
+      an hour when somebody just asked for it, and an ISO built meanwhile installs the old versions:
+      `curl -fsSL …/releases/download/x86_64/ewe.db | tar -tz | grep '^ewe-'`.
 - [ ] The publish signs every package and the db (`EWE_SIGNING_KEY`,
       key `639CA544…0763C1`) — new installs require signatures since
       2026-08-28 (see [[Unsigned Repo — for now]], now the history).

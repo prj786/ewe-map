@@ -23,12 +23,12 @@ decisions: [[ewe Mobile — a window over KDE Connect]],
 [[ewe Mobile — public and opt-in]], [[ewe Mobile Is a libewe App — a look grants nothing]]
 
 **One ewe window instead of KDE Connect's five.** `kdeconnectd` keeps the
-link to the phone, the pairing keys and the caches; ewe Mobile is everything
+link to the phone, the pairing keys and the caches; Mobile is everything
 you see of it, in the ewe design system. The phone runs the stock KDE Connect
 app, or — since 2026-11-26 — **ewe Mobile for Android**, a GPL fork of it with
 ewe's face (below). **The plan is decided and built:**
 [[RFC-012 — ewe Mobile, both halves]] (accepted 2026-11-26) — the phone's
-folders in ewe Files ([[ewe-apps]] 0.5.0-beta), its screen and its apps as
+folders in Files ([[ewe-apps]] 0.5.0-beta), its screen and its apps as
 windows through scrcpy over Wi-Fi debugging (the `screen` and `apps` pages
 here, 0.2.0-beta), and the APK. "Imagine it as one ecosystem" (the owner):
 the phone's notifications are ewe cards, no KDE Connect window shows
@@ -59,7 +59,7 @@ there is none). It `conflicts=('eep<0.4.1beta')`, so update eep first
 (`sudo pacman -Syu`). `android-tools` and `scrcpy` are optional (Screen and
 Apps; Komble offers them). The Phone plugin (bar glyph, Quick settings page,
 dock button) is a separate install: Komble → Plugins → Phone. How a phone is
-paired: [[Pairing a Phone]]. ISO 0.18.0-beta offered ewe Mobile, unchecked,
+paired: [[Pairing a Phone]]. ISO 0.18.0-beta offered Mobile, unchecked,
 in a "From ewe" group on its Apps screen; 0.19.0-beta installs it and the Apps
 screen only names it. The Phone plugin stays opt-in.
 
@@ -74,7 +74,7 @@ The ids are `ewe-mobile --page <id>` — public, never renamed with a label.
 | `contacts` | Contacts | the phone's address book (read-only): search, message, have the phone dial, copy; readable while the phone is away |
 | `notifications` | Notifications | by app: dismiss (on the phone too), reply where the app takes one; silent ones behind a switch |
 | `media` | Media | the phone's player: play, pause, skip, seek, volume, which player |
-| `files` | Files | send files (drop anywhere on the window), text, links; browse the phone's storage in ewe Files (`sshfs`); open what the phone sent |
+| `files` | Files | send files (drop anywhere on the window), text, links; browse the phone's storage in Files (`sshfs`); open what the phone sent |
 | `remote` | Remote | this computer's mouse and keyboard on the phone: a pad (tap, hold-then-drag to swipe or long-press, the wheel turns the page, Back / Home / Recents) and a box that types into the field open on the phone. **The phone must allow it once** (below) |
 | `screen` | Screen | the phone's screen in scrcpy's own window over Wireless debugging. Says what it costs first, pairs with the six-digit code once, then Mirror (phone's screen off, sound here, stay awake, a quality pick) |
 | `apps` | Apps | the phone's apps with their real icons (from ewe Mobile for Android, kept while the phone is away), search; a click opens an app in its own window here when the debugging link is up, else on the phone; a menu offers both; each app can also sit in the launcher |
@@ -190,8 +190,8 @@ that's missing, I will test it on my laptop". **No real phone has tried the new 
   (the web page, or the mirror); `--watch-on-phone` sends this computer's playing video to the
   phone at its place and pauses it here. The phone gets a "Watch here (ewe)" command (KDE
   Connect's runcommand list, merged, never overwritten).
-- **Send to <phone>** (C7): `--send <path|url>… [--device <id>]` and `--send-text <text>`; ewe
-  Files, ewe Viewer and ewe Player have a "Send to <phone>" item (ewe-apps 0.9).
+- **Send to <phone>** (C7): `--send <path|url>… [--device <id>]` and `--send-text <text>`;
+  Files, Viewer and Player have a "Send to <phone>" item (ewe-apps 0.9).
 - Files dropped on the rail go to the phone too; the ⋯ menus float under their button.
 - **After the update:** pick the phone in use again (if several) and the Screen options — 0.2.x
   kept them in WebKit's storage. A panic is in `journalctl -t ewe-mobile -p crit`.
@@ -200,7 +200,7 @@ that's missing, I will test it on my laptop". **No real phone has tried the new 
   49244378112 — on every new install since ISO 0.19 (decision 104).
 - **Broken since ewe 0.57.1:** *Watch on phone* for a video in the browser asks
   `ewe-browser tabs` (`crates/mobile-core/src/watch.rs`) — the Electron browser is retired
-  and ewe Web has no such verb; needs an ewe Web source (open).
+  and Web has no such verb; needs a Web source (open).
 - **Follow-up for the shell lane:** ewe's `dotfiles/hypr/hyprland.lua` (around line 891) and
   `CLAUDE.md` (around line 753) still name the removed class `ewe-mobile-app-<package>` in
   comments.
@@ -294,7 +294,7 @@ first.
 > the phone's accessibility switch before it is a bug. See
 > [[Troubleshooting Knowledge]].
 >
-> **Build guard (0.2.0):** run ewe Mobile with an eep older than 0.4.1 and
+> **Build guard (0.2.0):** run Mobile with an eep older than 0.4.1 and
 > its 82 launcher entries become 82 `~/Applications` cards within a minute —
 > deploy eep first (`conflicts=('eep<0.4.1beta')`); clean-up is deleting the
 > `ewe-mobile-app-*` entries (eep retires the cards itself), never the cards

@@ -9,7 +9,8 @@ up: "[[Home]]"
 # eep — the app manager: apps live in /Applications
 
 `~/Projects/ewe/eep` · [github.com/prj786/eep](https://github.com/prj786/eep)
-(Rust workspace, GPL-3.0; **0.6.1-beta** released 2026-12-28 — the
+(Rust workspace, GPL-3.0; **0.7.0-beta** released 2026-12-30 — the cards of
+ewe's packages follow the plain names (decision 108); **0.6.1-beta** released 2026-12-28 — the
 watcher of `/Applications` survives the burst of cards at a first login;
 **0.6.0-beta** released 2026-12-03 — an archive becomes an app, [[An Archive Becomes an App — Toolbox stays yours]],
 decision 86; **0.5.0-beta** released 2026-11-30 — apps live in
@@ -110,7 +111,7 @@ Komble 0.27.0-beta and ewe-apps 0.6.0-beta; `[ewe]` publish run
 
 eep#8 (merge `53bc2d1`), with ewe-apps 0.7.0-beta; decision 86.
 
-- **`eep add <archive> [--program P]`** — ewe Files' Make an app, or the
+- **`eep add <archive> [--program P]`** — Files' Make an app, or the
   archive dropped into `/Applications`. `.tar.gz/.xz/.zst/.bz2` and `.zip`
   are unpacked as the user (bsdtar, no owners, no xattrs; a member leaving
   the folder is refused), recognised (an AppDir, JetBrains Toolbox, a
@@ -170,7 +171,7 @@ own entries). The owner's machine (sandboxed HOME): 61 apps, 59 with an
 icon, 0.6 s for the first pass.
 
 **Build-guard** (`eep/PROTOTYPE.md` §10, gotchas 33–38): hide with
-`NoDisplay`, never `Hidden` (GIO would forget the app — ewe Files would
+`NoDisplay`, never `Hidden` (GIO would forget the app — Files would
 stop opening folders); a user-level entry replaces a system one entirely,
 so the copy is the whole entry; never walk an icon theme (Reversal has
 208,000 files); forget/hide only after a *sure* listing (a broken card or a
@@ -234,7 +235,7 @@ eep#3, with ewe-apps 0.4.0-beta and ewe 0.49.1-beta; the contract is
   is installed and removed through `eep install` / `eep remove`, any other
   AppImage through `eep add`; never its own `pkexec` around eep. Since
   0.26.0-beta an "eep" source in Discover, Installed and Updates.
-- **[[ewe-apps]] 0.7.0-beta** (ewe Files): right-click an archive → **Make
+- **[[ewe-apps]] 0.7.0-beta** (Files): right-click an archive → **Make
   an app** (only with eep ≥ 0.6.0). **0.6.0-beta**: Applications is
   `/Applications`, an app's folder is one tile, Delete on it is `eep
   remove`. Earlier: the Install view and rings (0.4), the ready rule for
@@ -248,7 +249,7 @@ eep#3, with ewe-apps 0.4.0-beta and ewe 0.49.1-beta; the contract is
   package — **required** since ewe 0.49 depends on it (ewe-repo#8).
 - **[[Website]]** `/apps/`: Get downloads the card; `npm run apps` refreshes
   the page from an eep release.
-- **`X-Eep-Skip=true`** (0.4.1-beta): ewe Mobile's phone-app entries get no
+- **`X-Eep-Skip=true`** (0.4.1-beta): Mobile's phone-app entries get no
   card ([[ewe Mobile — one ecosystem]], decision 80; the package
   `conflicts=('eep<0.4.1beta')`).
 
@@ -267,7 +268,7 @@ vs 542 MB, warm launch within 2–5 % of pacman, delete → launcher gone in
   0.5, Toolbox updating itself inside eep's tree. The owner's real machine
   after `sudo pacman -Syu` is the test.
 - Not yet: Komble calling `eep install` for what it installs with pacman
-  itself; ewe Files' Install window for an arch card (it gets
+  itself; Files' Install window for an arch card (it gets
   `installable`); a polkit rule in ewe if installs should not ask.
 - **Seen on a real boot** (2026-12-28, an installed system in QEMU): the path
   unit through a burst of cards and the pacman hook after an upgrade, both

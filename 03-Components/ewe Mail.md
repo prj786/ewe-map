@@ -23,7 +23,7 @@ decisions: [[ewe Mail — a window over your mail]], [[ewe Mail Is a libewe App 
 **Gmail and any other mailbox, one inbox.** Read, reply, reply all, forward,
 write, archive, delete, star, mark unread, move and search. Gmail works
 through the owner's own Google client ([[Google Extras]], no Google client
-ships — rule 7); every other account is added in ewe Sync → Mail with its
+ships — rule 7); every other account is added in Sync → Mail with its
 address and password and the servers are found for it. Writing has bold,
 italic, links, lists and quotes since 0.3.0.
 
@@ -31,7 +31,7 @@ italic, links, lists and quotes since 0.3.0.
 page and the new-mail notifications are the [[Mail Plugin]] (layer-shell
 surfaces stay in the shell — rule 3), which opens the app for every row and
 notification (`ewe-mail-app --open <account> INBOX <id>`). **Accounts are
-ewe Sync's** (rule 6): the app's "Add account" runs `ewe-sync --pane
+Sync's** (rule 6): the app's "Add account" runs `ewe-sync --pane
 mail|google`. Not resident ([[Apps Are Not Resident]]): the process ends with
 its window.
 
@@ -219,13 +219,13 @@ ewe-mail#3 (merge `c59e194`, tag `v0.3.0-beta`, release run 52241788224, `[ewe]`
 | `ewe` | ewe#103 · 0.51.0-beta | `ewe-auth` (the Gmail scope, `scopes`, `mail`); `ewe-conf` store-only `accounts` and `mail` domains; `ewe-mail`: many accounts, an SMTP-tested login, `logout`, `set`, `accounts`, `autoconfig`, `unseen --all` |
 | `ewe-sync` | ewe-sync#19 · 0.18.0-beta | the Mail page lists accounts with an email-first add sheet; the Google page shows the Gmail permission and a Reconnect button |
 | `ewe` | (same PR) | ewe 0.51.0-beta: depends on `ewe-mail`, phase 20, the `mailto:` default seed, the MANUAL section; ewe.mail 2.0.0 vendored |
-| `ewe-plugin-mail` | ewe-plugin-mail#3 (abcbb6d vendored) | **2.0.0**: ewe Mail is the one source (`--inbox`), the plugin polls nothing; rows and notifications open the app |
+| `ewe-plugin-mail` | ewe-plugin-mail#3 (abcbb6d vendored) | **2.0.0**: Mail is the one source (`--inbox`), the plugin polls nothing; rows and notifications open the app |
 | `ewe-repo` | ewe-repo#10 | publish.yml carries ewe-mail (required: ewe depends on it) |
 | `komble-arch` | komble-arch#27 · 0.26.2-beta | the name "ewe Mail" and the first-party DISCOVER entry |
 | `prj786.github.io` | prj786.github.io#20 | the docs page `/docs/apps/mail`, the apps grid |
 | `ewe-mail` | `main` · `v0.1.0-beta` | the app; crash.rs (`journalctl -t ewe-mail-app -p crit`) and pointer.rs like every ewe Tauri app |
 
-**Existing Gmail users reconnect Google once in ewe Sync** (Disconnect → Connect):
+**Existing Gmail users reconnect Google once in Sync** (Disconnect → Connect):
 an older token has only `gmail.readonly`, so Gmail reads but cannot send until
 then.
 

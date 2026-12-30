@@ -20,6 +20,9 @@ centre, lock screen, OSD, a greeter, a silent Plymouth boot — plus, since
 request (dock, Places, music, Insomnia, system monitor, SSH, VPN, phone,
 mail, Cast, clipboard history, screenshots, password fill — [[Plugin System]]).
 
+The logo says it in one picture: tiled windows are the body, the head is ewe itself and its own
+apps, the earring is a plugin ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]).
+
 ## The promises
 
 - **The whole desktop, not a starting point** — greeter to lock screen,
@@ -34,7 +37,7 @@ mail, Cast, clipboard history, screenshots, password fill — [[Plugin System]])
   desktop; every runtime file is generated from it. See [[The One File]].
 - **Your account is your own** — the ewe account is a **Nextcloud** account
   (self-hosted or a hosted provider). No gatekeeper. See [[Account and Sync]].
-- **Its own apps** — ewe Files, ewe Player, ewe Viewer ([[ewe-apps]], since
+- **Its own apps** — Files, Player, Viewer ([[ewe-apps]], since
   0.44; Nemo, Engrampa, imv, Zathura and mpv before), plus kitty and Zed:
   borderless under Hyprland, defaults managed in one `mimeapps.list`.
 - **Plugins** — `ewe-plugin add <git-url>` drops third-party bar widgets,
