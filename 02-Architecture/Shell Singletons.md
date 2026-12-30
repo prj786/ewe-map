@@ -62,7 +62,7 @@ the accent recolours the whole shell live. Values come from `bin/ewe-theme`
 (scheme + accent in `ewe.conf` → every token of the Ewe design system v3).
 One property per v3 token, `Theme.type.<style>` for type, the motion table
 (`durFast/Base/Slow/Dim`, OutCubic + InOutCubic, no OutBack), the Glass
-trio (`glass`, `barAlpha`, `glassBlur`), accessibility modes. **No raw
+values (`glass`, `barAlpha`, `panelAlpha`, `glassBlur`, the `solid*` fills), accessibility modes. **No raw
 colour/size/duration in QML** — literals live only in `bin/ewe-theme` and
 as Theme.qml fallbacks. See [[Theming Pipeline]].
 

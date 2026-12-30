@@ -537,7 +537,9 @@ must point at the new path). The `cast` IPC target is an alias of
   strings; `windows::dispatch` counts only error-looking output as a
   failure. Check them on a real desktop before trusting a bug report.
 
-- **The notch looks darker or greyer than the bar** (Glass on). Its blur
+- **The notch looks darker or greyer than the bar** (Glass on). From ewe 0.60
+  that is as decided ([[Glass Everywhere — one slider, every surface]]): it blurs what is
+  behind it, as the dock does; do not add `xray` back. Before 0.60: its blur
   rule lacks `xray`: the notch shows the window under it through the
   translucent ground, the bar shows the wallpaper. `ewe.companion` ≥ the
   2026-10-17 fix adds `xray = true` (`Service.applyBlur`). Measure, do not
@@ -577,7 +579,8 @@ must point at the new path). The `cast` IPC target is an alias of
   rejected). The daemon uses the signature the island sends in `env`. For
   the exact kitty tab, `$KITTY_LISTEN_ON` must be set in the agent's shell
   (ewe's `kitty.conf` from 2026-10-14).
-- **The notch looks like clear glass.** With Glass on (`bar_opacity` < 100)
+- **The notch looks like clear glass.** (From ewe 0.60 the shell's own rule
+  covers it: look at `generated/user.lua` for `^quickshell:.*$`.) Before: with Glass on (`bar_opacity` < 100)
   ewe blurs only `^quickshell:(bar|dock)$`; the plugin adds
   `ewe-companion-blur` for `quickshell:companion` through `hyprctl eval` at
   load and after each `configreloaded`. With `EWE_NO_BLUR=1` it adds none.
@@ -2661,6 +2664,40 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
   Wait for it before the ISO ([[Release Checklist]]).
 - **The Android repo's CI is red though its code passed:** the artifact storage of private repos is
   full; only the two upload steps fail.
+
+## The control centre or a popup ignores the Glass slider (2026-12-30, ewe 0.60)
+
+- **Symptom.** The dock is glass, the control centre, Shaun and the menus are solid.
+- **Why.** By design until 0.60 (D13). Since then every `surface*` role is glass
+  ([[Glass Everywhere — one slider, every surface]]). Still solid: a `solid*` role, a literal colour,
+  Reduce transparency or Increase contrast. Clear but sharp: `EWE_NO_BLUR=1`, or a `user.lua` from
+  before 0.60.
+- **A fill turned black?** `Theme._f()` answers a string; `withAlpha()` on it is black. Go through a
+  `color` property first.
+
+## The nested shell reached the live companion (2026-12-30)
+
+- **Symptom.** A nested shell with `HS_PLUGINS=1` started; the owner's own Shaun lost its open
+  conversation and its settings.
+- **Why.** `ewe.companion` connects to `$XDG_RUNTIME_DIR/…`, which the nest shares with the host, and
+  sends its settings at once; the sandbox's said "no provider".
+- **Fix.** `driver.sh` sets `EWE_COMPANION_SOCK` to a path in the sandbox (ewe 0.60). On an
+  older checkout set it yourself. To see a real notch use `ewe-companion/tests/island.sh`.
+
+## "Is a window fullscreen?" answers wrong (2026-12-30, Quickshell 0.3.2)
+
+- The Wayland toplevel's `fullscreen` is true for a **maximized** window too, and
+  `HyprlandWorkspace.hasFullscreen` was true over two tiled ones. Use the activated Hyprland
+  toplevel's `lastIpcObject.fullscreen >= 2` (`PointerClick.qml`, `overFullscreen`).
+
+## Three small QML traps (2026-12-30)
+
+- A `FileView` on a file that does not exist yet is **not watched**: when it appears nobody hears.
+  Remember the failed load and `reload()` at the next use.
+- A tooltip placed from its size in a handler uses the **previous** label's size (layout comes
+  after): bind `x` and `y` to the real width and height instead (`TooltipHost.qml`).
+- `hyprctl setcursor` reads the whole theme on the compositor's main thread: about 30 ms for Mocu
+  at 48 px. Anything that changes the pointer often needs a trimmed theme (`bin/ewe-cursor`).
 
 ## Related
 

@@ -10,7 +10,7 @@ up: "[[Plugin System]]"
 
 `~/Projects/ewe/ewe-plugin-dock` ·
 [github.com/prj786/ewe-plugin-dock](https://github.com/prj786/ewe-plugin-dock)
-· **v1.8.0 (ewe 0.57.2): the minimized window's picture is taken BEFORE it goes (Super+Z → global `ewe.dock:minimize`); window tiles sit one inset inside their box at every Text size** · **v1.7.2 (ewe 0.57.1, ewe-plugin-dock#8, `ad7d421`): Downloads reads only Web's record — [[Every New Install Has ewe's Apps — ewe Browser retired]]** · **v1.7.0 (ewe 0.53.1): Downloads also reads Web's `~/.config/ewe-web/downloads.json` — [[ewe Web — Firefox's engine, an eep app]]** · **v1.5.0 (ewe 0.45): `display` = primary · all · none — [[Dock On Every Display]]; Downloads is a `BarPopup`** · v1.4.0 · v1.3.0 (`c88fdc4`, in ewe 0.35.0-beta: workspace boxes per display: the focused display's own, or one per number when shared — [[Workspaces Per Display]]; 1.2.1 in ewe 0.34.1-beta: minimized windows as tiles; 1.2.0 in 0.34.0-beta; 1.1.0 in 0.25.1) · API 3 · **a first-party
+· **v1.11.0 (ewe 0.60, ewe-plugin-dock#12, `d1790b9`): icons whose parts move under the pointer, `LiveIcon.qml` — [[A Click You Feel, Icons That Answer]]** · **v1.8.0 (ewe 0.57.2): the minimized window's picture is taken BEFORE it goes (Super+Z → global `ewe.dock:minimize`); window tiles sit one inset inside their box at every Text size** · **v1.7.2 (ewe 0.57.1, ewe-plugin-dock#8, `ad7d421`): Downloads reads only Web's record — [[Every New Install Has ewe's Apps — ewe Browser retired]]** · **v1.7.0 (ewe 0.53.1): Downloads also reads Web's `~/.config/ewe-web/downloads.json` — [[ewe Web — Firefox's engine, an eep app]]** · **v1.5.0 (ewe 0.45): `display` = primary · all · none — [[Dock On Every Display]]; Downloads is a `BarPopup`** · v1.4.0 · v1.3.0 (`c88fdc4`, in ewe 0.35.0-beta: workspace boxes per display: the focused display's own, or one per number when shared — [[Workspaces Per Display]]; 1.2.1 in ewe 0.34.1-beta: minimized windows as tiles; 1.2.0 in 0.34.0-beta; 1.1.0 in 0.25.1) · API 3 · **a first-party
 plugin since 0.25** (was `Dock.qml` + `PinnedApps.qml` / `LauncherPanel`).
 **Not installed on a fresh machine** — a new ewe has no dock until you add
 it; upgraders keep theirs
@@ -61,7 +61,8 @@ settings. The soft `enabled` hide is gone — off is the plugin's own switch.
 - `requires` empty. Theme dock roles kept: `dockCell` (the legacy-keyed
   size), `dockCellFor(size)`, `dockGround`, `dockOutline`,
   `dockSelectedFill`, `dockOpenFill`. On Glass the pill draws no float
-  shadow ([[Glass — the slider moves the bar only]]).
+  shadow ([[Glass — the slider moves the bar only]]); its blur is the shell's one rule
+  ([[Glass Everywhere — one slider, every surface]]).
 - Rule 8 deltas vs the old built-in: close-grace 280 ms → `durSlow`; held
   time → `durSlow + durFast`.
 - Verified side by side with the built-in dock in the nested harness:

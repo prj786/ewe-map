@@ -4,20 +4,20 @@
   "generated": "2026-12-30",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.59.1-beta",
+    "ewe_de": "0.60.0-beta",
     "ewe_os": "0.20.0-beta",
     "ewe_repo": "rolling-x86_64",
     "komble": "0.30.0-beta",
     "ewe_sync": "0.20.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
-    "ewe_settings": "0.30.0-beta",
+    "ewe_settings": "0.31.0-beta",
     "ewe_browser": "0.9.0-beta (the last release; retired in ewe 0.57.1-beta, 2026-12-14 — decision 104)",
     "ewe_web": "0.4.0-beta",
     "plugin_api": 3,
     "addons": {
       "ewe.clipboard": "1.3.0",
-      "ewe.screenshot": "1.1.2",
+      "ewe.screenshot": "1.1.3",
       "ewe.passwords": "1.3.2",
       "ewe.insomnia": "1.0.3",
       "ewe.sysmon": "2.2.0",
@@ -28,14 +28,14 @@
       "ewe.phone": "1.2.2",
       "ewe.mail": "2.0.1",
       "ewe.cast": "1.0.3",
-      "ewe.dock": "1.10.0",
+      "ewe.dock": "1.11.0",
       "ewe.safe": "1.2.1",
-      "ewe.companion": "0.9.1",
+      "ewe.companion": "0.10.0",
       "ewe.slack": "0.4.0",
-      "ewe.switcher": "1.0.1"
+      "ewe.switcher": "1.0.2"
     },
     "ewe_safe": "0.8.0-beta",
-    "ewe_companion": "0.5.1-beta",
+    "ewe_companion": "0.5.2-beta",
     "ewe_apps": "0.11.0-beta",
     "libewe": "0.1.0-alpha.1 (unreleased; apps take it from git by rev: 1f68105 in every app since 2026-12-30)",
     "release_2026_11_19": "the 0.44 wave: ewe 0.44.0-beta, ewe-apps 0.1.0-beta, ewe-settings 0.24.0-beta, ewe-sync 0.17.0-beta, komble 0.23.0-beta, ewe-browser 0.8.4-beta; ewe-os 0.16.0-beta (tags in the Version Ledger)",
@@ -84,7 +84,8 @@
     "release_2026_12_29_gecko_162": "ewe Web on Firefox 162.0.2, released 2026-12-29 ([ewe] publish run 52528414308; no ISO): ewe Web 0.3.1-beta (ewe-web#7, merge f8bbde3; 115 security fixes in Firefox 162 and 162.0.1; the one patch unchanged; sidebar rows open and close by their height; Firefox's newsletter card hidden in Settings; log in ewe-web/docs/UPSTREAM.md)",
     "release_2026_12_29_safe_web": "a new home page and Safe as ewe Web's account manager (decision 106), released 2026-12-29 ([ewe] publish run 52496086785; no ISO): libewe#15 (merge 2f9da52: a frame draws only what its clip sees, 97-119 -> 5.4-5.6 ms in Safe's list; the virtual list eases and glides); ewe-safe 0.7.0-beta (ewe-safe#29, merge 3ee1d91, release run 52486315539: sign_in_with); ewe Web 0.3.0-beta (ewe-web#6, merge f4808af: the home page, no dark dot on Ctrl T's icons, sign in with Google and nine others, passkeys, one-time codes, cards, addresses, the Safe panel on Ctrl Shift X; the engine of 0.2.1-beta, Gecko 161.0.1)",
     "release_2026_12_28_slow_start": "a slow start and a first login leave nothing broken, released 2026-12-28 ([ewe] publish run 52290930377): ewe 0.57.5-beta (ewe#123, merge f9fba30, by release.sh --publish) — wallpaper.sh draws each display once awww query lists it, up to half a minute, tests/ewe-wallpaper-nest-test.sh; eep 0.6.1-beta (eep#11, merge 53d5fcb, release run 52290233998) — eep-refresh.service StartLimitIntervalSec=0 and a 2 s wait, test/refresh-path.sh in CI; ewe-os 0.19.3-beta (ewe-os#29, merge 1466034, ISO run 52309175873, 2641805312 bytes, sha256 1e2c4d0db7c2ffa02cb6c6b4e6f6375ffcdfca0b3b735b3826723ed3e8e8226d; test ISO run 52296872995); site #29",
-    "release_2026_12_30_logo": "a new logo, plain app names, original icons (decision 108), released 2026-12-30 ([ewe] publish runs 52792316503 and 52810278501; ISO run 52816663583): libewe#17 (1f68105); ewe 0.59.0-beta (ewe#125, merge 890afd3, by release.sh --publish) with ewe.dock 1.10.0 (ewe-plugin-dock#11) and seven plugin patch versions, then ewe 0.59.1-beta (ewe#126, merge ecb2124: the wallpapers, the boot loop for Plymouth's two seconds a round); komble 0.30.0-beta (#35), ewe-settings 0.30.0-beta (#39), ewe-sync 0.20.0-beta (#25), ewe-apps 0.11.0-beta (#19), ewe-mail 0.4.0-beta (#5), ewe-mobile 0.4.0-beta (#9), ewe-safe 0.8.0-beta (#32), ewe Web 0.4.0-beta (ewe-web#9), eep 0.7.0-beta (#12), ewe-companion 0.5.1-beta (#13), ewe-cast 0.13.1-beta (#7); ewe-os 0.20.0-beta (ewe-os#31, merge 54309dc); site prj786.github.io#32 (ad99c40) (tags in the Version Ledger)"
+    "release_2026_12_30_logo": "a new logo, plain app names, original icons (decision 108), released 2026-12-30 ([ewe] publish runs 52792316503 and 52810278501; ISO run 52816663583): libewe#17 (1f68105); ewe 0.59.0-beta (ewe#125, merge 890afd3, by release.sh --publish) with ewe.dock 1.10.0 (ewe-plugin-dock#11) and seven plugin patch versions, then ewe 0.59.1-beta (ewe#126, merge ecb2124: the wallpapers, the boot loop for Plymouth's two seconds a round); komble 0.30.0-beta (#35), ewe-settings 0.30.0-beta (#39), ewe-sync 0.20.0-beta (#25), ewe-apps 0.11.0-beta (#19), ewe-mail 0.4.0-beta (#5), ewe-mobile 0.4.0-beta (#9), ewe-safe 0.8.0-beta (#32), ewe Web 0.4.0-beta (ewe-web#9), eep 0.7.0-beta (#12), ewe-companion 0.5.1-beta (#13), ewe-cast 0.13.1-beta (#7); ewe-os 0.20.0-beta (ewe-os#31, merge 54309dc); site prj786.github.io#32 (ad99c40) (tags in the Version Ledger)",
+    "release_2026_12_30_glass": "glass everywhere, a click you feel, icons that answer (decisions 109 and 110), released 2026-12-30 ([ewe] publish run 52827932877; no ISO): ewe 0.60.0-beta (ewe#127, merge a272907) with ewe.dock 1.11.0 (#12), ewe.companion 0.10.0 (#13), ewe.switcher 1.0.2 (#2), ewe.screenshot 1.1.3 (#3); ewe-settings 0.31.0-beta (#40, 3de5f7f); ewe-companion 0.5.2-beta (#14, 5128c99) (tags in the Version Ledger)"
   },
   "repos": [
     {
@@ -2186,6 +2187,17 @@
     "app_icons": "no drawings of ewe's own: bin/ewe-icons APPS maps each Icon= value to a Papirus icon; packages ship the same ones unpainted (GPL-3.0)",
     "card_names": "eep renames the cards of ewe's packages on machines that have them (ewe Files.eep -> Files.eep), never one the user named",
     "wallpapers": "system/branding/wallpapers (and design/system/assets/Wallpapers): six grounds with the logo in the lower-right corner, white at 2 % (windows) and 3.6 % (head, earring)"
+  },
+  "glass_click_icons": {
+    "decisions": [
+      109,
+      110
+    ],
+    "status": "released 2026-12-30 (ewe 0.60.0-beta, ewe.dock 1.11.0, ewe.companion 0.10.0, ewe.switcher 1.0.2, ewe.screenshot 1.1.3, ewe-settings 0.31.0-beta)",
+    "glass": "desktop.theme.bar_opacity drives every shell surface: bar, dock and lock card at Theme.barAlpha, panels at Theme.panelAlpha (never under 0.5) through the surface* roles; dialogs, Welcome and the Overview use Theme.solidRaised/solidOverlay/solidSunken",
+    "blur": "generated/user.lua: ewe-bar-blur for ^quickshell:.*$, then ewe-no-layer-blur for the solid layers; no plugin rule",
+    "click": "ewe-cursor build --theme T --size N | show (JSON, exit 0) -> ~/.config/quickshell/cursor-theme.json {theme, size, rest, press}; Hyprland global ewe:pointer-click; [desktop.cursor] click_effect (default true)",
+    "icon_parts": "ewe-icons MOTION -> Ewe-<hash>/parts/ + icon-theme.json motion; Shell.iconParts(source); drawn by ewe.dock's LiveIcon.qml; the whole icon is never scaled"
   },
   "scheme_icons": {
     "decision": 107,

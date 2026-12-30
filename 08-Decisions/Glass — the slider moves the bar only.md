@@ -8,7 +8,9 @@ up: "[[Decision Index]]"
 
 # Glass: the slider moves the bar, the dock and the lock card only (D13)
 
-**Decided 2026-10-10** (released in ewe 0.25.1-beta).
+**Decided 2026-10-10** (released in ewe 0.25.1-beta). **Amended 2026-12-30** by
+[[Glass Everywhere — one slider, every surface]] (109): every panel follows the slider now, never
+under 50 %. The rest of the table below stands.
 The user's words: *"glass and transparency level works weirdly."*
 
 What was weird, and what it is now:
@@ -25,10 +27,9 @@ What was weird, and what it is now:
 | the slider snapped back on release; 1–9 % was "Glass" with no blur; Glass on always reset to 80 | the released value holds until the write lands; range 10–100; Glass on returns to your last level |
 | `ewe-conf` and `ewe-theme` disagreed on truthiness (`1.0`, `"yes"`) | one rule (`_on` / `_truthy`) |
 
-> **Build guard:** only `barGround`/`dockGround` (and the lock card) take
-> `barAlpha`; any other surface that wants glass uses
-> `glassBase`/`glassRaised`. *Breaks if violated:* the Overview and widgets
-> follow a slider labelled "Bar opacity".
+> **Build guard (until 109):** only `barGround`/`dockGround` (and the lock card) take
+> `barAlpha`. Since 109 panels take `panelAlpha` through the `surface*` roles; the
+> Overview stays solid and desktop widgets keep `glassBase`/`glassRaised`.
 
 ## Related
 

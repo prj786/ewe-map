@@ -24,7 +24,7 @@ schema = 1
   tint_borders = true
   window_transparency = false     # bool (unfocused windows at 0.97; no effect while app_blur is on)
   avatar_shape = "circle"
-  bar_opacity = 100              # 0..100 → Theme.barAlpha (bar, dock, lock card only — D13); 10–99 adds blur + layer rule + a no_blur window rule unless app_blur
+  bar_opacity = 100              # 0..100 → Theme.barAlpha (bar, dock, lock card) and, never under 50, Theme.panelAlpha (every panel — 109, 0.60); 10–99 adds blur + two layer rules + a no_blur window rule unless app_blur
   app_blur = false               # every WINDOW at 85 % + blur (fixed, not a slider; off where EWE_NO_BLUR=1)
   [desktop.theme.schemes]        # user schemes (Base24 + accent), builtins ewe-dark / ewe-light
 
@@ -40,6 +40,7 @@ schema = 1
 [desktop.cursor]                 # 0.42, domain `theme` → user-theme.json cursorSize/cursorColor → colorscheme.sh
   size = 24                      # 24 | 36 | 48 | 60 | 72 | 96 (the sizes Mocu draws; others refused)
   color = "auto"                 # auto (white on dark, black on light) | white | black
+  click_effect = true            # 0.60 (110): the pointer shrinks a little under a click → user-theme.json cursorClick
 
 [desktop.game]                   # 0.42; since 0.57 its own domain `game` → user-theme.json gameLevel/gameAuto/gameCloseApps/
                                  #   gameDisplay/gameFullscreen/gameFpsCap ONLY — no theme rebuild, no Hyprland reload mid-game
