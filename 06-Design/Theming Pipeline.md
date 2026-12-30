@@ -41,7 +41,11 @@ flowchart LR
 - **Accent ramp** — accent roles and the `ewellow-*` scale are generated
   from the pick; `on-accent` flips black/white to hold 4.5:1. `ewellow`
   (#eeb407) stays the brand colour for logo/installer/wallpapers.
-- **Glass** ([[Glass — the slider moves the bar only]], 2026-10-10) —
+- **Glass, from ewe 0.60** ([[Glass Everywhere — one slider, every surface]]): `Theme.surface*` answer
+  translucent at `panelAlpha` (= `barAlpha`, at least 0.5) while Glass is on, `solid*` keep the plain
+  values, and `ewe-bar-blur` covers every `quickshell:` layer but the solid ones. The tokens did
+  not change; Theme.qml does it.
+- **Glass before that** ([[Glass — the slider moves the bar only]], 2026-10-10) —
   `glass-base`/`glass-raised` are the Glass *material* at `opacity-glass`
   (0.8) whatever the bar slider says (the Overview, desktop widgets, the
   Tauri apps' `--glass-*`); `surface.bar_alpha` carries `bar_opacity` and
@@ -97,6 +101,10 @@ Helium is still installed).
 `~/.local/share/icons/Ewe-<hash>` and gives GTK, Qt and KDE that name; Reversal goes. The tokens
 are its only input, so a scheme, an accent and light or dark all repaint the icons. See
 [[Icons Follow the Scheme — Papirus, painted by ewe-icons]].
+
+**Layers and pointers, from ewe 0.60** ([[A Click You Feel, Icons That Answer]]): `ewe-icons` also
+writes the moving parts of 17 icons to `Ewe-<hash>/parts/`, and `colorscheme.sh` ends by starting
+`bin/ewe-cursor`, which draws the pointer's two click themes from the chosen Mocu.
 
 ## Wallpaper backends (per file type, picked automatically)
 

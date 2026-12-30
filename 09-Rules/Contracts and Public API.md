@@ -33,6 +33,9 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **Files** (`ewe-files-app`, zbus) — not claimed while Nemo still owns it | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
 | `~/.config/quickshell/user-theme.json` | shell + ewe-settings (atomic, merged) | shell | no — shared, merge both sides |
 | `~/.config/quickshell/icon-theme.json` | `ewe-icons` (0.58, atomic) | shell `Globals.appIconPath` / `iconPath` / `themedIcon` (plugins: the same on `Shell`), Files' app cards; libewe watches it. `{theme, dir, apps, places, mimetypes, devices, status}` — per machine, never synced | no |
+| `icon-theme.json` → `motion` + `Shell.iconParts(source)` (0.60) | `ewe-icons` | the dock's `LiveIcon.qml`, any plugin: `[{ source, moveX, moveY, turn, atX, atY, then, thenX, thenY }]`, `[]` for a still icon | no — additive, check `("iconParts" in Shell)` |
+| `~/.config/quickshell/cursor-theme.json` (0.60) | `ewe-cursor` (atomic) | shell `PointerClick.qml`. `{theme, size, rest, press}` — per machine, never synced | no |
+| Hyprland global `ewe:pointer-click` (0.60) | `hyprland.lua` (every mouse button, `non_consuming`) | shell `PointerClick.qml` | the name is public API |
 | `~/.config/quickshell/animations.json` | ewe-settings (source of truth) | shell `Theme.dur*/ease` on reload | no |
 | `~/.config/quickshell/window-rules.json` | ewe-settings | shell | no |
 | `~/.config/quickshell/display-profiles.json` | ewe-settings | shell `HyprMon` | no |
