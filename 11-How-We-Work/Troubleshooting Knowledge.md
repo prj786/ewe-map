@@ -2711,6 +2711,12 @@ From the owner's Dota 2 report and the wave that answered it ([[Games Behave Lik
 - `hyprctl setcursor` reads the whole theme on the compositor's main thread: about 30 ms for Mocu
   at 48 px. Anything that changes the pointer often needs a trimmed theme (`bin/ewe-cursor`).
 
+## A shadow in an SVG changes the drawing's own colours (2027-01-01, librsvg)
+
+- A shape sent through `feDropShadow` came out `#0d0d0d` instead of `#0b0a08`;
+  `color-interpolation-filters="sRGB"` did not help. Draw the shadow from a copy of the shape and the
+  shape itself outside the filter (`ewe-cursors/build.py`, `Pen.svg`).
+
 ## Related
 
 - [[Testing and QA]] · [[Development Loops]] · [[Rules of the House]] ·

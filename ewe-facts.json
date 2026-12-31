@@ -2218,6 +2218,13 @@
     "click": "ewe-cursor build --theme T --size N | show (JSON, exit 0) -> ~/.config/quickshell/cursor-theme.json {theme, size, rest, press}; Hyprland global ewe:pointer-click; [desktop.cursor] click_effect (default true)",
     "icon_parts": "ewe-icons MOTION -> Ewe-<hash>/parts/ + icon-theme.json motion; Shell.iconParts(source); drawn by ewe.dock's LiveIcon.qml; the whole icon is never scaled"
   },
+  "own_cursors": {
+    "decision": 113,
+    "status": "built 2027-01-01, not released: prj786/ewe-cursors v0.1.0-beta is private until the owner says public; ewe#129 (0.62.0-beta), ewe-settings#42 (0.33.0-beta) and ewe-repo#16 are open",
+    "package": "ewe-cursor-theme (repo prj786/ewe-cursors): Ewe-White, Ewe-Black (Delta Sight), Ewe-Facet-White, Ewe-Facet-Black (Facet Spine); Xcursor only",
+    "key": "desktop.cursor.theme = mocu (default) | delta-sight | facet-spine -> user-theme.json cursorTheme -> colorscheme.sh, which keeps Mocu where the theme is not installed",
+    "source": "ewe-cursors/build.py draws every size for itself; check.py reads the result back"
+  },
   "scheme_icons": {
     "decision": 107,
     "status": "released 2026-12-29 in ewe 0.58.0-beta + ewe-apps 0.10.0-beta",
