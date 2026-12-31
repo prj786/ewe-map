@@ -29,7 +29,7 @@ ewe-mail#2) — **every app of RFC-014's list is on libewe** (the table:
 (`6fbf2a1`: `transfer::attach`/`detach` public, a browser's link from a uri-list); Settings
 0.29.1, Sync 0.19.1 and Komble 0.29.1 moved to `ddb04cb` for it (below).
 
-## The pins (2026-12-30)
+## The pins (2027-01-01)
 
 Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io]` line
 (`iced_tiny_skia`, `clipboard_wayland`, and `softbuffer` where used), names **the same rev**.
@@ -37,12 +37,17 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 | app | version | libewe rev |
 |---|---|---|
 | Files · Viewer · Player | ewe-apps 0.11.0-beta | `1f68105` (#17) |
-| Settings | 0.30.0-beta | `1f68105` |
-| Sync | 0.20.0-beta | `1f68105` |
+| Settings | 0.32.0-beta | `ebc2c5f` (#18) |
+| Sync | 0.21.0-beta | `ebc2c5f` |
 | Komble | 0.30.0-beta | `1f68105` |
 | Safe's window | 0.8.0-beta | `1f68105` |
 | Mobile | 0.4.0-beta | `1f68105` |
 | Mail | 0.4.0-beta | `1f68105` |
+
+**What the account sends is data (2027-01-01, #18, `ebc2c5f`, merged as `d5059db`).** The Rust
+`ewe-conf` checks every value it generates files from and holds commands another computer added
+(decision 111). Only Settings and Sync moved: they are the apps this matters for, and they need ewe 0.61
+beside them.
 
 **The logo in parts (2026-12-30, #17, merged as `1f68105`).** The mark is a body and a head, and the
 head takes the accent; `SideNav::app(icon)` puts the app's own icon where the sheep was (decision

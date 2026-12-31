@@ -612,7 +612,7 @@ must point at the new path). The `cast` IPC target is an alias of
 - **"Open a folder" opens a terminal.** Before 2026-10-14 it used
   `xdg-open`, which follows `inode/directory` and fell to kitty where
   nothing was set. It now launches the default file manager (`xdg-mime
-  query default inode/directory`), else Nemo.
+  query default inode/directory`), else Files.
 - **"I won't run …" in the chat.** `shell::assess` refused it: a machine
   killer, a partial upgrade, or a hand write to ewe.conf / `generated/`.
   The reason is in the line; the safe way (`sudo pacman -Syu`, `ewe-conf
@@ -1236,11 +1236,23 @@ the REAL power profile, stop the REAL ewe Sync and kill the REAL browser.
   `…_NSEC=600000000000`, `WEBKIT_GST_ENABLE_HLS_SUPPORT=1`,
   `WEBKIT_GST_ENABLE_DASH_SUPPORT=1` (only if unset). MPEG-4 Part 2, WMV/WMA, ALAC, AC-3,
   DTS need `gst-libav`: `gst-inspect-1.0 avdec_h264` is phase 90's codec check.
-- **"Show in folder" from another app opens Nemo, not ewe Files:** Nemo still owns D-Bus
-  `org.freedesktop.FileManager1` while installed — ewe Files does not fight for the name
-  (stderr `FileManager1 not claimed`). Remove the old apps once after the upgrade:
-  `sudo pacman -Rns nemo engrampa imv zathura zathura-pdf-mupdf mpv-mpris mpv-uosc-git`
-  (keep `mpv`: `mpvpaper`).
+- **"Show in folder" from another app opens Nemo, not Files:** while Files is closed nobody owns D-Bus
+  `org.freedesktop.FileManager1`, and D-Bus starts the program registered for it: Nemo, on a computer
+  that had ewe before 0.44. Since ewe 0.61 `ewe-show-in-files` answers per user; check
+  `~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service`. `ewe-tidy review` removes the
+  old apps ([[One Files — what nothing uses goes]]).
+- **A start-up app or shortcut works on one computer and not on another** (ewe 0.61): it came
+  with the account and is held. `ewe-conf held` lists it, `ewe-conf allow --all` or Settings → Startup
+  apps lets it in ([[The Account Sends Data, Never Code]]).
+- **`<b>` or an empty gap in a title, a song, a file name:** a QML `Text` without `textFormat` guesses,
+  reads HTML and fetches its pictures. Say `Text.PlainText`; the shell's `Text*` components do. And a
+  notification server that draws plain text must not claim `bodyMarkupSupported`: apps then escape
+  their text and "Q&A" arrives as "Q&amp;A".
+- **An app ignores Geist though `fc-list` shows it:** it reads the font folders itself and cannot open a
+  woff2 (Zed: `failed to load font … no font found` in `~/.local/share/zed/logs/Zed.log`). The TTF cuts
+  in `dotfiles/quickshell/fonts/geist-ttf/` are for those.
+- **pacman's "Required By" is not an answer to "can this go?":** it names every package that needs any
+  of the things this one provides. Ask `pacman -Rsp --print-format %n <names>`.
 - **A PDF still opens in Zathura after the upgrade:** the one-time take-over
   (`_mime_take`) moves only an explicit default that *is* the old app and only once —
   marker `~/.local/state/ewe/default-apps-0.44.done`; delete it and run `ewe-setup`

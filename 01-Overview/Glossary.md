@@ -45,7 +45,7 @@ Terms as the project itself uses them.
 | **WebDAV `If-Match`** | the server-side conflict guard `ewe-conf push` uses: a racing write is rejected by the server itself. |
 | **greetd** | the login manager; ewe runs `greetd → cage → Quickshell greeter`. |
 | **Plymouth** | the boot splash; ewe's is silent: one square that splits into the logo, in a loop. |
-| **the logo** | a ewe of tiled windows: the tiles are the desktop, the head is ewe itself (in the accent), the earring is plugins — [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]. |
+| **the logo** | a ewe of tiled windows, and a character: the windows are calm, the head (in the accent) has a mind of its own, the earring is open to more, the lines underneath have nothing to hide — [[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]. |
 | **archiso** | the tooling that builds ewe's live/install ISO (profile derives from releng v89). |
 | **archinstall** | the guided installer `ewe-install` wraps for disks/locale/users/bootloader. |
 | **PKGBUILD** | the Arch package recipe; Komble shows you it before building from AUR. |

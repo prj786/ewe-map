@@ -60,6 +60,11 @@ optional — so "Browse its files" failed on every machine. This is an
 the list, and it serves any remote folder, not one plugin. Do not move it
 back out.
 
+## What the upgrade left behind (2026-12-31)
+
+A diet of the lists changes new installs only: a computer that had ewe before keeps every package.
+`packages/retired.list` and `ewe-tidy` close that ([[One Files — what nothing uses goes]]).
+
 ## Not taken
 
 Splitting `ewe` into `optdepends` groups (Komble + `requires` already give

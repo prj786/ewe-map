@@ -30,7 +30,7 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `/etc/dconf/db/ewe.d/` + `/etc/dconf/profile/user` (0.43 on package installs) | phase 30 **and** `packaging/ewe.install` (profile only when absent or `system-db:ewe`) | GSettings (Nemo terminal, Files defaults, Engrampa) | yes — a user value in the user db wins |
 | `~/.config/mimeapps.list` `[Default Applications]` | the user (Settings → Default apps, `xdg-mime`); `ewe-setup` / phase 60 **seed only** where no working explicit choice exists (`_mime`: `ewe-files-app.desktop` folders + archives, `ewe-viewer.desktop` PDF/EPUB/comics/office/csv/pictures, `ewe-player.desktop` video + audio — 0.44) | GIO, every app, the shell's launcher | no — a user value wins; the one-time `_mime_take` (nemo/engrampa/imv/zathura/mpv → the ewe app) runs once behind `~/.local/state/ewe/default-apps-0.44.done` ([[ewe's Own Apps — Files, Player, Viewer]]) |
 | `~/.local/state/ewe/default-apps-0.44.done` (0.44) | `ewe-setup` / phase 60 | themselves | the migration marker — local, **never synced**; delete it to re-run the take-over |
-| D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **Files** (`ewe-files-app`, zbus) — not claimed while Nemo still owns it | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
+| D-Bus `org.freedesktop.FileManager1` at `/org/freedesktop/FileManager1` (0.44) | **Files** (`ewe-files-app`, zbus) ; while Files is closed `ewe-show-in-files` answers (a user unit + `~/.local/share/dbus-1/services/`, ewe 0.61) and opens Files or the file manager you chose; before it, D-Bus started Nemo | every app's "Show in folder" (`ShowFolders`, `ShowItems`, `ShowItemProperties`) | the name is a freedesktop contract; Files answers with `--folders` / `--select=` / `--properties` windows ([[ewe-apps]]) |
 | `~/.config/quickshell/user-theme.json` | shell + ewe-settings (atomic, merged) | shell | no — shared, merge both sides |
 | `~/.config/quickshell/icon-theme.json` | `ewe-icons` (0.58, atomic) | shell `Globals.appIconPath` / `iconPath` / `themedIcon` (plugins: the same on `Shell`), Files' app cards; libewe watches it. `{theme, dir, apps, places, mimetypes, devices, status}` — per machine, never synced | no |
 | `icon-theme.json` → `motion` + `Shell.iconParts(source)` (0.60) | `ewe-icons` | the dock's `LiveIcon.qml`, any plugin: `[{ source, moveX, moveY, turn, atX, atY, then, thenX, thenY }]`, `[]` for a still icon | no — additive, check `("iconParts" in Shell)` |
@@ -43,6 +43,9 @@ plugins, and cloud services bind to. Renaming or reshaping any of these is a
 | `~/.config/quickshell/startup-apps.json` | ewe-settings | `autostart.sh` (jq) | no |
 | `~/.config/ewe/cloud.json` | `ewe-cloud` | ewe-sync, shell | no |
 | `~/.local/state/ewe/sync.json` | `ewe-conf` | the sync conflict rule — `id`, `remote_modified`, `remote_machine`, `machine_id`, `local_synced_at`, and since D12 `sha256` (bytes last pushed/pulled), `pending` (uploads in flight), `checked`, `adopted` ([[Sync Conflicts Are About Content]]) | no |
+| `~/.local/state/ewe/commands-allowed.json` (ewe 0.61) | `ewe-conf` | the commands somebody at this computer said yes to: `{startup, keybinds, told}`, 0600, never synced; absent = what is in the file now is allowed, unreadable = nothing is ([[The Account Sends Data, Never Code]]) | no |
+| `~/.config/quickshell/startup-apps.json` → `held` (ewe 0.61) | `ewe-conf` | an entry another computer added: `enabled: false, held: true` until allowed; a page that writes the list back keeps the mark | yes — generated |
+| `~/.local/state/ewe/tidy-offered.json` (ewe 0.61) | `ewe-tidy offer` | the package names already asked about | no |
 | `~/.local/state/ewe/plugin-boots.json` | `ewe-plugin` | crash guard | no |
 | `$XDG_RUNTIME_DIR/ewe/game.json` (0.42) | `ewe-game` only (atomic, under `game.json.lock`) | shell `GameMode.qml` (FileView), Shaun's hub (`game_mode` in the snapshot), Settings through `ewe-game status` | yes — `on`, `level`, `reasons` (manual / window / gamemode), `steps`, `undo`; tmpfs, gone at power-off — [[Game Mode — one, owned by the desktop]] |
 | `~/.config/gamemode.ini` (0.42) | `ewe-game setup` while its first line is `; ewe-game setup` | gamemoded | no — delete the first line to keep your own edits; `setup --force` replaces a file of yours |
@@ -454,6 +457,16 @@ instead of `tauri-plugin-single-instance` — callers still just run the
 binary; the view prefs live in `$XDG_STATE_HOME/ewe-files-app/prefs.json`. **Packaging:**
 `ewe-apps` depends gain `gstreamer`, `gst-plugins-base-libs`, `glib2`,
 `wayland`, `libxkbcommon`, `poppler-glib`, `cairo`.
+
+### `ewe-conf held` · `allow`, `ewe-tidy` (ewe 0.61)
+
+- **`ewe-conf held [--ask]`** → `{ok, held: [{kind, name, command}]}`: what another computer added and
+  waits here; `--ask` also sends the notification. **`ewe-conf allow <command> | --all`** says yes and
+  applies it.
+- **`ewe-tidy list | review | offer`** → `{ok, packages: [{name, why, size}], size, command}`: what an
+  older ewe left installed. `review` opens pacman's question in a terminal, `offer` asks once per set.
+- **`sync-folders.json` gains `waiting[]`** (ewe-sync): folder pairs that wait for a yes. They are not
+  in `folders`, which Files lists.
 
 ### `ewe-conf sync-status` (D12)
 

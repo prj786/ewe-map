@@ -25,6 +25,15 @@ gnome-keyring PAM integration. Treat it accordingly until it stabilises.
    passwords on the command line (the App Store uses a **0700
    `SUDO_ASKPASS` helper** under `$XDG_RUNTIME_DIR`).
 
+## The account — what a report about it should look at
+
+**Writing the account's copy of `ewe.conf` must never run something, or read files, on your computer**
+([[The Account Sends Data, Never Code]], ewe 0.61). In scope: a value that gets out of its
+quotes in anything `ewe-conf`, Settings or the shell generates; a command or a sensitive folder from
+the account that starts without a yes on this computer; the account's password reaching another
+server; text from outside drawn as anything but text. The test that holds it:
+`ewe/tests/ewe-conf-untrusted-test.sh`.
+
 ## Remote (RFC-009) — what a report about it should look at
 
 A shared computer runs a **per-user sshd** (`ewe-remote-sshd.service`,

@@ -15,7 +15,7 @@ The main repo's anatomy (the other repos follow the same family pattern:
 flowchart TB
     ROOT["ewe/"] --> BIN["bin/ — the CLI tools<br/>ewe-conf · ewe-plugin · ewe-auth<br/>ewe-drive · ewe-setup · ewe-share-picker"]
     ROOT --> DOT["dotfiles/<br/>hypr/ (Lua config, SHORTCUTS.md)<br/>+ other app dotfiles"]
-    ROOT --> SYS["system/<br/>branding · greeter · greetd · plymouth ·<br/>pam.d · dconf · nemo-actions · udev · …"]
+    ROOT --> SYS["system/<br/>branding · greeter · greetd · plymouth ·<br/>pam.d · dconf · files · udev · …"]
     ROOT --> PH["phases/<br/>00-preflight → 90-postcheck<br/>(installer phase scripts)"]
     ROOT --> PACKAGES["packages/<br/>common.list · dev.list · gaming.list ·<br/>aur.list · patched/"]
     ROOT --> PACKAGING["packaging/ — PKGBUILD, package plumbing"]
