@@ -92,6 +92,9 @@ flowchart TB
   `kdeconnect-state.json`, `mail-state.json`, `google-mail.json`,
   `ssh-browse/`) so an upgrade loses nothing; new plugin-private state goes
   in the injected `stateDir` (`~/.local/state/ewe/plugins/<id>/`).
+- **`commands-allowed.json`** and **`tidy-offered.json`** in `~/.local/state/ewe/` (ewe 0.61) are
+  this computer's own answers and must never sync: which commands from the account may run here, and
+  which leftover packages were already asked about.
 - **`addons-migrated`** is per machine — it must never move into `ewe.conf`
   ([[Add-ons — one-time migration for upgraders]]). The same goes for
   **`~/.local/state/ewe/default-apps-0.44.done`** (0.44): the marker of the

@@ -80,6 +80,10 @@ rest of the file**.
   Georgian** next, and **Georgian is NEVER uppercased** (small headers are
   the `overline` style: letters spaced, case unchanged).
 - kitty gets the Nerd PUA mapped to Symbols Nerd Font Mono.
+- **Zed cannot read a woff2** (ewe 0.61): its text engine takes TTF and OTF, so it drew a face
+  of its own while `settings.json` said Geist. `fonts/geist-ttf/` holds the static cuts (libewe's);
+  `fonts.conf` lists the folder, which is what Zed reads, and rejects its files for fontconfig, so
+  Qt, GTK and kitty keep the variable fonts.
 - `mono-numeric` for values that change in place (clock, battery).
 
 ## Toolkit writing (`colorscheme.sh <mode> [accent]`)
@@ -95,6 +99,14 @@ in `theme-tokens.json` (light mode since 2026-10-14: adw-gtk3,
 prefer-light, Reversal light, Zed `appearance: light` with the scheme's
 hues; ewe browser reads the tokens itself; Helium's light frame while
 Helium is still installed).
+
+**No colour from outside the scheme** (owner, 2026-12-31: "i want zed and kitty to be following ewe
+color schemes, so we shouldnt be creating new colors"; built, not released): kitty gets every colour it
+has (the sixteen, cursor, selection, links, borders, tabs, marks) and Zed a whole theme of its own
+(`Ewe`: surfaces, text, borders, syntax, git, the terminal), all roles and palette entries of the
+scheme. The prompt names the terminal's sixteen colours instead of holding hex values; `bat` and fzf
+use them (`BAT_THEME=ansi`, `--color=16`), micro starts on `simple` where it has no settings yet.
+`tests/ewe-theme-test.sh` fails when a colour in kitty's or Zed's file is not one of the scheme's.
 
 **Icons, from ewe 0.58** (decision 107, 2026-12-29): `colorscheme.sh` runs
 `bin/ewe-icons` after the tokens. It paints Papirus in the scheme's colours into

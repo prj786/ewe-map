@@ -20,11 +20,19 @@ screen's pace), and in the ISO ewe-os 0.20.0-beta (ewe-os#31).
 
 ![the logo, and one round of the boot screen](<../attachments/branding-logo.png>)
 
-| part | drawn as | stands for |
-|---|---|---|
-| the windows | five tiles, almost the same size, one body | the desktop: tiling windows |
-| the head | a plain ewe's head at the body's left, in the **accent** | ewe itself and its own apps; it changes with the theme |
-| the earring | a thin hoop through the ear, seen at an angle | plugins and add-ons: put on, taken off |
+**The logo is a character; every part is a trait** (owner, 2026-12-31: "saying earing means plugins
+is weird, every logo aspect should be making character for ewe, like earings is ewe extensible
+nature").
+
+| part | drawn as | the trait | how ewe shows it |
+|---|---|---|---|
+| the windows | five tiles, almost the same size, one body | **calm** | windows make room for each other; nothing hides, nothing to arrange |
+| the head | a plain ewe's head at the body's left, in the **accent** | **a mind of its own** | it decides, says what it decided, makes its own apps; it wears your accent |
+| the earring | a thin hoop through the ear, seen at an angle | **open to more** | a farm's tag says who owns the sheep, this ring ewe chose itself; complete as it is, made to be added to (plugins, your own ones, any Arch package) |
+| the lines underneath | the construction grid; not in the logo | **nothing to hide** | one readable file, `ewe.conf`, in your own cloud |
+
+Write about the parts as traits. Never "the earring is plugins", "the windows are the desktop": that
+is a legend, not a character.
 
 1. **One drawing for every size**, on a 512 grid (body 360 × 360, gaps of 16, 24 around the head).
    The bold cut is gone. Under 40 real pixels it is one ink: a coloured head stops reading there.

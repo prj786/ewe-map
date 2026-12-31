@@ -20,8 +20,9 @@ centre, lock screen, OSD, a greeter, a silent Plymouth boot — plus, since
 request (dock, Places, music, Insomnia, system monitor, SSH, VPN, phone,
 mail, Cast, clipboard history, screenshots, password fill — [[Plugin System]]).
 
-The logo says it in one picture: tiled windows are the body, the head is ewe itself and its own
-apps, the earring is a plugin ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]).
+The logo is ewe's character in one picture: calm (the windows make room for each other), a mind of
+its own (the head, in your accent), open to more (the earring) and, in the lines it is built on,
+nothing to hide ([[The Logo Is a Ewe of Tiled Windows — plain names, original icons]]).
 
 ## The promises
 

@@ -34,7 +34,7 @@ they need through the `Shell` singleton.
 flowchart TB
     EWE["ewe repo"] --> BIN["bin/ — CLI tools<br/>ewe-conf · ewe-plugin · ewe-auth ·<br/>ewe-drive · ewe-setup · ewe-share-picker"]
     EWE --> DOT["dotfiles/ — Hyprland config<br/>(+ SHORTCUTS.md keymap)"]
-    EWE --> SYS["system/ — greeter · plymouth · pam ·<br/>dconf · nemo-actions · udev · …"]
+    EWE --> SYS["system/ — greeter · plymouth · pam ·<br/>dconf · files · udev · …"]
     EWE --> PH["phases/ — install scripts<br/>00-preflight … 90-postcheck"]
     EWE --> PACK["packages/ — package lists<br/>common · dev · gaming · aur + patched"]
     EWE --> PACKAGING["packaging/ — PKGBUILD etc."]
