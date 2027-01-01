@@ -869,6 +869,43 @@ the shell and every machine's generated `keybinds.lua`:
 The shell's own global shortcut `ewe:logout` (0.43; Super+Ctrl+Q, Ctrl+Alt+Delete) opens
 the Sign out confirmation, beside `ewe:power`.
 
+## Calendar (2027-01-01 — Calendar 0.1.0-beta, for ewe 0.63; built, not released)
+
+Everything here is **added**; nothing renamed (rule 4). The source of truth is
+`ewe-calendar/docs/PLAN.md` (it wins if this one lags). Decision 114
+([[Calendar Owns the Desktop's Calendar]]), [[ewe Calendar]].
+
+- **`ewe-calendar --agenda [--days N] [--cached]`** — **public API: the shell
+  depends on it.** One JSON line, exit 0, no window. N 1–62 (default 14), from
+  today's local midnight. It syncs first (`--cached` does not), within 50 s.
+  `{ok, connected, offline, fetched_at, waiting, accounts:[{source,name,state}],
+  events:[{id,summary,start,end,allDay,location,video,color,calendar,calendarId,
+  source,reminders}]}`. `source` is `nextcloud` | `google` | `local`; `state` is
+  `connected` | `read-only` | `sign-in-again` | `offline`. A timed event has an
+  offset; an all-day one has dates, with the end **exclusive**. Hidden calendars
+  and what already ended today are left out. `connected`: there is an account,
+  or a local calendar with something in it. Wrong arguments:
+  `{ok:false,error}`.
+- **`ewe-calendar --status`** — no network: `{ok,
+  accounts:[{source,name,state,synced}],
+  calendars:[{id,source,name,color,writable,visible}], waiting}`.
+- **Launches:** `--version`; `--new [YYYY-MM-DD[THH:MM]]`; `--date YYYY-MM-DD`;
+  `--open <event id>`; `<file.ics>` (asks which calendar); a second launch hands
+  over to the running window. Package, binary and window class `ewe-calendar`,
+  desktop file `io.github.prj786.ewe-calendar`, opens `text/calendar`.
+- **Calendar ids:** `nextcloud:<folder>`, `google:<calendar id>`, `local:<folder>`;
+  stable, and used in `ewe.conf`.
+- **IPC target `agenda`** (the shell's): `refresh`, which the app calls after a
+  change, and `status`, one JSON line `{source, connected, offline, count,
+  fetched_at}` ([[IPC Verb Reference]]).
+- **`ewe-auth status`** gains `calendar: none|read|full`; personal clients ask
+  for `calendar.events` ([[Auth Broker]]).
+- **Paths:** cache `$XDG_CACHE_HOME/ewe-calendar/calendar.sqlite`, queue
+  `$XDG_STATE_HOME/ewe-calendar/queue.sqlite` (never delete), local calendars
+  `$XDG_DATA_HOME/ewe-calendar/`, lock in `$XDG_RUNTIME_DIR/ewe-calendar/`
+  ([[Storage Map]]).
+- **`ewe.conf`:** `apps.ewe-calendar.*` ([[EWE-CONF Schema Reference]]).
+
 ## Mail (2026-11-27 — Mail 0.1.0-beta, ewe 0.51.0-beta)
 
 Everything here is **added**; nothing renamed (rule 4). The source of truth is

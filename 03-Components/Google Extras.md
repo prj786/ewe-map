@@ -9,7 +9,7 @@ up: "[[Home]]"
 # Google Extras — the optional, BYO-client Google stack
 
 Google is **not the account** (that's Nextcloud, RFC-005) and ewe ships **no
-Google client**. It's an extra: Gmail in the Control Centre and Drive as a
+Google client**. It's an extra: Calendar, Gmail in the Control Centre and Drive as a
 folder — powered by the user's own OAuth client file
 (`~/.config/ewe/oauth-client.json`, type *Desktop app*, Gmail + Drive APIs;
 see `ewe/docs/GOOGLE-CLIENT.md`). ewe-sync → Google says whether the file
@@ -87,6 +87,7 @@ id/secret) — under `~/.config/quickshell/`. The refresh token is keyring-only.
 | openid/email/profile | basic | fine |
 | drive.appdata | non-sensitive | fine |
 | calendar.readonly | sensitive | works, "unverified" warning |
+| calendar.events | sensitive | works, "unverified" warning (personal clients only) |
 | gmail.readonly | **restricted** | **blocked** except ≤100 test users; full = CASA audit |
 
 > **Build guard:** don't promise Gmail for everyone — 100 test-users is the
@@ -112,7 +113,18 @@ accounts no longer take precedence: Gmail and every IMAP account share one
 inbox, in the app and (plugin 2.0.0) in the bar ([[Mail Plugin]]). The
 Gmail bullet above describes plugin 1.x; from 2.0.0 the app does the polling.
 
+## Google in Calendar (for ewe 0.63; built 2027-01-01, not released)
+
+[[ewe Calendar]] reads and **writes** Google Calendar through the same broker. It
+needs the person's own Google client, the **Google Calendar API** enabled in
+their Google Cloud project, and the new scope **`calendar.events`**
+(`calendar.readonly` stays: it lists the calendars). Somebody who connected
+Google before reconnects it once in Sync → Google; until then Google calendars
+are read only and Calendar says so. With the app installed, the shell's own
+Google calendar fetch does not run. Calendar never mails anybody
+(`sendUpdates=none`).
+
 ## Related
 
-- [[Auth Broker]] · [[Account and Sync]] · [[RFC-005 — Nextcloud Account]] ·
+- [[ewe Calendar]] · [[Auth Broker]] · [[Account and Sync]] · [[RFC-005 — Nextcloud Account]] ·
   [[CLI Tools]] · [[Mail Plugin]] · [[ewe Mail]]

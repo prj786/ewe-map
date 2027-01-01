@@ -250,6 +250,17 @@ flowchart TB
 | `/var/cache/eep/local` (1777), `/var/tmp/eep/<uid>` (0700, 0.2) | the local binary cache for patched pieces; each user's private patch scratch space |
 | `/var/lib/eep/opengl-driver` → `/run/opengl-driver` | the Mesa driver farm for Nix apps (root's driver timer) |
 
+## Calendar (ewe-calendar 0.1.0-beta, built 2027-01-01, not released)
+
+| Path | What |
+|---|---|
+| `$XDG_CACHE_HOME/ewe-calendar/calendar.sqlite` | what can be read again from the servers: the events as they were written, ETags, sync tokens. Can be deleted |
+| `$XDG_STATE_HOME/ewe-calendar/queue.sqlite` | changes not sent yet. **Never delete it** |
+| `$XDG_DATA_HOME/ewe-calendar/<name>/<uid>.ics` | the calendars on this computer, one event per file, with `displayname` and `color` files. The person's data |
+| `$XDG_RUNTIME_DIR/ewe-calendar/` | the lock: one sync at a time across the window and `--agenda` |
+
+See [[ewe Calendar]].
+
 ## libewe apps (libewe 0.1.0-alpha.1 — the first: Files, ewe-apps 0.8.0-beta, 2026-12-06; all of RFC-014's apps since 2026-12-14)
 
 | Path | What |
