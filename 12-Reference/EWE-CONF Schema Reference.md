@@ -38,7 +38,7 @@ schema = 1
                                  #   → user-theme.json workspacesMode + `_G.ewe_workspaces_mode = "shared"` in user.lua; hyprctl reload, no theme rebuild
 
 [desktop.cursor]                 # 0.42, domain `theme` → user-theme.json cursorTheme/cursorSize/cursorColor → colorscheme.sh
-  theme = "mocu"                 # 0.62 (113, not released yet): mocu | delta-sight | facet-spine; Mocu where the package is missing
+  theme = "mocu"                 # 0.62 (113): mocu | delta-sight | facet-spine; Mocu where the package is missing
   size = 24                      # 24 | 36 | 48 | 60 | 72 | 96 (the sizes every theme draws; others refused)
   color = "auto"                 # auto (white on dark, black on light) | white | black
   click_effect = true            # 0.60 (110): the pointer shrinks a little under a click → user-theme.json cursorClick

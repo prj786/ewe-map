@@ -12,9 +12,9 @@ up: "[[Decision Index]]"
 to apply ewe dark and light mouse icons to be used. also fix visuals if it needs any … create repo and
 release so i will have it into ewe as usable cursor theme").
 
-**Status: built, not released.** `prj786/ewe-cursors` has `v0.1.0-beta` with its package, and is
-**private**: new repos start private, and making it public is the owner's word. Open and waiting for
-that: ewe#129 (0.62.0-beta), ewe-settings#42 (0.33.0-beta), ewe-repo#16.
+**Released 2027-01-01** ("yes and everything should be bundled in ewe"): `prj786/ewe-cursors` is public, its
+`v0.1.0-beta` is a dependency of ewe 0.62.0-beta (ewe#129), and Settings 0.33.0-beta (ewe-settings#42) has
+the row.
 
 ## What it is
 
@@ -48,8 +48,10 @@ proportions the owner chose (the 1.8 gap, the thin tail, the lean) are as they w
 
 ## Open
 
-- The owner's word on making the repo public, then the release.
 - A real login and upgrade, and the owner's screens.
+- Whether one of the two becomes the default. The owner was asked and did not name one, so Mocu stays.
+- Shaun does not know **Cursor style** yet (`knowledge/howto.md`), and its `scripts/coverage.py` will ask for
+  a decision about the new repo: `ewe-cursors` belongs in `NOT_APPS`.
 - libewe's twin of the schema (`ewe-conf`, `ewe-theme` crates, used by the ewe-shell preview) knows only Mocu.
 
 ## Related

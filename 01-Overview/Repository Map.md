@@ -20,6 +20,7 @@ creates the GitHub remotes and pushes.
 | [`ewe`](https://github.com/prj786/ewe) | the desktop environment + `ewe` package + CLI tools + design system | Hyprland, Quickshell/QML, Bash, Python |
 | [`ewe-os`](https://github.com/prj786/ewe-os) | the distro: archiso profile → live/install ISO | archiso, bash |
 | [`ewe-repo`](https://github.com/prj786/ewe-repo) | the `[ewe]` pacman repository (published to GitHub releases) | pacman, GitHub Actions |
+| [`ewe-cursors`](https://github.com/prj786/ewe-cursors) (public) | ewe's own cursor themes, Delta Sight and Facet Spine; package `ewe-cursor-theme`, a dependency of `ewe` since 0.62 (decision 113) | Python, rsvg-convert, xcursorgen |
 | [`komble-arch`](https://github.com/prj786/komble-arch) | Komble — the software manager | Rust on libewe (iced 0.14) since 0.29.0-beta; Tauri v2 + Svelte 5 before |
 | [`ewe-settings`](https://github.com/prj786/ewe-settings) | the Settings app | Rust on libewe (iced 0.14) since 0.28.0-beta; Tauri v2 + Svelte 5 before |
 | [`ewe-sync`](https://github.com/prj786/ewe-sync) | the account & sync app (RFC-006, ex-"Flock") | Rust on libewe (iced 0.14) since 0.19.0-beta; Tauri v2 + Svelte 5 before |
