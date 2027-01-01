@@ -43,7 +43,7 @@ flowchart TB
 | **`ewe-caldav`** | CalDAV calendar sync for the shell widget | — |
 | **`ewe-mail`** | the IMAP/SMTP accounts and the unread count (the [[Mail Plugin]] stopped calling `status`/`unseen` in 2.0.0); the accounts [[ewe Mail]] reads (many since ewe 0.51.0-beta, 2026-11-27) | `status` · `unseen [--limit N] [--account ID \| --all]` · `accounts` · `login <host> <user> [--port N] [--starttls] [--email E] [--name N] [--smtp-host H] [--smtp-port N] [--smtp-security tls\|starttls] [--smtp-user U]` (password on stdin; tests IMAP and SMTP before storing) · `logout [<id>]` · `set <id> name <v>` · `autoconfig <email>` |
 | **`ewe-icons`** (0.58) | [[Icons Follow the Scheme — Papirus, painted by ewe-icons]] — paints Papirus in the scheme's colours | `build [--force]` · `show` |
-| **`ewe-cursor`** (0.60) | [[A Click You Feel, Icons That Answer]] — draws the pointer's two click themes from the chosen Mocu | `build --theme T --size N` · `show` |
+| **`ewe-cursor`** (0.60) | [[A Click You Feel, Icons That Answer]] — draws the pointer's two click themes from the chosen cursor theme | `build --theme T --size N` · `show` |
 | **`ewe-theme`** | [[Theming Pipeline]] — schemes, tokens, imports | `scheme list/show/apply/import/export/set/from-wallpaper/duplicate/remove` · `set overrides.*` · `build` |
 | **`ewe-bt`** | bluetooth pairing for the Settings app (same as BtAgent) | — |
 | **`ewe-globalshortcuts`** | portal global shortcuts (1Password Quick Access…) | — |

@@ -37,7 +37,7 @@ Apps take libewe from git by rev. Every libewe line, and every `[patch.crates-io
 | app | version | libewe rev |
 |---|---|---|
 | Files · Viewer · Player | ewe-apps 0.11.0-beta | `1f68105` (#17) |
-| Settings | 0.32.0-beta | `ebc2c5f` (#18) |
+| Settings | 0.33.0-beta | `ebc2c5f` (#18) |
 | Sync | 0.21.0-beta | `ebc2c5f` |
 | Komble | 0.30.0-beta | `1f68105` |
 | Safe's window | 0.8.0-beta | `1f68105` |
