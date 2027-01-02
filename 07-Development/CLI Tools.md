@@ -36,11 +36,11 @@ flowchart TB
 |---|---|---|
 | **`ewe-conf`** | [[The One File]] — the only writer | `get` · `set` · `dump` · `import` · `apply` · `push` · `pull` · `path` · `sync-status` |
 | **`ewe-plugin`** | [[Plugin System]] — plugins and the plugins | `add` · `list [--json]` · `info` · **`install <id>`** · **`migrate [--fresh]`** (0.25) · `enable` · `disable` · `update` · `remove` · `restore` · `validate` · `seed` · `path` · `create` · `dev` · `place` · `set` · `get` |
-| **`ewe-auth`** | [[Auth Broker]] — one Google identity for every app | `status` (since 2026-11-27, branch: + `scopes`, `mail: none\|read\|full`; for ewe 0.63, built, not released: + `calendar: none\|read\|full`) · `login [--with-mail]` · `token` · `logout` · `keyring-reset` |
+| **`ewe-auth`** | [[Auth Broker]] — one Google identity for every app | `status` (since 2026-11-27, branch: + `scopes`, `mail: none\|read\|full`; since ewe 0.63: + `calendar: none\|read\|full`) · `login [--with-mail]` · `token` · `logout` · `keyring-reset` |
 | **`ewe-drive`** | your Drive as a folder (optional Google extra) | `setup` · `mount` · `unmount` · `status` |
 | **`ewe-cloud`** | the Nextcloud account tool | `login <server-url> --user <login> --password-stdin` (0.44: the password on stdin, one OCS `getapppassword` request, no redirects — [[Password Sign-in — a reversal]]) · `login <server>` (Login Flow v2, for 2FA/SSO) · `status` · `token` · `avatar` |
 | **`ewe-files`** | mount the account at `~/Nextcloud` (rclone remote from keyring) | `setup` · … |
-| **`ewe-caldav`** | CalDAV calendar sync for the shell widget; from ewe 0.63 (built, not released) used only on a machine without [[ewe Calendar]] | — |
+| **`ewe-caldav`** | CalDAV calendar sync for the shell widget; from ewe 0.63 used only on a machine without [[ewe Calendar]] | — |
 | **`ewe-mail`** | the IMAP/SMTP accounts and the unread count (the [[Mail Plugin]] stopped calling `status`/`unseen` in 2.0.0); the accounts [[ewe Mail]] reads (many since ewe 0.51.0-beta, 2026-11-27) | `status` · `unseen [--limit N] [--account ID \| --all]` · `accounts` · `login <host> <user> [--port N] [--starttls] [--email E] [--name N] [--smtp-host H] [--smtp-port N] [--smtp-security tls\|starttls] [--smtp-user U]` (password on stdin; tests IMAP and SMTP before storing) · `logout [<id>]` · `set <id> name <v>` · `autoconfig <email>` |
 | **`ewe-icons`** (0.58) | [[Icons Follow the Scheme — Papirus, painted by ewe-icons]] — paints Papirus in the scheme's colours | `build [--force]` · `show` |
 | **`ewe-cursor`** (0.60) | [[A Click You Feel, Icons That Answer]] — draws the pointer's two click themes from the chosen cursor theme | `build --theme T --size N` · `show` |
@@ -70,7 +70,7 @@ address open a new message; a second launch tells the running window
 ([[ewe Mail]], [[Contracts and Public API]]).
 
 **`ewe-calendar`** (Calendar; `github.com/prj786/ewe-calendar`, its own package,
-not in `ewe/bin`; built, not released) — `--version`, `--status` and
+not in `ewe/bin`; since ewe 0.63) — `--version`, `--status` and
 `--agenda [--days N] [--cached]` print one JSON line, exit 0 and open no window.
 `--agenda` is the shell's calendar source (**public API**). `--new
 [YYYY-MM-DD[THH:MM]]`, `--date YYYY-MM-DD`, `--open <event id>` and `<file.ics>`

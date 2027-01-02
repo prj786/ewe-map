@@ -28,7 +28,7 @@ dependency**: the full package lists from the ewe repo, plus Komble,
 ewe-settings, ewe-sync, Web ([[ewe-web]], since 0.54; the Electron
 [[ewe-browser]] before it — retired in 0.57.1, which `replaces` it), Mail
 (0.51), Calendar
-(`ewe-calendar`, from 0.63: built, not released — [[ewe Calendar]]) and, since 0.44,
+(`ewe-calendar`, since 0.63 — [[ewe Calendar]]) and, since 0.44,
 `ewe-apps` ([[ewe-apps]]: Files, Player, Viewer), plus prebuilt
 copies of the AUR packages listed in `aur-packages.txt`. **`vulkan-swrast`
 comes first** in the depends so that `zed`'s `vulkan-driver` is claimed by

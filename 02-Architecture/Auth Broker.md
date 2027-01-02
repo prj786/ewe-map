@@ -88,7 +88,7 @@ consumers stay thin.
   or its Reconnect button) to get `full`. Nothing about the token flow, the
   keyring or the refresh token changed.
 
-## The Calendar scope (for ewe 0.63; built 2027-01-01, not released)
+## The Calendar scope (ewe 0.63, released 2027-01-02)
 
 [[ewe Calendar]] adds and changes events, so the calendar scope grew:
 

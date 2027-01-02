@@ -250,7 +250,7 @@ flowchart TB
 | `/var/cache/eep/local` (1777), `/var/tmp/eep/<uid>` (0700, 0.2) | the local binary cache for patched pieces; each user's private patch scratch space |
 | `/var/lib/eep/opengl-driver` → `/run/opengl-driver` | the Mesa driver farm for Nix apps (root's driver timer) |
 
-## Calendar (ewe-calendar 0.1.0-beta, built 2027-01-01, not released)
+## Calendar (ewe-calendar 0.1.0-beta, released 2027-01-02)
 
 | Path | What |
 |---|---|

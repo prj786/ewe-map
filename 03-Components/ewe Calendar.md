@@ -10,11 +10,10 @@ up: "[[Home]]"
 
 `~/Projects/ewe/ewe-calendar` · `github.com/prj786/ewe-calendar` (**public**, GPL-3.0-or-later) ·
 native Rust on [[libewe]] · package, binary and app id **`ewe-calendar`**, desktop file
-`io.github.prj786.ewe-calendar` · people see **Calendar** · **0.1.0-beta built 2027-01-01, waiting for the
-owner's go to release** · decision: [[Calendar Owns the Desktop's Calendar]]
+`io.github.prj786.ewe-calendar` · people see **Calendar** · **0.1.0-beta released 2027-01-02** · decision: [[Calendar Owns the Desktop's Calendar]]
 
 **Nextcloud, Google and on-this-computer calendars in one window.** Read, add, change and delete events.
-It is ewe's eleventh preinstalled app (`ewe` depends on it, meant for ewe 0.63), and the **one source of
+It is ewe's eleventh preinstalled app (`ewe` depends on it, since ewe 0.63), and the **one source of
 the desktop's calendar**.
 
 ## What it does

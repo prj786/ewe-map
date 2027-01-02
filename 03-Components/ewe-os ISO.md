@@ -9,7 +9,7 @@ up: "[[Home]]"
 # ewe-os — the Distro / ISO
 
 `~/Projects/ewe/ewe-os` · [github.com/prj786/ewe-os](https://github.com/prj786/ewe-os) ·
-**0.20.0-beta** released 2026-12-30 (ewe 0.59.1 on it: the installer's new logo, the boot screen as the logo's animation, plain names — ewe-os#31, merge `54309dc`, ISO run 52816663583); before it **0.19.3-beta** 2026-12-28 (0.19.2 built again with ewe 0.57.5 and eep 0.6.1: the live session has its wallpaper on a slow start and eep's watcher survives the first login; the installer unchanged — ewe-os#29, merge `1466034`, ISO run 52309175873); before it **0.19.2-beta** the same day (0.19.1 built again: the live session has ewe 0.57.4 and Mail 0.3.0; the installer unchanged — ewe-os#28, merge `70ff861`, ISO run 52266853088); before it **0.19.1-beta** 2026-12-18 (the same rebuild for ewe-apps 0.9.2 and Komble 0.29.3 — ewe-os#27, merge `a653287`, ISO run 50311613250) and **0.19.0-beta** 2026-12-14 (the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, Settings 0.29.2, Sync 0.19.2 and Dock 1.7.2 — built after the `[ewe]` publish: every new install has ewe's ten apps, Web is the only browser, the installer wears ewe's design system and 28 UI bugs are fixed — ewe-os#25, merge `4af3034`, ISO run 49307521638, [[Every New Install Has ewe's Apps — ewe Browser retired]]); before it **0.18.0-beta** 2026-11-27 (the ISO for ewe 0.50.2: the live overlay cannot fill, ewe's own login screen, Mobile on the Apps screen, `vm.sh up --video` — ewe-os#24) and **0.17.0-beta** 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
+**0.21.0-beta** released 2027-01-02 (ewe 0.63 on it: Calendar is the eleventh app of every install; the live session sees all its fonts — ewe-os#32, merge `a5a7b74`, ISO run 53234062077); before it **0.20.0-beta** 2026-12-30 (ewe 0.59.1 on it: the installer's new logo, the boot screen as the logo's animation, plain names — ewe-os#31, merge `54309dc`, ISO run 52816663583); before it **0.19.3-beta** 2026-12-28 (0.19.2 built again with ewe 0.57.5 and eep 0.6.1: the live session has its wallpaper on a slow start and eep's watcher survives the first login; the installer unchanged — ewe-os#29, merge `1466034`, ISO run 52309175873); before it **0.19.2-beta** the same day (0.19.1 built again: the live session has ewe 0.57.4 and Mail 0.3.0; the installer unchanged — ewe-os#28, merge `70ff861`, ISO run 52266853088); before it **0.19.1-beta** 2026-12-18 (the same rebuild for ewe-apps 0.9.2 and Komble 0.29.3 — ewe-os#27, merge `a653287`, ISO run 50311613250) and **0.19.0-beta** 2026-12-14 (the ISO for ewe 0.57.1 with Komble 0.29.2, ewe-apps 0.9.1, Settings 0.29.2, Sync 0.19.2 and Dock 1.7.2 — built after the `[ewe]` publish: every new install has ewe's ten apps, Web is the only browser, the installer wears ewe's design system and 28 UI bugs are fixed — ewe-os#25, merge `4af3034`, ISO run 49307521638, [[Every New Install Has ewe's Apps — ewe Browser retired]]); before it **0.18.0-beta** 2026-11-27 (the ISO for ewe 0.50.2: the live overlay cannot fill, ewe's own login screen, Mobile on the Apps screen, `vm.sh up --video` — ewe-os#24) and **0.17.0-beta** 2026-11-21 (the ISO for ewe 0.47: the installer asks your language first, apps for day one — ewe-os#22, [[Language First — the installer asks in your words]]); before it **0.16.0-beta** 2026-11-19 (the ISO for ewe 0.44, the trim, ewe-os#21) and **0.15.0-beta** 2026-11-01 (the ISO for ewe 0.37: the installer signs you in — *Your ewe account*, ewe-os#19); before it **0.14.0-beta** released 2026-10-23 (the ISO for ewe 0.35: all 16 plugins in the installer, ewe-os#18; before it 0.13.0-beta on 2026-10-04, the ISO for ewe 0.25's plugins, ewe-os#15; distro has its own version line; the DE's `ewe` package has another)
 
 The distro layer: the **archiso profile** that builds the live/install ISO.
 The DE, apps and packaging live in their own repos — this one turns them
@@ -176,10 +176,11 @@ the dev mock at 900×640 and others) and the QEMU pass:
   "Virtual disk … 40 GB"; the installer's window has its own icon in the
   dock; plugin descriptions and app names are whole; the language list fills
   the window;
-- the Apps screen names ewe's ten apps in one line (no *From ewe* tiles);
+- the Apps screen names ewe's apps in one line (ten; eleven with Calendar since
+  0.21; no *From ewe* tiles);
   the Summary's *ewe's apps* row repeats it.
 Checks: `installer/tests/ui-test.mjs` (Your login's checks, a disk's words,
-the step names, new), `firstparty-test.mjs` (all ten apps, none twice, no
+the step names, new), `firstparty-test.mjs` (all eleven apps, none twice, no
 ewe Browser; against the `ewe` `.PKGINFO`), `helper-test.sh` (guards
 `webkit2gtk-4.1` in the list); the dev mock answers every screen
 (`npm run dev`, `?mock&step=<key>`).
@@ -190,12 +191,22 @@ no dock, and the stick pins *Install ewe* in the dock — so
 also autostarts and is first in the launcher). Installed systems get
 nothing they did not pick.
 
+**The live session's fonts** (fixed in 0.21). `mkarchiso` exports
+`SOURCE_DATE_EPOCH` and fontconfig caps folder times at it, so the font cache
+its own install step wrote, before Noto and Source Han were unpacked, still
+looked valid at the end: the live session knew 60 fonts of 728 and showed
+boxes for every script but Latin, in the installer's language list too. The
+pacman hook `zzz-ewe-font-cache.hook` (build only) writes the cache last with
+`fc-cache -rs`, and `release-iso.yml` stops when the image has no font for
+Georgian, Japanese or Arabic. Installed systems never had it: pacstrap on
+the target runs without that variable.
+
 ## Testing and recording
 
 - **`scripts/vm.sh`** — the throwaway QEMU/KVM VM: its work folder off
   tmpfs, fresh UEFI variables per ISO boot, `save` / `restore`, `ga` (the
   guest agent), `shot`. `docs/TESTING.md` has the per-release checklists
-  (0.19: every screen, then `pacman -Q` of the ten apps on the installed
+  (0.19: every screen, then `pacman -Q` of ewe's apps on the installed
   disk, no `ewe-browser`, no `chipass`, no `gnu-free-fonts`,
   `xdg-settings get default-web-browser` = `ewe-web.desktop`); a test ISO
   comes from `gh workflow run release-iso.yml --ref <branch> -f test=true`

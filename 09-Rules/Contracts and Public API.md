@@ -869,7 +869,7 @@ the shell and every machine's generated `keybinds.lua`:
 The shell's own global shortcut `ewe:logout` (0.43; Super+Ctrl+Q, Ctrl+Alt+Delete) opens
 the Sign out confirmation, beside `ewe:power`.
 
-## Calendar (2027-01-01 — Calendar 0.1.0-beta, for ewe 0.63; built, not released)
+## Calendar (2027-01-01 — Calendar 0.1.0-beta, ewe 0.63; released 2027-01-02)
 
 Everything here is **added**; nothing renamed (rule 4). The source of truth is
 `ewe-calendar/docs/PLAN.md` (it wins if this one lags). Decision 114

@@ -50,13 +50,13 @@ bash /usr/share/ewe/install.sh --no-packages   # system: greeter, plymouth, hibe
 
 ## What a fresh install gets
 
-**From the ISO (0.19.0-beta on): all ten of ewe's apps** — Web,
-Files, Player, Viewer, Mail, Safe, Mobile, Sync,
+**From the ISO (0.21.0-beta on): all eleven of ewe's apps** — Web,
+Files, Player, Viewer, Mail, Calendar, Safe, Mobile, Sync,
 Settings and Komble ([[Every New Install Has ewe's Apps — ewe Browser retired]],
-decision 104). From ewe 0.63 (built, not released) Calendar is the eleventh, a
-dependency of `ewe` ([[ewe Calendar]]). Eight come as dependencies of `ewe`; the installer puts
+decision 104; ten before 0.21). Calendar is a
+dependency of `ewe` from 0.63 ([[ewe Calendar]]). Nine come as dependencies of `ewe`; the installer puts
 `ewe-safe` and `ewe-mobile` in the same pacman run (`EWE_PACKAGES`). The DE-only
-path below (`pacman -S ewe`) and upgrades get the eight, not those two —
+path below (`pacman -S ewe`) and upgrades get the nine, not those two —
 `sudo pacman -S ewe-safe ewe-mobile` adds them. There is one browser, Web;
 the Electron ewe Browser is in no image and `ewe` 0.57.1 replaces it on
 upgrade.

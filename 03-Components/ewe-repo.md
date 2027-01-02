@@ -45,7 +45,7 @@ flowchart LR
     DEPS --> SY["ewe-sync"]
     DEPS --> BR["ewe-web (0.54)<br/>ewe Web, the browser"]
     DEPS --> MAIL["ewe-mail (0.51)"]
-    DEPS --> CAL["ewe-calendar (0.63, not released yet)"]
+    DEPS --> CAL["ewe-calendar (0.63)"]
     DEPS --> APPS["ewe-apps (0.44)<br/>ewe Files · Player · Viewer"]
     DEPS --> AUR["prebuilt AUR packages<br/>(aur-packages.txt)"]
 ```
@@ -64,8 +64,8 @@ the plugin) and Komble's `ensure_build_tools` cover them.
 
 ## Publish
 
-`ewe-calendar` joins with ewe 0.63 (built, not released; [[ewe Calendar]]): its
-release must exist before an `ewe` that depends on it is published.
+`ewe-calendar` joined with ewe 0.63 ([[ewe Calendar]]): its release had to exist before
+the `ewe` that depends on it was published.
 
 The `publish` workflow rebuilds everything from the latest releases and AUR
 PKGBUILDs and recreates the x86_64 release. Triggers:

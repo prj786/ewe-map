@@ -133,7 +133,7 @@ schema = 1
   mark_read = "open"             # open | manual — when a message becomes read
   signatures = {}                # "<email>" = "text"; plain-text signature added once to a new message
                                  # never here: anything secret ([[ewe Mail]])
-[apps.ewe-calendar]              # Calendar's settings (built for ewe 0.63, not released); written through ewe-conf by the window
+[apps.ewe-calendar]              # Calendar's settings (since ewe 0.63); written through ewe-conf by the window
   week_start = "monday"          # monday | sunday | saturday; UNSET = as the region has it
   clock = "24h"                  # 24h | 12h; UNSET = as the region has it
   week_numbers = true            # ISO week numbers; default true

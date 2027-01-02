@@ -86,8 +86,8 @@ toggle`. `ewe-globalshortcuts` ignores `ewe:*` names.
 |---|---|---|
 | `settings reload` | ewe-settings | re-read user-theme.json / pinned lists / display-profiles.json (HyprMon must never re-assert from a stale in-memory copy) |
 | `settings ping` / `settings version` | ewe-settings | liveness + version |
-| `agenda refresh` | [[ewe Calendar]] | read the calendar again, after a change or a sync that changed something (built for ewe 0.63, not released) |
-| `agenda status` | scripts | one JSON line: `source`, `connected`, `offline`, `count`, `fetched_at` (built for ewe 0.63, not released) |
+| `agenda refresh` | [[ewe Calendar]] | read the calendar again, after a change or a sync that changed something (since ewe 0.63) |
+| `agenda status` | scripts | one JSON line: `source`, `connected`, `offline`, `count`, `fetched_at` (since ewe 0.63) |
 | `cloud refresh` | ewe-sync | refresh the shell's account card |
 | `google status · syncSoon` | ewe-settings, ewe-sync | core Google (OAuth/Calendar/Drive/sync) — stays core after the Gmail split |
 | `mail status` | ewe-settings → Account | served by the `ewe.mail` plugin; **a missing target is not an error** for Settings |

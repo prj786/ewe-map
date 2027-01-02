@@ -68,7 +68,7 @@ flowchart TB
   [[ewe-browser]] (retired in 0.57.1) · [[ewe-web]] (Web, the browser) · [[ewe-apps]] (Files · Player · Viewer, 0.44; Files on libewe since 0.8) · [[libewe]] (ewe's toolkit on iced) · [[Website]]
 - [[Google Extras]] · [[Phone and VPN]] — the optional integrations
 - [[ewe Mobile]] — your phone in one window, over KDE Connect's daemon (0.2.1-beta, 2026-11-27; public, opt-in in `[ewe]`) — the phone's screen and apps as windows, its notifications as ewe cards, an Android app with ewe's face: [[ewe Mobile — one ecosystem]], [[RFC-012 — ewe Mobile, both halves]]
-- [[ewe Calendar]] — Calendar: Nextcloud, Google and on-this-computer calendars, the desktop's one calendar source (`ewe-calendar`; 0.1.0-beta built 2027-01-01, not released), [[Calendar Owns the Desktop's Calendar]]
+- [[ewe Calendar]] — Calendar: Nextcloud, Google and on-this-computer calendars, the desktop's one calendar source (`ewe-calendar`; 0.1.0-beta, since ewe 0.63), [[Calendar Owns the Desktop's Calendar]]
 - [[ewe Mail]] — Gmail and any other account in one inbox, one window (`ewe-mail-app`; 0.1.0-beta, 2026-11-27; preinstalled since ewe 0.51.0-beta) — accounts stay in Sync, notifications stay the plugin's, [[ewe Mail — a window over your mail]]
 
 **04 — Plugins** (API 3; first-party ones not pre-installed since 0.25)

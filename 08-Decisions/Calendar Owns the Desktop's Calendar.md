@@ -12,8 +12,8 @@ up: "[[Decision Index]]"
 plugin … default calendar app, with some powers to read from google add into google … create repo also.
 open sourced, part of ewe").
 
-**Built 2027-01-01, waiting for the owner's go to release.** The app is [[ewe Calendar]]
-(`prj786/ewe-calendar`, public, GPL-3.0-or-later, 0.1.0-beta); ewe's side is meant for ewe 0.63.
+**Released 2027-01-02.** The app is [[ewe Calendar]]
+(`prj786/ewe-calendar`, public, GPL-3.0-or-later, 0.1.0-beta); ewe's side is ewe 0.63.0-beta.
 
 ## Why it reads this way
 
@@ -57,8 +57,6 @@ open sourced, part of ewe").
 ## Open
 
 - A run against real accounts (Nextcloud and Google), and a real login and upgrade.
-- The release: `ewe-calendar` needs its release in `[ewe]` before an `ewe` that depends on it can be
-  published ([[Release Checklist]]).
 - Somebody who connected Google before must reconnect it once in Sync → Google.
 
 ## Related

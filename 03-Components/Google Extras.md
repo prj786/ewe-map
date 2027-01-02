@@ -113,7 +113,7 @@ accounts no longer take precedence: Gmail and every IMAP account share one
 inbox, in the app and (plugin 2.0.0) in the bar ([[Mail Plugin]]). The
 Gmail bullet above describes plugin 1.x; from 2.0.0 the app does the polling.
 
-## Google in Calendar (for ewe 0.63; built 2027-01-01, not released)
+## Google in Calendar (ewe 0.63, released 2027-01-02)
 
 [[ewe Calendar]] reads and **writes** Google Calendar through the same broker. It
 needs the person's own Google client, the **Google Calendar API** enabled in
