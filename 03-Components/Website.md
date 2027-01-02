@@ -116,6 +116,9 @@ middle with the seven notes it names. It is hidden, not secret: not in the menu,
 vault's own `/ewe-map/static/contentIndex.json` (same origin), so publishing the vault updates it.
 When `AGENTS.md` names other notes, change `READS` in `src/lib/map/graph.js`.
 
+**Calendar** (prj786.github.io#37, deployed 2027-01-02, decision 114): `/docs/apps/calendar/` with its
+pictures, eleven apps across the site, what Google and CalDAV need; `release.js` at 0.21.0-beta.
+
 **The new logo** (prj786.github.io#32, deployed 2026-12-30, decision 108): the front page opens with
 the logo's own animation instead of the desktop's screenshot (an empty desktop, Super+Enter, the
 windows tile, the head, the earring; reduced motion shows the finished logo), and a section says

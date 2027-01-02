@@ -133,6 +133,15 @@ schema = 1
   mark_read = "open"             # open | manual — when a message becomes read
   signatures = {}                # "<email>" = "text"; plain-text signature added once to a new message
                                  # never here: anything secret ([[ewe Mail]])
+[apps.ewe-calendar]              # Calendar's settings (since ewe 0.63); written through ewe-conf by the window
+  week_start = "monday"          # monday | sunday | saturday; UNSET = as the region has it
+  clock = "24h"                  # 24h | 12h; UNSET = as the region has it
+  week_numbers = true            # ISO week numbers; default true
+  shade_off_hours = true         # tint before 09:00, after 18:00 and weekends; default true
+  default_reminder = 15          # minutes before a new event; -1 = none; default 15
+  default_calendar = "local:personal"  # where new events go; UNSET = the first one that can be written
+  hidden = []                    # ids of calendars switched off: nextcloud:… | google:… | local:…
+                                 # never here: an event, a secret ([[ewe Calendar]])
 [system.power]                   # 0.57, domain `power` — like all of [system], this machine's own, never synced
   limits = "auto"                # auto (an Intel laptop's sustained power follows the power profile: Power saver 0.7 × base power,
                                  #   Balanced = base power, Performance = the firmware's) | off (the firmware's own limits);

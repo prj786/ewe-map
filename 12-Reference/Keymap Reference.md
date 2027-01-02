@@ -22,7 +22,7 @@ hyprland.lua — and exist only while their plugin is enabled.
 | `Super+D` | launcher — fuzzy app/file search |
 | `Super+E` | file manager — Files (`ewe-files-app`, 0.44; Nemo before) |
 | `Super+B` | browser — the one you have open comes forward, else the default from Settings → Default Apps, else Web (ewe 0.57.1: Web only; the Electron ewe Browser is retired) |
-| `Super+C` | calendar: GNOME Calendar when installed, else this month as a notification (`scripts/calendar.sh`) |
+| `Super+C` | calendar (`scripts/calendar.sh`): [[ewe Calendar]] from ewe 0.63; without it GNOME Calendar when installed, else this month as a notification |
 | `Super+,` | Settings |
 | `Super+N` | toggle Quick Settings |
 | `Super` (tap, release bind) | Overview — the `ewe:overview` Hyprland global shortcut (0.25; bindable in `user.lua`) |

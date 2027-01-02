@@ -54,6 +54,8 @@ it.
 | the one file: roundtrip + network sync + conflict guard | `ewe/tests/ewe-conf-roundtrip.sh` · `ewe-conf-network-test.sh` · `ewe-conf-sync-test.sh` (fixtures: `mock-nextcloud.py`) |
 | auth broker | `ewe/tests/ewe-auth-test.sh` |
 | Nextcloud account tool | `ewe/tests/ewe-cloud-test.sh` |
+| Calendar: the engine against stand-ins, the release binary's verbs | `ewe-calendar/tests/calendar.sh` · `tests/smoke.sh` |
+| the shell's calendar source (needs `qs` and `cage`) | `ewe/tests/ewe-agenda-test.sh` (for ewe 0.63) |
 | CalDAV / IMAP | `ewe/tests/ewe-caldav-test.sh` · `ewe-mail-test.sh` (fixture: `mock-imap.py`) |
 | theme generator (schemes, imports, guarantees) | `ewe/tests/ewe-theme-test.sh` |
 | passwords plugin | its own `test.sh` in the plugin repo |

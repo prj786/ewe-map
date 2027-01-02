@@ -17,7 +17,8 @@ but a deviation should be a decision, not an accident.
   `ewe-drive`, `ewe-cloud`, `ewe-caldav`, `ewe-mail`, `ewe-files`,
   `ewe-theme`, `ewe-bt`, `ewe-pass`, `ewe-setup`, `ewe-share-picker`,
   `ewe-globalshortcuts`. New tool = same family (RFC-006 named ewe-sync
-  explicitly for this).
+  explicitly for this). Apps' packages and binaries are the same family
+  (`ewe-calendar`), and people see plain names ("Calendar", decision 108).
 - **Plugin ids are `<namespace>.<name>`**, lowercase `[a-z0-9_-]`; `ewe.`
   is reserved (validates only in the payload or with `--first-party`).
   First-party plugins live one per repo as `ewe-plugin-<name>`, id

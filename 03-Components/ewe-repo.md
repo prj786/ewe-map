@@ -45,6 +45,7 @@ flowchart LR
     DEPS --> SY["ewe-sync"]
     DEPS --> BR["ewe-web (0.54)<br/>ewe Web, the browser"]
     DEPS --> MAIL["ewe-mail (0.51)"]
+    DEPS --> CAL["ewe-calendar (0.63)"]
     DEPS --> APPS["ewe-apps (0.44)<br/>ewe Files · Player · Viewer"]
     DEPS --> AUR["prebuilt AUR packages<br/>(aur-packages.txt)"]
 ```
@@ -63,6 +64,9 @@ the plugin) and Komble's `ensure_build_tools` cover them.
 
 ## Publish
 
+`ewe-calendar` joined with ewe 0.63 ([[ewe Calendar]]): its release had to exist before
+the `ewe` that depends on it was published.
+
 The `publish` workflow rebuilds everything from the latest releases and AUR
 PKGBUILDs and recreates the x86_64 release. Triggers:
 
@@ -71,7 +75,7 @@ PKGBUILDs and recreates the x86_64 release. Triggers:
 - the **Monday cron**
 
 Run it after any ewe / komble-arch / ewe-settings / ewe-sync / ewe-web /
-ewe-apps / ewe-mail / ewe-safe / ewe-mobile release (ewe-browser until
+ewe-apps / ewe-mail / ewe-calendar / ewe-safe / ewe-mobile release (ewe-browser until
 0.57.1: ewe-repo#13 stopped carrying it). Since 2026-11-19 (ewe-repo#6) it downloads the newest
 `prj786/ewe-apps` release too (`gh release download … --pattern
 '*.pkg.tar.zst'`; a missing release is a warning the gate then turns into a

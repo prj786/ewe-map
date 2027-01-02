@@ -88,9 +88,23 @@ consumers stay thin.
   or its Reconnect button) to get `full`. Nothing about the token flow, the
   keyring or the refresh token changed.
 
+## The Calendar scope (ewe 0.63, released 2027-01-02)
+
+[[ewe Calendar]] adds and changes events, so the calendar scope grew:
+
+- Personal clients now also ask for
+  **`https://www.googleapis.com/auth/calendar.events`**. `calendar.readonly` stays.
+  The shipped project client does not ask for it, and neither does
+  `--base-only`.
+- **`ewe-auth status`** adds `calendar: "none" | "read" | "full"`. `full` =
+  `calendar.events` or `calendar`; `read` = a read-only calendar scope; `none` =
+  signed out or no calendar scope. An old `auth.json` with no `scopes` and a
+  signed-in user reads as `"read"`.
+- **Existing users reconnect once** (Sync → Google) to get `full`.
+
 ## Related
 
-- [[The One File]] · [[Account and Sync]] · [[CLI Tools]] ·
+- [[ewe Calendar]] · [[The One File]] · [[Account and Sync]] · [[CLI Tools]] ·
   [[Sync and Backup Flow]]
 
 > **Build guard:** the refresh token lives only in the keyring; `ewe-auth`

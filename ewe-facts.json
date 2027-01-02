@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "project": "ewe",
-  "generated": "2027-01-01",
+  "generated": "2027-01-02",
   "description": "Machine-readable facts about the ewe project. Curated mirror of the vault's reference sheets; validated by .vault/vault-check.sh. Humans read the Markdown notes; agents read this.",
   "versions": {
-    "ewe_de": "0.62.0-beta",
-    "ewe_os": "0.20.0-beta",
+    "ewe_de": "0.63.0-beta",
+    "ewe_os": "0.21.0-beta",
     "ewe_repo": "rolling-x86_64",
-    "komble": "0.30.0-beta",
-    "ewe_sync": "0.21.0-beta",
+    "komble": "0.31.0-beta",
+    "ewe_sync": "0.22.0-beta",
     "ewe_cast": "phases-A+B",
     "target_1_0": "Dolly",
     "ewe_settings": "0.33.0-beta",
@@ -88,7 +88,9 @@
     "release_2026_12_30_logo": "a new logo, plain app names, original icons (decision 108), released 2026-12-30 ([ewe] publish runs 52792316503 and 52810278501; ISO run 52816663583): libewe#17 (1f68105); ewe 0.59.0-beta (ewe#125, merge 890afd3, by release.sh --publish) with ewe.dock 1.10.0 (ewe-plugin-dock#11) and seven plugin patch versions, then ewe 0.59.1-beta (ewe#126, merge ecb2124: the wallpapers, the boot loop for Plymouth's two seconds a round); komble 0.30.0-beta (#35), ewe-settings 0.30.0-beta (#39), ewe-sync 0.20.0-beta (#25), ewe-apps 0.11.0-beta (#19), ewe-mail 0.4.0-beta (#5), ewe-mobile 0.4.0-beta (#9), ewe-safe 0.8.0-beta (#32), ewe Web 0.4.0-beta (ewe-web#9), eep 0.7.0-beta (#12), ewe-companion 0.5.1-beta (#13), ewe-cast 0.13.1-beta (#7); ewe-os 0.20.0-beta (ewe-os#31, merge 54309dc); site prj786.github.io#32 (ad99c40) (tags in the Version Ledger)",
     "release_2026_12_30_glass": "glass everywhere, a click you feel, icons that answer (decisions 109 and 110), released 2026-12-30 ([ewe] publish run 52827932877; no ISO): ewe 0.60.0-beta (ewe#127, merge a272907) with ewe.dock 1.11.0 (#12), ewe.companion 0.10.0 (#13), ewe.switcher 1.0.2 (#2), ewe.screenshot 1.1.3 (#3); ewe-settings 0.31.0-beta (#40, 3de5f7f); ewe-companion 0.5.2-beta (#14, 5128c99) (tags in the Version Ledger)",
     "release_2027_01_01": "the pass before the final beta (decisions 111 and 112), released 2027-01-01 ([ewe] publish run 53036636752; no ISO): libewe#18 (ebc2c5f, merge d5059db); ewe 0.61.0-beta (ewe#128, merge 7de5a53, by release.sh --publish) with ewe.clipboard 1.3.1, ewe.companion 0.10.1, ewe.dock 1.11.1, ewe.media 1.1.1, ewe.passwords 1.3.3, ewe.phone 1.2.3, ewe.places 1.2.1, ewe.safe 1.2.2; ewe-settings 0.32.0-beta (#41, f5433ad); ewe-sync 0.21.0-beta (#26, 219dd30); ewe-companion 0.5.3-beta (#15, da48b34); site prj786.github.io#35 (504d51b) (tags in the Version Ledger)",
-    "release_2027_01_01_cursors": "two cursors of ewe's own (decision 113), released 2027-01-01 ([ewe] publish run 53064425030; no ISO): ewe-cursors 0.1.0-beta (1fe43ed, public); ewe 0.62.0-beta (ewe#129, merge bedf9e2); ewe-settings 0.33.0-beta (#42, 12f914d); ewe-repo#16 (5c3ffaa); site prj786.github.io#36 (0507f50)"
+    "release_2027_01_01_cursors": "two cursors of ewe's own (decision 113), released 2027-01-01 ([ewe] publish run 53064425030; no ISO): ewe-cursors 0.1.0-beta (1fe43ed, public); ewe 0.62.0-beta (ewe#129, merge bedf9e2); ewe-settings 0.33.0-beta (#42, 12f914d); ewe-repo#16 (5c3ffaa); site prj786.github.io#36 (0507f50)",
+    "release_2027_01_02_calendar": "Calendar, a new preinstalled app (decision 114), released 2027-01-02 ([ewe] publish run 53219082960; ISO run 53234062077): ewe-calendar 0.1.0-beta (dbaa1d4, public); ewe 0.63.0-beta (ewe#130, merge d454689); ewe-sync 0.22.0-beta (#27, fdc8ffb); komble-arch 0.31.0-beta (#36, 20b0bbb); ewe-repo#17 (1f8f24e); ewe-os 0.21.0-beta (#32, a5a7b74: the ISO, and the live session's font cache); site prj786.github.io#37 (8ace90f)",
+    "ewe_calendar": "0.1.0-beta (released 2027-01-02)"
   },
   "repos": [
     {
@@ -258,6 +260,12 @@
       "role": "libewe: ewe's UI toolkit on upstream iced 0.14 (ewe-tokens, the ewe Theme, design-system components, the app runtime: --version JSON, one instance over org.ewe.<id>, live theme; ewe::transfer for Wayland drag and drop + the files clipboard; a patched iced_tiny_skia in third_party/); public (github.com/prj786/libewe), 0.1.0-alpha.1, unreleased, taken from git by rev; the first app on it is ewe Files (ewe-apps 0.8.0-beta, decision 93); since 2026-12-14 all nine apps of RFC-014's list are on it (decisions 93, 95, 99-103); one Wayland data device per app since #12 (ddb04cb): apps patch clipboard_wayland from libewe at its rev (RFC-014, decision 92)",
       "stack": "Rust, iced 0.14",
       "license": "GPL-3.0-or-later"
+    },
+    {
+      "name": "ewe-calendar",
+      "role": "Calendar: Nextcloud, Google and on-this-computer calendars in one window, the one source of the desktop's calendar; public; 0.1.0-beta released 2027-01-02; a dependency of ewe from 0.63",
+      "stack": "Rust on libewe (iced 0.14): crates/calendar-core + app/; SQLite",
+      "license": "GPL-3.0-or-later"
     }
   ],
   "rules": [
@@ -374,7 +382,7 @@
     },
     {
       "tool": "ewe-caldav",
-      "job": "CalDAV calendar sync",
+      "job": "CalDAV calendar sync (from ewe 0.63: only on a machine without Calendar)",
       "verbs": []
     },
     {
@@ -813,10 +821,23 @@
         "index update",
         "driver install"
       ]
+    },
+    {
+      "tool": "ewe-calendar",
+      "job": "Calendar's window and verbs (its own package): --agenda is the shell's calendar source",
+      "verbs": [
+        "--agenda",
+        "--status",
+        "--version",
+        "--new",
+        "--date",
+        "--open"
+      ]
     }
   ],
   "ipc": {
     "targets": [
+      "agenda",
       "appchooser",
       "applauncher",
       "bar",
@@ -930,7 +951,8 @@
     "desktop.game",
     "desktop.ime",
     "desktop.language",
-    "system.power"
+    "system.power",
+    "apps.ewe-calendar"
   ],
   "keyring_services": [
     {
@@ -1554,7 +1576,8 @@
     "seeds": {
       "ewe-files-app.desktop": "inode/directory + archives (zip, tar, gz, xz, bz2, 7z, rar, zstd, tar.gz/xz/zst)",
       "ewe-viewer.desktop": "application/pdf, epub, comicbook zip/rar, docx, xlsx, ods, csv, png, jpeg, gif, webp, bmp, tiff, avif, svg",
-      "ewe-player.desktop": "video mp4/mkv/webm/mov/avi/mpeg/ogg/flv/3gp/wmv; audio mp3/flac/ogg/vorbis/opus/wav/mp4/m4a/aac/wma/ape/webm"
+      "ewe-player.desktop": "video mp4/mkv/webm/mov/avi/mpeg/ogg/flv/3gp/wmv; audio mp3/flac/ogg/vorbis/opus/wav/mp4/m4a/aac/wma/ape/webm",
+      "io.github.prj786.ewe-calendar.desktop": "text/calendar (from ewe 0.63)"
     },
     "migration": "_mime_take: an explicit default equal to nemo.desktop | engrampa.desktop | imv.desktop | org.pwmt.zathura.desktop | mpv.desktop is moved to the ewe app once; marker ~/.local/state/ewe/default-apps-0.44.done (local, never synced); gated on /usr/share/applications/ewe-files-app.desktop",
     "settings_rows_0_24": [
@@ -1909,6 +1932,25 @@
       "package": "depends wayland libxkbcommon fontconfig python libsecret xdg-utils (no webkit2gtk-4.1, gtk3); makedepends rust cargo git pkgconf; cargo build --release --locked -p ewe-mail-app"
     }
   },
+  "ewe_calendar": {
+    "status": "0.1.0-beta released 2027-01-02",
+    "decision": 114,
+    "since": "ewe 0.63",
+    "package": "ewe-calendar (repo prj786/ewe-calendar, public); binary and window class ewe-calendar",
+    "desktop_id": "io.github.prj786.ewe-calendar",
+    "display_name": "Calendar",
+    "cli": "--version | --status | --agenda [--days N] [--cached]: one JSON line, exit 0, no window; --new [YYYY-MM-DD[THH:MM]] | --date YYYY-MM-DD | --open <event id> | <file.ics> open the window",
+    "agenda": "{ok, connected, offline, fetched_at, waiting, accounts[{source,name,state}], events[{id,summary,start,end,allDay,location,video,color,calendar,calendarId,source,reminders}]}; days 1-62, default 14; all-day end exclusive; public API (the shell)",
+    "ipc": "agenda: refresh | status",
+    "keybind": "Super+C (scripts/calendar.sh)",
+    "ewe_conf": "apps.ewe-calendar.{week_start,clock,week_numbers,shade_off_hours,default_reminder,default_calendar,hidden}",
+    "cache": "$XDG_CACHE_HOME/ewe-calendar/calendar.sqlite (deletable)",
+    "queue": "$XDG_STATE_HOME/ewe-calendar/queue.sqlite (changes not sent yet; never delete)",
+    "local_calendars": "$XDG_DATA_HOME/ewe-calendar/<name>/<uid>.ics",
+    "lock": "$XDG_RUNTIME_DIR/ewe-calendar/",
+    "google_scope": "personal clients add calendar.events (the person's own client, the Google Calendar API enabled); ewe-auth status: calendar none|read|full; reconnect once",
+    "never": "mails anybody, invites, answers invitations, tasks, 'this and following'"
+  },
   "files_libewe": {
     "status": "released 2026-12-06 as ewe-apps 0.8.0-beta (ewe-apps#13); decision 93; RFC-014 section 13",
     "map": "ewe-apps/docs/FILES-LIBEWE.md (plan, crates, module map, Message tree, how-to, shots, renderer, parity, measurements)",
@@ -2213,7 +2255,12 @@
     "show_in_folder": "bin/ewe-show-in-files + systemd/ewe-show-in-files.service + ~/.local/share/dbus-1/services/org.freedesktop.FileManager1.service",
     "tidy": "ewe-tidy list | review | offer (JSON, exit 0); packages/retired.list; nvidia: entries only without an NVIDIA card; never removes by itself",
     "hidden_entries": "system/applications/hidden.list, NoDisplay copies marked X-Ewe-Hides, only while the package is a dependency",
-    "left_the_lists": ["blueman", "socat", "gnome-themes-extra", "ttf-ubuntu-font-family"]
+    "left_the_lists": [
+      "blueman",
+      "socat",
+      "gnome-themes-extra",
+      "ttf-ubuntu-font-family"
+    ]
   },
   "glass_click_icons": {
     "decisions": [
